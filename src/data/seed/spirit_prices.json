@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "spr-001",
+    "spirit_id": "absolut-vodka",
+    "channel": "emart",
+    "price_krw": 21500,
+    "recorded_at": "2026-01-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-002",
+    "spirit_id": "absolut-vodka",
+    "channel": "lotte",
+    "price_krw": 21500,
+    "recorded_at": "2026-01-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-003",
+    "spirit_id": "absolut-vodka",
+    "channel": "dailyshot",
+    "price_krw": 19700,
+    "recorded_at": "2026-02-17",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-004",
+    "spirit_id": "aperol",
+    "channel": "emart",
+    "price_krw": 25400,
+    "recorded_at": "2026-03-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-005",
+    "spirit_id": "aperol",
+    "channel": "lotte",
+    "price_krw": 26900,
+    "recorded_at": "2026-05-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-006",
+    "spirit_id": "ardbeg-10",
+    "channel": "dailyshot",
+    "price_krw": 71600,
+    "recorded_at": "2026-05-24",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-007",
+    "spirit_id": "ardbeg-10",
+    "channel": "lotte",
+    "price_krw": 70900,
+    "recorded_at": "2026-06-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-008",
+    "spirit_id": "bacardi-carta-blanca",
+    "channel": "costco",
+    "price_krw": 21800,
+    "recorded_at": "2026-05-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-009",
+    "spirit_id": "bacardi-carta-blanca",
+    "channel": "lotte",
+    "price_krw": 21300,
+    "recorded_at": "2026-06-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-010",
+    "spirit_id": "bacardi-carta-blanca",
+    "channel": "emart",
+    "price_krw": 20900,
+    "recorded_at": "2026-06-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-011",
+    "spirit_id": "baileys-original",
+    "channel": "costco",
+    "price_krw": 25100,
+    "recorded_at": "2026-02-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-012",
+    "spirit_id": "baileys-original",
+    "channel": "dailyshot",
+    "price_krw": 25000,
+    "recorded_at": "2026-04-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-013",
+    "spirit_id": "baileys-original",
+    "channel": "emart",
+    "price_krw": 25400,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-014",
+    "spirit_id": "ballantines-17",
+    "channel": "dailyshot",
+    "price_krw": 95200,
+    "recorded_at": "2026-05-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-015",
+    "spirit_id": "ballantines-17",
+    "channel": "emart",
+    "price_krw": 97000,
+    "recorded_at": "2026-06-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-016",
+    "spirit_id": "ballantines-finest",
+    "channel": "lotte",
+    "price_krw": 24000,
+    "recorded_at": "2026-01-19",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-017",
+    "spirit_id": "ballantines-finest",
+    "channel": "winenara",
+    "price_krw": 25700,
+    "recorded_at": "2026-01-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-018",
+    "spirit_id": "ballantines-finest",
+    "channel": "dailyshot",
+    "price_krw": 26600,
+    "recorded_at": "2026-05-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-019",
+    "spirit_id": "ballantines-finest",
+    "channel": "costco",
+    "price_krw": 28500,
+    "recorded_at": "2026-06-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-020",
+    "spirit_id": "ballantines-finest",
+    "channel": "emart",
+    "price_krw": 26500,
+    "recorded_at": "2026-07-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-021",
+    "spirit_id": "balvenie-12-doublewood",
+    "channel": "lotte",
+    "price_krw": 93600,
+    "recorded_at": "2026-03-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-022",
+    "spirit_id": "balvenie-12-doublewood",
+    "channel": "emart",
+    "price_krw": 96600,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-023",
+    "spirit_id": "beefeater-london-dry",
+    "channel": "costco",
+    "price_krw": 27000,
+    "recorded_at": "2026-03-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-024",
+    "spirit_id": "beefeater-london-dry",
+    "channel": "emart",
+    "price_krw": 28500,
+    "recorded_at": "2026-05-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-025",
+    "spirit_id": "beefeater-london-dry",
+    "channel": "winenara",
+    "price_krw": 28800,
+    "recorded_at": "2026-06-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-026",
+    "spirit_id": "bombay-sapphire",
+    "channel": "lotte",
+    "price_krw": 36000,
+    "recorded_at": "2026-03-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-027",
+    "spirit_id": "bombay-sapphire",
+    "channel": "dailyshot",
+    "price_krw": 36300,
+    "recorded_at": "2026-05-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-028",
+    "spirit_id": "buffalo-trace",
+    "channel": "winenara",
+    "price_krw": 36900,
+    "recorded_at": "2026-01-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-029",
+    "spirit_id": "buffalo-trace",
+    "channel": "emart",
+    "price_krw": 37000,
+    "recorded_at": "2026-01-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-030",
+    "spirit_id": "buffalo-trace",
+    "channel": "dailyshot",
+    "price_krw": 37400,
+    "recorded_at": "2026-02-14",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-031",
+    "spirit_id": "campari",
+    "channel": "costco",
+    "price_krw": 28800,
+    "recorded_at": "2026-05-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-032",
+    "spirit_id": "campari",
+    "channel": "winenara",
+    "price_krw": 29000,
+    "recorded_at": "2026-06-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-033",
+    "spirit_id": "campari",
+    "channel": "lotte",
+    "price_krw": 29000,
+    "recorded_at": "2026-07-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-034",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "channel": "lotte",
+    "price_krw": 23100,
+    "recorded_at": "2026-06-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-035",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "channel": "emart",
+    "price_krw": 24200,
+    "recorded_at": "2026-07-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-036",
+    "spirit_id": "chivas-regal-12",
+    "channel": "dailyshot",
+    "price_krw": 42300,
+    "recorded_at": "2026-03-15",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-037",
+    "spirit_id": "chivas-regal-12",
+    "channel": "lotte",
+    "price_krw": 49900,
+    "recorded_at": "2026-05-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-038",
+    "spirit_id": "cointreau",
+    "channel": "winenara",
+    "price_krw": 41100,
+    "recorded_at": "2026-03-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-039",
+    "spirit_id": "cointreau",
+    "channel": "dailyshot",
+    "price_krw": 38700,
+    "recorded_at": "2026-04-02",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-040",
+    "spirit_id": "cointreau",
+    "channel": "lotte",
+    "price_krw": 40800,
+    "recorded_at": "2026-05-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-041",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "channel": "winenara",
+    "price_krw": 59600,
+    "recorded_at": "2026-04-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-042",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "channel": "dailyshot",
+    "price_krw": 56500,
+    "recorded_at": "2026-07-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-043",
+    "spirit_id": "disaronno",
+    "channel": "emart",
+    "price_krw": 32700,
+    "recorded_at": "2026-03-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-044",
+    "spirit_id": "disaronno",
+    "channel": "winenara",
+    "price_krw": 33000,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-045",
+    "spirit_id": "don-julio-blanco",
+    "channel": "dailyshot",
+    "price_krw": 84900,
+    "recorded_at": "2026-05-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-046",
+    "spirit_id": "don-julio-blanco",
+    "channel": "winenara",
+    "price_krw": 81700,
+    "recorded_at": "2026-05-31",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-047",
+    "spirit_id": "glenfiddich-12",
+    "channel": "dailyshot",
+    "price_krw": 56600,
+    "recorded_at": "2026-02-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-048",
+    "spirit_id": "glenfiddich-12",
+    "channel": "lotte",
+    "price_krw": 53100,
+    "recorded_at": "2026-03-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-049",
+    "spirit_id": "glenfiddich-12",
+    "channel": "emart",
+    "price_krw": 53200,
+    "recorded_at": "2026-04-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-050",
+    "spirit_id": "glenlivet-12",
+    "channel": "lotte",
+    "price_krw": 54000,
+    "recorded_at": "2026-02-25",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-051",
+    "spirit_id": "glenlivet-12",
+    "channel": "dailyshot",
+    "price_krw": 52100,
+    "recorded_at": "2026-04-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-052",
+    "spirit_id": "glenlivet-12",
+    "channel": "emart",
+    "price_krw": 53900,
+    "recorded_at": "2026-05-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-053",
+    "spirit_id": "glenmorangie-original-10",
+    "channel": "winenara",
+    "price_krw": 58800,
+    "recorded_at": "2026-01-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-054",
+    "spirit_id": "glenmorangie-original-10",
+    "channel": "emart",
+    "price_krw": 57900,
+    "recorded_at": "2026-05-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-055",
+    "spirit_id": "gordons-london-dry",
+    "channel": "dailyshot",
+    "price_krw": 18700,
+    "recorded_at": "2026-04-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-056",
+    "spirit_id": "gordons-london-dry",
+    "channel": "emart",
+    "price_krw": 17000,
+    "recorded_at": "2026-05-11",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-057",
+    "spirit_id": "gordons-london-dry",
+    "channel": "costco",
+    "price_krw": 18300,
+    "recorded_at": "2026-07-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-058",
+    "spirit_id": "grey-goose",
+    "channel": "winenara",
+    "price_krw": 54700,
+    "recorded_at": "2026-04-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-059",
+    "spirit_id": "grey-goose",
+    "channel": "lotte",
+    "price_krw": 56800,
+    "recorded_at": "2026-05-31",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-060",
+    "spirit_id": "havana-club-3",
+    "channel": "costco",
+    "price_krw": 25400,
+    "recorded_at": "2026-02-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-061",
+    "spirit_id": "havana-club-3",
+    "channel": "lotte",
+    "price_krw": 24600,
+    "recorded_at": "2026-07-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-062",
+    "spirit_id": "hendricks-gin",
+    "channel": "winenara",
+    "price_krw": 47100,
+    "recorded_at": "2026-06-10",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-063",
+    "spirit_id": "hendricks-gin",
+    "channel": "emart",
+    "price_krw": 50700,
+    "recorded_at": "2026-06-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-064",
+    "spirit_id": "hibiki-harmony",
+    "channel": "winenara",
+    "price_krw": 111200,
+    "recorded_at": "2026-01-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-065",
+    "spirit_id": "hibiki-harmony",
+    "channel": "emart",
+    "price_krw": 109400,
+    "recorded_at": "2026-06-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-066",
+    "spirit_id": "jack-daniels-old-no-7",
+    "channel": "dailyshot",
+    "price_krw": 34400,
+    "recorded_at": "2026-02-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-067",
+    "spirit_id": "jack-daniels-old-no-7",
+    "channel": "winenara",
+    "price_krw": 34100,
+    "recorded_at": "2026-04-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-068",
+    "spirit_id": "jagermeister",
+    "channel": "dailyshot",
+    "price_krw": 30000,
+    "recorded_at": "2026-05-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-069",
+    "spirit_id": "jagermeister",
+    "channel": "winenara",
+    "price_krw": 29600,
+    "recorded_at": "2026-06-26",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-070",
+    "spirit_id": "jim-beam",
+    "channel": "dailyshot",
+    "price_krw": 23200,
+    "recorded_at": "2026-05-20",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-071",
+    "spirit_id": "jim-beam",
+    "channel": "winenara",
+    "price_krw": 24300,
+    "recorded_at": "2026-06-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-072",
+    "spirit_id": "johnnie-walker-black",
+    "channel": "emart",
+    "price_krw": 44100,
+    "recorded_at": "2026-01-25",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-073",
+    "spirit_id": "johnnie-walker-black",
+    "channel": "costco",
+    "price_krw": 44600,
+    "recorded_at": "2026-02-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-074",
+    "spirit_id": "johnnie-walker-black",
+    "channel": "lotte",
+    "price_krw": 45000,
+    "recorded_at": "2026-03-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-075",
+    "spirit_id": "johnnie-walker-black",
+    "channel": "dailyshot",
+    "price_krw": 42300,
+    "recorded_at": "2026-04-24",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-076",
+    "spirit_id": "johnnie-walker-black",
+    "channel": "winenara",
+    "price_krw": 46100,
+    "recorded_at": "2026-06-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-077",
+    "spirit_id": "johnnie-walker-green",
+    "channel": "lotte",
+    "price_krw": 72100,
+    "recorded_at": "2026-01-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-078",
+    "spirit_id": "johnnie-walker-green",
+    "channel": "emart",
+    "price_krw": 77600,
+    "recorded_at": "2026-03-14",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-079",
+    "spirit_id": "johnnie-walker-green",
+    "channel": "dailyshot",
+    "price_krw": 76400,
+    "recorded_at": "2026-06-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-080",
+    "spirit_id": "johnnie-walker-red",
+    "channel": "winenara",
+    "price_krw": 28100,
+    "recorded_at": "2026-01-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-081",
+    "spirit_id": "johnnie-walker-red",
+    "channel": "lotte",
+    "price_krw": 27300,
+    "recorded_at": "2026-05-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-082",
+    "spirit_id": "johnnie-walker-red",
+    "channel": "dailyshot",
+    "price_krw": 29400,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-083",
+    "spirit_id": "johnnie-walker-red",
+    "channel": "emart",
+    "price_krw": 29300,
+    "recorded_at": "2026-06-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-084",
+    "spirit_id": "johnnie-walker-red",
+    "channel": "costco",
+    "price_krw": 26500,
+    "recorded_at": "2026-07-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-085",
+    "spirit_id": "jose-cuervo-especial",
+    "channel": "dailyshot",
+    "price_krw": 26000,
+    "recorded_at": "2026-02-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-086",
+    "spirit_id": "jose-cuervo-especial",
+    "channel": "winenara",
+    "price_krw": 27700,
+    "recorded_at": "2026-05-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-087",
+    "spirit_id": "kahlua",
+    "channel": "dailyshot",
+    "price_krw": 21300,
+    "recorded_at": "2026-02-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-088",
+    "spirit_id": "kahlua",
+    "channel": "winenara",
+    "price_krw": 22000,
+    "recorded_at": "2026-02-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-089",
+    "spirit_id": "kahlua",
+    "channel": "lotte",
+    "price_krw": 22200,
+    "recorded_at": "2026-04-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-090",
+    "spirit_id": "laphroaig-10",
+    "channel": "winenara",
+    "price_krw": 65300,
+    "recorded_at": "2026-01-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-091",
+    "spirit_id": "laphroaig-10",
+    "channel": "dailyshot",
+    "price_krw": 66300,
+    "recorded_at": "2026-03-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-092",
+    "spirit_id": "macallan-12-sherry",
+    "channel": "emart",
+    "price_krw": 134600,
+    "recorded_at": "2026-01-20",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-093",
+    "spirit_id": "macallan-12-sherry",
+    "channel": "emart",
+    "price_krw": 132800,
+    "recorded_at": "2026-02-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-094",
+    "spirit_id": "macallan-12-sherry",
+    "channel": "winenara",
+    "price_krw": 132200,
+    "recorded_at": "2026-03-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-095",
+    "spirit_id": "makers-mark",
+    "channel": "costco",
+    "price_krw": 42800,
+    "recorded_at": "2026-03-24",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-096",
+    "spirit_id": "makers-mark",
+    "channel": "winenara",
+    "price_krw": 41600,
+    "recorded_at": "2026-06-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-097",
+    "spirit_id": "monkey-47",
+    "channel": "lotte",
+    "price_krw": 67200,
+    "recorded_at": "2026-02-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-098",
+    "spirit_id": "monkey-47",
+    "channel": "winenara",
+    "price_krw": 67100,
+    "recorded_at": "2026-05-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-099",
+    "spirit_id": "monkey-shoulder",
+    "channel": "costco",
+    "price_krw": 42300,
+    "recorded_at": "2026-02-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-100",
+    "spirit_id": "monkey-shoulder",
+    "channel": "emart",
+    "price_krw": 43100,
+    "recorded_at": "2026-04-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-101",
+    "spirit_id": "nikka-from-the-barrel",
+    "channel": "winenara",
+    "price_krw": 57500,
+    "recorded_at": "2026-01-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-102",
+    "spirit_id": "nikka-from-the-barrel",
+    "channel": "dailyshot",
+    "price_krw": 59000,
+    "recorded_at": "2026-07-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-103",
+    "spirit_id": "nikka-from-the-barrel",
+    "channel": "emart",
+    "price_krw": 60000,
+    "recorded_at": "2026-07-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-104",
+    "spirit_id": "patron-silver",
+    "channel": "lotte",
+    "price_krw": 80700,
+    "recorded_at": "2026-04-26",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-105",
+    "spirit_id": "patron-silver",
+    "channel": "emart",
+    "price_krw": 75400,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-106",
+    "spirit_id": "roku-gin",
+    "channel": "dailyshot",
+    "price_krw": 34000,
+    "recorded_at": "2026-01-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-107",
+    "spirit_id": "roku-gin",
+    "channel": "lotte",
+    "price_krw": 32500,
+    "recorded_at": "2026-01-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-108",
+    "spirit_id": "roku-gin",
+    "channel": "winenara",
+    "price_krw": 32900,
+    "recorded_at": "2026-06-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-109",
+    "spirit_id": "smirnoff-red",
+    "channel": "costco",
+    "price_krw": 16400,
+    "recorded_at": "2026-02-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-110",
+    "spirit_id": "smirnoff-red",
+    "channel": "lotte",
+    "price_krw": 16000,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-111",
+    "spirit_id": "smirnoff-red",
+    "channel": "gs25",
+    "price_krw": 15600,
+    "recorded_at": "2026-06-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-112",
+    "spirit_id": "suntory-kakubin",
+    "channel": "winenara",
+    "price_krw": 22600,
+    "recorded_at": "2026-01-24",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-113",
+    "spirit_id": "suntory-kakubin",
+    "channel": "lotte",
+    "price_krw": 21900,
+    "recorded_at": "2026-02-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-114",
+    "spirit_id": "suntory-kakubin",
+    "channel": "costco",
+    "price_krw": 23000,
+    "recorded_at": "2026-05-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-115",
+    "spirit_id": "suntory-kakubin",
+    "channel": "emart",
+    "price_krw": 23100,
+    "recorded_at": "2026-07-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-116",
+    "spirit_id": "talisker-10",
+    "channel": "winenara",
+    "price_krw": 60200,
+    "recorded_at": "2026-03-26",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-117",
+    "spirit_id": "talisker-10",
+    "channel": "dailyshot",
+    "price_krw": 65400,
+    "recorded_at": "2026-06-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-118",
+    "spirit_id": "talisker-10",
+    "channel": "lotte",
+    "price_krw": 56400,
+    "recorded_at": "2026-06-24",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-119",
+    "spirit_id": "tanqueray-london-dry",
+    "channel": "lotte",
+    "price_krw": 32700,
+    "recorded_at": "2026-01-25",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-120",
+    "spirit_id": "tanqueray-london-dry",
+    "channel": "winenara",
+    "price_krw": 34100,
+    "recorded_at": "2026-02-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-121",
+    "spirit_id": "tanqueray-london-dry",
+    "channel": "dailyshot",
+    "price_krw": 34700,
+    "recorded_at": "2026-03-18",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-122",
+    "spirit_id": "tanqueray-london-dry",
+    "channel": "costco",
+    "price_krw": 31700,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-123",
+    "spirit_id": "wild-turkey-101",
+    "channel": "dailyshot",
+    "price_krw": 34600,
+    "recorded_at": "2026-01-21",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-124",
+    "spirit_id": "wild-turkey-101",
+    "channel": "winenara",
+    "price_krw": 35600,
+    "recorded_at": "2026-03-06",
+    "is_sale": true,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-125",
+    "spirit_id": "wild-turkey-101",
+    "channel": "lotte",
+    "price_krw": 40100,
+    "recorded_at": "2026-05-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-126",
+    "spirit_id": "woodford-reserve",
+    "channel": "dailyshot",
+    "price_krw": 48800,
+    "recorded_at": "2026-01-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-127",
+    "spirit_id": "woodford-reserve",
+    "channel": "costco",
+    "price_krw": 48100,
+    "recorded_at": "2026-03-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-128",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "channel": "emart",
+    "price_krw": 125800,
+    "recorded_at": "2026-03-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-129",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "channel": "winenara",
+    "price_krw": 126800,
+    "recorded_at": "2026-04-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-130",
+    "spirit_id": "zacapa-23",
+    "channel": "dailyshot",
+    "price_krw": 95900,
+    "recorded_at": "2026-04-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-131",
+    "spirit_id": "zacapa-23",
+    "channel": "lotte",
+    "price_krw": 93400,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  }
+]

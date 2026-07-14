@@ -1,0 +1,3818 @@
+[
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "cu-seocho",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "cu-seocho",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "cu-seocho",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "cu-seocho",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "cu-seocho",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "cu-songpa",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "cu-songpa",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "cu-songpa",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "cu-songpa",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "cu-songpa",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": false,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": false,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": false,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "monkey-47",
+    "in_stock": false,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "talisker-10",
+    "in_stock": false,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "absolut-vodka",
+    "in_stock": false,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "ardbeg-10",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "buffalo-trace",
+    "in_stock": false,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": false,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "talisker-10",
+    "in_stock": false,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "absolut-vodka",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "aperol",
+    "in_stock": false,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "spirit_id": "zacapa-23",
+    "in_stock": false,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "aperol",
+    "in_stock": false,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": false,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "kahlua",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": false,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "spirit_id": "zacapa-23",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": false,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "jim-beam",
+    "in_stock": false,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": false,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "woodford-reserve",
+    "in_stock": false,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": false,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-gayang",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": false,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": false,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "hendricks-gin",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": false,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "kahlua",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": false,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": false,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": false,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": false,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": false,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "aperol",
+    "in_stock": false,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": false,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "disaronno",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": false,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": false,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": false,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "spirit_id": "smirnoff-red",
+    "in_stock": false,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "absolut-vodka",
+    "in_stock": false,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": false,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "jagermeister",
+    "in_stock": false,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "jim-beam",
+    "in_stock": false,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": false,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "woodford-reserve",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": false,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "hendricks-gin",
+    "in_stock": false,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "jagermeister",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": false,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "laphroaig-10",
+    "in_stock": false,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "absolut-vodka",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "aperol",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "bacardi-carta-blanca",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "baileys-original",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "ballantines-finest",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": false,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "beefeater-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "bombay-sapphire",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "buffalo-trace",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "campari",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "captain-morgan-spiced-gold",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "chivas-regal-12",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "cointreau",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "disaronno",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "gordons-london-dry",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "havana-club-3",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "jack-daniels-old-no-7",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "jagermeister",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "jim-beam",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "johnnie-walker-black",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "johnnie-walker-red",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "jose-cuervo-especial",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "kahlua",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "makers-mark",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "monkey-shoulder",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "roku-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "smirnoff-red",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "suntory-kakubin",
+    "in_stock": true,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "talisker-10",
+    "in_stock": false,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "tanqueray-london-dry",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "wild-turkey-101",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "woodford-reserve",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "ballantines-17",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-06-30"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "hendricks-gin",
+    "in_stock": false,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": true,
+    "last_checked": "2026-06-16"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "monkey-47",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": false,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-19"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": false,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "spirit_id": "zacapa-23",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-06-22"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": true,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": false,
+    "last_checked": "2026-06-18"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": false,
+    "last_checked": "2026-06-17"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "laphroaig-10",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": false,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "monkey-47",
+    "in_stock": false,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": false,
+    "last_checked": "2026-06-23"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-24"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "ardbeg-10",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "ballantines-17",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "balvenie-12-doublewood",
+    "in_stock": false,
+    "last_checked": "2026-06-20"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "diplomatico-reserva-exclusiva",
+    "in_stock": true,
+    "last_checked": "2026-06-21"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "don-julio-blanco",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "glenfiddich-12",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "glenlivet-12",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "glenmorangie-original-10",
+    "in_stock": true,
+    "last_checked": "2026-06-15"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "grey-goose",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "hendricks-gin",
+    "in_stock": true,
+    "last_checked": "2026-06-28"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "hibiki-harmony",
+    "in_stock": true,
+    "last_checked": "2026-06-26"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "johnnie-walker-green",
+    "in_stock": true,
+    "last_checked": "2026-06-27"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "laphroaig-10",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "macallan-12-sherry",
+    "in_stock": true,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "monkey-47",
+    "in_stock": false,
+    "last_checked": "2026-06-29"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "nikka-from-the-barrel",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "patron-silver",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "talisker-10",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "yamazaki-distillers-reserve",
+    "in_stock": true,
+    "last_checked": "2026-06-25"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "spirit_id": "zacapa-23",
+    "in_stock": true,
+    "last_checked": "2026-06-18"
+  }
+]

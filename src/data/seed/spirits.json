@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "johnnie-walker-red",
+    "name_ko": "조니워커 레드 레이블",
+    "name_en": "Johnnie Walker Red Label",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 28000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "스모키",
+      "시트러스",
+      "스파이시"
+    ],
+    "peat_level": 1,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "하이볼로 가장 즐겨 마시는 대중적인 스카치 위스키.",
+    "recommended_serve": [
+      "highball",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "johnnie-walker-black",
+    "name_ko": "조니워커 블랙 레이블",
+    "name_en": "Johnnie Walker Black Label",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 45000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "스모키",
+      "바닐라",
+      "건포도"
+    ],
+    "peat_level": 1,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "12년 숙성 원액을 블렌딩한 균형 잡힌 입문용 스카치 위스키.",
+    "recommended_serve": [
+      "highball",
+      "rocks"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "johnnie-walker-green",
+    "name_ko": "조니워커 그린 레이블",
+    "name_en": "Johnnie Walker Green Label",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 43,
+    "avg_price_krw": 75000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "몰트",
+      "과일",
+      "은은한 스모키"
+    ],
+    "peat_level": 1,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "4가지 싱글몰트만으로 블렌딩한 개성 강한 프리미엄 위스키.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "ballantines-finest",
+    "name_ko": "발렌타인 파이니스트",
+    "name_en": "Ballantine's Finest",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 27000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "꿀",
+      "바닐라",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "부드럽고 달콤해서 위스키 입문자에게 가장 많이 추천되는 스카치.",
+    "recommended_serve": [
+      "highball",
+      "rocks"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "ballantines-17",
+    "name_ko": "발렌타인 17년",
+    "name_en": "Ballantine's 17",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 95000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "꿀",
+      "오크",
+      "과일"
+    ],
+    "peat_level": 1,
+    "sweetness": 3,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "17년 숙성으로 깊고 부드러운 풍미를 지닌 선물용 프리미엄 위스키.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "chivas-regal-12",
+    "name_ko": "시바스 리갈 12년",
+    "name_en": "Chivas Regal 12",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 48000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "사과",
+      "꿀",
+      "바닐라"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "꿀과 과일향이 도드라지는 부드러운 12년 숙성 블렌디드 위스키.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "monkey-shoulder",
+    "name_ko": "몽키 숄더",
+    "name_en": "Monkey Shoulder",
+    "category": "whisky",
+    "subcategory": "blended",
+    "country": "스코틀랜드",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 42000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "몰트",
+      "오렌지"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "3가지 싱글몰트를 블렌딩해 칵테일 베이스로도 인기가 많은 위스키.",
+    "recommended_serve": [
+      "cocktail",
+      "rocks"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "glenfiddich-12",
+    "name_ko": "글렌피딕 12년",
+    "name_en": "Glenfiddich 12",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "스페이사이드",
+    "abv": 40,
+    "avg_price_krw": 55000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "배",
+      "오크",
+      "몰트"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "전 세계에서 가장 많이 팔리는 싱글몰트, 산뜻한 배향이 특징.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "glenlivet-12",
+    "name_ko": "글렌리벳 12년",
+    "name_en": "The Glenlivet 12",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "스페이사이드",
+    "abv": 40,
+    "avg_price_krw": 52000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "꽃향",
+      "사과",
+      "바닐라"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "꽃향과 과일향이 조화로운 스페이사이드 대표 싱글몰트 위스키.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "macallan-12-sherry",
+    "name_ko": "맥캘란 12년 셰리 오크",
+    "name_en": "The Macallan 12 Sherry Oak",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "스페이사이드",
+    "abv": 43,
+    "avg_price_krw": 130000,
+    "price_tier": "luxury",
+    "flavor_notes": [
+      "건포도",
+      "시나몬",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "셰리 캐스크 숙성으로 진하고 달콤한 풍미를 내는 명품 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "balvenie-12-doublewood",
+    "name_ko": "발베니 12년 더블우드",
+    "name_en": "The Balvenie 12 DoubleWood",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "스페이사이드",
+    "abv": 40,
+    "avg_price_krw": 97000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "꿀",
+      "건포도",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "버번과 셰리 캐스크에서 이중 숙성해 균형 잡힌 단맛을 지닌 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "laphroaig-10",
+    "name_ko": "라프로익 10년",
+    "name_en": "Laphroaig 10",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "아일라",
+    "abv": 40,
+    "avg_price_krw": 68000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "피트",
+      "스모키",
+      "요오드"
+    ],
+    "peat_level": 4,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "강렬한 피트향과 스모키함으로 유명한 아일라 대표 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "ardbeg-10",
+    "name_ko": "아드벡 10년",
+    "name_en": "Ardbeg 10",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "아일라",
+    "abv": 46,
+    "avg_price_krw": 72000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "피트",
+      "스모키",
+      "레몬"
+    ],
+    "peat_level": 5,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "아일라 위스키 중에서도 가장 강한 피트감을 자랑하는 마니아용 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "talisker-10",
+    "name_ko": "탈리스커 10년",
+    "name_en": "Talisker 10",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "아일 오브 스카이",
+    "abv": 45.8,
+    "avg_price_krw": 65000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "훈연",
+      "후추",
+      "바다향"
+    ],
+    "peat_level": 3,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "짠맛과 후추향이 어우러진 스카이섬 특유의 해양성 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "glenmorangie-original-10",
+    "name_ko": "글렌모렌지 오리지널 10년",
+    "name_en": "Glenmorangie Original 10",
+    "category": "whisky",
+    "subcategory": "single_malt",
+    "country": "스코틀랜드",
+    "region": "하이랜드",
+    "abv": 40,
+    "avg_price_krw": 58000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "복숭아",
+      "바닐라",
+      "꽃향"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가볍고 산뜻한 과일향으로 싱글몰트 입문자에게 좋은 하이랜드 위스키.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "buffalo-trace",
+    "name_ko": "버팔로 트레이스",
+    "name_en": "Buffalo Trace",
+    "category": "whisky",
+    "subcategory": "bourbon",
+    "country": "미국",
+    "region": "켄터키",
+    "abv": 45,
+    "avg_price_krw": 38000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "캐러멜",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가성비 좋은 켄터키 버번의 스테디셀러, 부드러운 단맛이 특징.",
+    "recommended_serve": [
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "makers-mark",
+    "name_ko": "메이커스 마크",
+    "name_en": "Maker's Mark",
+    "category": "whisky",
+    "subcategory": "bourbon",
+    "country": "미국",
+    "region": "켄터키",
+    "abv": 45,
+    "avg_price_krw": 42000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "캐러멜",
+      "밀",
+      "바닐라"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "밀을 사용해 부드럽고 달콤한 맛을 내는 붉은 밀랍 라벨의 버번.",
+    "recommended_serve": [
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "wild-turkey-101",
+    "name_ko": "와일드 터키 101",
+    "name_en": "Wild Turkey 101",
+    "category": "whisky",
+    "subcategory": "bourbon",
+    "country": "미국",
+    "region": "켄터키",
+    "abv": 50.5,
+    "avg_price_krw": 40000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "스파이시",
+      "캐러멜",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "높은 도수와 강한 개성으로 유명한 하이프루프 켄터키 버번.",
+    "recommended_serve": [
+      "rocks",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "jim-beam",
+    "name_ko": "짐 빔 화이트",
+    "name_en": "Jim Beam White",
+    "category": "whisky",
+    "subcategory": "bourbon",
+    "country": "미국",
+    "region": "켄터키",
+    "abv": 40,
+    "avg_price_krw": 25000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "옥수수",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가장 대중적인 가격의 버번, 하이볼로 편하게 즐기기 좋다.",
+    "recommended_serve": [
+      "highball",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "woodford-reserve",
+    "name_ko": "우드포드 리저브",
+    "name_en": "Woodford Reserve",
+    "category": "whisky",
+    "subcategory": "bourbon",
+    "country": "미국",
+    "region": "켄터키",
+    "abv": 43.2,
+    "avg_price_krw": 48000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "카카오",
+      "오렌지",
+      "캐러멜"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "초콜릿과 오렌지 뉘앙스가 어우러진 프리미엄 스몰배치 버번.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "jack-daniels-old-no-7",
+    "name_ko": "잭 다니엘스 올드 No.7",
+    "name_en": "Jack Daniel's Old No.7",
+    "category": "whisky",
+    "subcategory": "tennessee",
+    "country": "미국",
+    "region": "테네시",
+    "abv": 40,
+    "avg_price_krw": 35000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "캐러멜",
+      "스모키"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "숯 여과 공정을 거쳐 부드러운 맛을 내는 세계적인 테네시 위스키.",
+    "recommended_serve": [
+      "highball",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "suntory-kakubin",
+    "name_ko": "산토리 가쿠빈",
+    "name_en": "Suntory Kakubin",
+    "category": "whisky",
+    "subcategory": "japanese",
+    "country": "일본",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 22000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "허브",
+      "오렌지",
+      "몰트"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "일본 하이볼 문화를 대표하는 각진 병의 대중적인 재패니즈 위스키.",
+    "recommended_serve": [
+      "highball"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "hibiki-harmony",
+    "name_ko": "히비키 하모니",
+    "name_en": "Hibiki Harmony",
+    "category": "whisky",
+    "subcategory": "japanese",
+    "country": "일본",
+    "region": "",
+    "abv": 43,
+    "avg_price_krw": 110000,
+    "price_tier": "luxury",
+    "flavor_notes": [
+      "꽃향",
+      "꿀",
+      "화이트초콜릿"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "섬세하고 조화로운 향으로 선물용으로 인기 있는 재패니즈 블렌디드 위스키.",
+    "recommended_serve": [
+      "neat",
+      "highball"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "yamazaki-distillers-reserve",
+    "name_ko": "야마자키 디스틸러스 리저브",
+    "name_en": "Yamazaki Distiller's Reserve",
+    "category": "whisky",
+    "subcategory": "japanese",
+    "country": "일본",
+    "region": "오사카",
+    "abv": 43,
+    "avg_price_krw": 130000,
+    "price_tier": "luxury",
+    "flavor_notes": [
+      "미즈나라",
+      "과일",
+      "바닐라"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "일본 최초의 몰트 위스키 증류소가 만드는 대표 싱글몰트.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "nikka-from-the-barrel",
+    "name_ko": "니카 프롬 더 배럴",
+    "name_en": "Nikka From The Barrel",
+    "category": "whisky",
+    "subcategory": "japanese",
+    "country": "일본",
+    "region": "",
+    "abv": 51.4,
+    "avg_price_krw": 58000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "오크",
+      "스파이시",
+      "과일"
+    ],
+    "peat_level": 1,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "고도수 원액을 그대로 병입해 진한 풍미를 즐길 수 있는 재패니즈 위스키.",
+    "recommended_serve": [
+      "rocks",
+      "neat"
+    ],
+    "open_shelf_life_months": 30,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "tanqueray-london-dry",
+    "name_ko": "탱커레이 런던 드라이 진",
+    "name_en": "Tanqueray London Dry Gin",
+    "category": "gin",
+    "subcategory": "",
+    "country": "영국",
+    "region": "",
+    "abv": 47.3,
+    "avg_price_krw": 33000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "주니퍼",
+      "시트러스",
+      "후추"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "강렬한 주니퍼향이 특징인 대표적인 런던 드라이 진.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "bombay-sapphire",
+    "name_ko": "봄베이 사파이어",
+    "name_en": "Bombay Sapphire",
+    "category": "gin",
+    "subcategory": "",
+    "country": "영국",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 35000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "주니퍼",
+      "아몬드",
+      "레몬"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "10가지 보태니컬을 증기 침출해 부드러운 풍미를 내는 진.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "hendricks-gin",
+    "name_ko": "헨드릭스 진",
+    "name_en": "Hendrick's Gin",
+    "category": "gin",
+    "subcategory": "",
+    "country": "영국",
+    "region": "",
+    "abv": 41.4,
+    "avg_price_krw": 52000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "오이",
+      "장미",
+      "주니퍼"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "오이와 장미향이 독특하게 어우러진 개성 있는 프리미엄 진.",
+    "recommended_serve": [
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "monkey-47",
+    "name_ko": "몽키 47",
+    "name_en": "Monkey 47",
+    "category": "gin",
+    "subcategory": "",
+    "country": "독일",
+    "region": "슈바르츠발트",
+    "abv": 47,
+    "avg_price_krw": 68000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "베리",
+      "주니퍼",
+      "스파이시"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "47가지 보태니컬을 사용한 복합적인 풍미의 독일산 프리미엄 진.",
+    "recommended_serve": [
+      "cocktail",
+      "neat"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "beefeater-london-dry",
+    "name_ko": "비피터 런던 드라이 진",
+    "name_en": "Beefeater London Dry Gin",
+    "category": "gin",
+    "subcategory": "",
+    "country": "영국",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 28000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "주니퍼",
+      "시트러스",
+      "앤젤리카"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "런던에서 만들어지는 전통 방식의 클래식 드라이 진.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "roku-gin",
+    "name_ko": "로쿠 진",
+    "name_en": "Roku Gin",
+    "category": "gin",
+    "subcategory": "",
+    "country": "일본",
+    "region": "오사카",
+    "abv": 47,
+    "avg_price_krw": 33000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "벚꽃",
+      "유자",
+      "주니퍼"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "벚꽃과 유자 등 6가지 일본 보태니컬을 담은 재패니즈 진.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "gordons-london-dry",
+    "name_ko": "고든스 런던 드라이 진",
+    "name_en": "Gordon's London Dry Gin",
+    "category": "gin",
+    "subcategory": "",
+    "country": "영국",
+    "region": "",
+    "abv": 37.5,
+    "avg_price_krw": 19000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "주니퍼",
+      "시트러스"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가성비 좋게 즐길 수 있는 가장 대중적인 진토닉용 진.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "bacardi-carta-blanca",
+    "name_ko": "바카디 카르타 블랑카",
+    "name_en": "Bacardi Carta Blanca",
+    "category": "rum",
+    "subcategory": "",
+    "country": "푸에르토리코",
+    "region": "",
+    "abv": 37.5,
+    "avg_price_krw": 21000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "코코넛",
+      "가벼움"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가볍고 깔끔해서 모히토 등 칵테일 베이스로 가장 많이 쓰이는 화이트 럼.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "havana-club-3",
+    "name_ko": "하바나 클럽 아네호 3년",
+    "name_en": "Havana Club Añejo 3 Años",
+    "category": "rum",
+    "subcategory": "",
+    "country": "쿠바",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 25000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "카카오",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "쿠바 정통 모히토와 다이키리에 어울리는 골드 럼.",
+    "recommended_serve": [
+      "cocktail",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "captain-morgan-spiced-gold",
+    "name_ko": "캡틴 모건 스파이스드 골드",
+    "name_en": "Captain Morgan Spiced Gold",
+    "category": "rum",
+    "subcategory": "",
+    "country": "자메이카",
+    "region": "",
+    "abv": 35,
+    "avg_price_krw": 24000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "바닐라",
+      "시나몬",
+      "캐러멜"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "바닐라와 향신료가 더해져 콜라와 잘 어울리는 스파이스드 럼.",
+    "recommended_serve": [
+      "highball",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "diplomatico-reserva-exclusiva",
+    "name_ko": "디플로마티코 레세르바 엑스클루시바",
+    "name_en": "Diplomatico Reserva Exclusiva",
+    "category": "rum",
+    "subcategory": "",
+    "country": "베네수엘라",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 58000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "캐러멜",
+      "오렌지",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "진하고 부드러운 단맛으로 니트로 즐기기 좋은 프리미엄 럼.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "zacapa-23",
+    "name_ko": "론 사카파 23",
+    "name_en": "Ron Zacapa 23",
+    "category": "rum",
+    "subcategory": "",
+    "country": "과테말라",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 95000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "꿀",
+      "건포도",
+      "오크"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "솔레라 방식으로 숙성해 꿀처럼 진한 단맛을 내는 명품 럼.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "absolut-vodka",
+    "name_ko": "앱솔루트 보드카",
+    "name_en": "Absolut Vodka",
+    "category": "vodka",
+    "subcategory": "",
+    "country": "스웨덴",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 22000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "깔끔함",
+      "곡물"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "깨끗한 맛으로 칵테일 베이스로 가장 대중적인 보드카.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "grey-goose",
+    "name_ko": "그레이 구스",
+    "name_en": "Grey Goose",
+    "category": "vodka",
+    "subcategory": "",
+    "country": "프랑스",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 55000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "부드러움",
+      "곡물",
+      "미네랄"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "프랑스산 밀로 만들어 부드러운 목넘김을 자랑하는 프리미엄 보드카.",
+    "recommended_serve": [
+      "neat",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "smirnoff-red",
+    "name_ko": "스미노프 레드 라벨",
+    "name_en": "Smirnoff Red Label",
+    "category": "vodka",
+    "subcategory": "",
+    "country": "미국",
+    "region": "",
+    "abv": 37.5,
+    "avg_price_krw": 16000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "깔끔함",
+      "알코올감"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "가성비 좋고 어디서나 구하기 쉬운 가장 대중적인 보드카.",
+    "recommended_serve": [
+      "cocktail",
+      "highball"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "jose-cuervo-especial",
+    "name_ko": "호세 쿠엘보 에스페셜",
+    "name_en": "Jose Cuervo Especial",
+    "category": "tequila",
+    "subcategory": "",
+    "country": "멕시코",
+    "region": "할리스코",
+    "abv": 38,
+    "avg_price_krw": 27000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "아가베",
+      "카라멜",
+      "후추"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "마르가리타에 가장 많이 쓰이는 대중적인 골드 테킬라.",
+    "recommended_serve": [
+      "cocktail",
+      "rocks"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "patron-silver",
+    "name_ko": "패트론 실버",
+    "name_en": "Patrón Silver",
+    "category": "tequila",
+    "subcategory": "",
+    "country": "멕시코",
+    "region": "할리스코",
+    "abv": 40,
+    "avg_price_krw": 78000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "아가베",
+      "시트러스",
+      "후추"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "100% 블루 아가베로 만든 깔끔한 맛의 프리미엄 실버 테킬라.",
+    "recommended_serve": [
+      "neat",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "don-julio-blanco",
+    "name_ko": "돈 훌리오 블랑코",
+    "name_en": "Don Julio Blanco",
+    "category": "tequila",
+    "subcategory": "",
+    "country": "멕시코",
+    "region": "할리스코",
+    "abv": 38,
+    "avg_price_krw": 85000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "아가베",
+      "민트",
+      "시트러스"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "부드럽고 상큼해서 니트로도 즐길 수 있는 프리미엄 블랑코 테킬라.",
+    "recommended_serve": [
+      "neat",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 36,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "campari",
+    "name_ko": "캄파리",
+    "name_en": "Campari",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "이탈리아",
+    "region": "",
+    "abv": 25,
+    "avg_price_krw": 28000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "쌉쌀함",
+      "오렌지",
+      "허브"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "네그로니, 아메리카노 등 클래식 칵테일에 필수인 쓴맛 리큐르.",
+    "recommended_serve": [
+      "cocktail"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "aperol",
+    "name_ko": "아페롤",
+    "name_en": "Aperol",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "이탈리아",
+    "region": "",
+    "abv": 11,
+    "avg_price_krw": 26000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "오렌지",
+      "허브",
+      "상큼함"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "아페롤 스프리츠로 유명한 산뜻하고 가벼운 오렌지 리큐르.",
+    "recommended_serve": [
+      "cocktail"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "cointreau",
+    "name_ko": "쿠앵트로",
+    "name_en": "Cointreau",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "프랑스",
+    "region": "",
+    "abv": 40,
+    "avg_price_krw": 42000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "오렌지",
+      "달콤함"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "마르가리타, 코스모폴리탄에 쓰이는 대표적인 오렌지 리큐르.",
+    "recommended_serve": [
+      "cocktail"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "baileys-original",
+    "name_ko": "베일리스 오리지널",
+    "name_en": "Baileys Original Irish Cream",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "아일랜드",
+    "region": "",
+    "abv": 17,
+    "avg_price_krw": 25000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "크림",
+      "초콜릿",
+      "바닐라"
+    ],
+    "peat_level": 0,
+    "sweetness": 5,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "크리미하고 달콤해 그대로 마시거나 커피에 타 마시기 좋은 리큐르.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "kahlua",
+    "name_ko": "칼루아",
+    "name_en": "Kahlúa",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "멕시코",
+    "region": "",
+    "abv": 20,
+    "avg_price_krw": 22000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "커피",
+      "카카오",
+      "달콤함"
+    ],
+    "peat_level": 0,
+    "sweetness": 5,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "커피향이 진한 칵테일과 화이트 러시안에 필수인 커피 리큐르.",
+    "recommended_serve": [
+      "cocktail",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "disaronno",
+    "name_ko": "디사론노",
+    "name_en": "Disaronno Originale",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "이탈리아",
+    "region": "",
+    "abv": 28,
+    "avg_price_krw": 32000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "아몬드",
+      "바닐라",
+      "달콤함"
+    ],
+    "peat_level": 0,
+    "sweetness": 5,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "아몬드향이 은은한 이탈리아 대표 아마레토 리큐르.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "jagermeister",
+    "name_ko": "예거마이스터",
+    "name_en": "Jägermeister",
+    "category": "liqueur",
+    "subcategory": "",
+    "country": "독일",
+    "region": "",
+    "abv": 35,
+    "avg_price_krw": 30000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "허브",
+      "감초",
+      "스파이시"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "56가지 허브와 향신료로 만든 독일의 대표적인 허브 리큐르.",
+    "recommended_serve": [
+      "rocks",
+      "cocktail"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이"
+  }
+]

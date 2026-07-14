@@ -8,6 +8,13 @@ import type {
   UserProfile,
   CellarEntry,
   PriceAlert,
+  Spirit,
+  Cocktail,
+  CocktailIngredient,
+  Ingredient,
+  IngredientSubstitution,
+  BarInventoryItem,
+  RestockAlert,
 } from '../../types'
 import type { DataProvider } from './types'
 
@@ -127,6 +134,117 @@ export const supabaseProvider: DataProvider = {
     throwIf(error)
     const { data } = getSupabase().storage.from('cellar-photos').getPublicUrl(path)
     return data.publicUrl
+  },
+
+  // ===== BarMate 확장 =====
+  async listSpirits() {
+    const { data, error } = await getSupabase().from('spirits').select('*')
+    throwIf(error)
+    return (data ?? []) as Spirit[]
+  },
+  async getSpirit(id) {
+    const { data, error } = await getSupabase()
+      .from('spirits')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle()
+    throwIf(error)
+    return (data as Spirit) ?? null
+  },
+  async listCocktails() {
+    const { data, error } = await getSupabase().from('cocktails').select('*')
+    throwIf(error)
+    return (data ?? []) as Cocktail[]
+  },
+  async getCocktail(id) {
+    const { data, error } = await getSupabase()
+      .from('cocktails')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle()
+    throwIf(error)
+    return (data as Cocktail) ?? null
+  },
+  async listCocktailIngredients() {
+    const { data, error } = await getSupabase().from('cocktail_ingredients').select('*')
+    throwIf(error)
+    return (data ?? []) as CocktailIngredient[]
+  },
+  async listIngredients() {
+    const { data, error } = await getSupabase().from('mixers_and_ingredients').select('*')
+    throwIf(error)
+    return (data ?? []) as Ingredient[]
+  },
+  async listSubstitutions() {
+    const { data, error } = await getSupabase().from('ingredient_substitutions').select('*')
+    throwIf(error)
+    return (data ?? []) as IngredientSubstitution[]
+  },
+  async listSpiritPriceRecords(spiritId) {
+    const { data, error } = await getSupabase()
+      .from('price_records')
+      .select('*')
+      .eq('spirit_id', spiritId)
+      .order('recorded_at', { ascending: false })
+    throwIf(error)
+    return (data ?? []) as PriceRecord[]
+  },
+  async listSpiritStoreInventory(spiritId) {
+    const { data, error } = await getSupabase()
+      .from('store_inventory')
+      .select('*')
+      .eq('spirit_id', spiritId)
+    throwIf(error)
+    return (data ?? []) as StoreInventory[]
+  },
+
+  async listBarInventory() {
+    const { data, error } = await getSupabase().from('user_bar_inventory').select('*')
+    throwIf(error)
+    return (data ?? []) as BarInventoryItem[]
+  },
+  async addBarItem(item) {
+    const userId = await requireUserId()
+    const { data, error } = await getSupabase()
+      .from('user_bar_inventory')
+      .upsert({ ...item, user_id: userId }, { onConflict: 'user_id,ingredient_id' })
+      .select()
+      .single()
+    throwIf(error)
+    return data as BarInventoryItem
+  },
+  async updateBarItem(id, patch) {
+    const { error } = await getSupabase().from('user_bar_inventory').update(patch).eq('id', id)
+    throwIf(error)
+  },
+  async removeBarItem(id) {
+    const { error } = await getSupabase().from('user_bar_inventory').delete().eq('id', id)
+    throwIf(error)
+  },
+
+  async listRestockAlerts() {
+    const { data, error } = await getSupabase()
+      .from('restock_alerts')
+      .select('*')
+      .eq('is_active', true)
+    throwIf(error)
+    return (data ?? []) as RestockAlert[]
+  },
+  async addRestockAlert(spiritId, channel) {
+    const userId = await requireUserId()
+    const { error } = await getSupabase().from('restock_alerts').insert({
+      user_id: userId,
+      spirit_id: spiritId,
+      channel: channel ?? null,
+    })
+    throwIf(error)
+  },
+  async removeRestockAlert(id) {
+    const { error } = await getSupabase()
+      .from('restock_alerts')
+      .update({ is_active: false })
+      .eq('id', id)
+    throwIf(error)
   },
 
   async listAlerts() {

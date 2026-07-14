@@ -7,6 +7,13 @@ import type {
   UserProfile,
   CellarEntry,
   PriceAlert,
+  Spirit,
+  Cocktail,
+  CocktailIngredient,
+  Ingredient,
+  IngredientSubstitution,
+  BarInventoryItem,
+  RestockAlert,
 } from '../../types'
 import type { DataProvider } from './types'
 import winesJson from '../../data/seed/wines.json'
@@ -14,12 +21,22 @@ import priceRecordsJson from '../../data/seed/price_records.json'
 import storesJson from '../../data/seed/stores.json'
 import storeInventoryJson from '../../data/seed/store_inventory.json'
 import pairingsJson from '../../data/seed/pairings.json'
+import spiritsJson from '../../data/seed/spirits.json'
+import spiritPricesJson from '../../data/seed/spirit_prices.json'
+import spiritStoreInventoryJson from '../../data/seed/spirit_store_inventory.json'
+import ingredientsJson from '../../data/seed/ingredients.json'
+import cocktailsJson from '../../data/seed/cocktails.json'
+import cocktailIngredientsJson from '../../data/seed/cocktail_ingredients.json'
+import substitutionsJson from '../../data/seed/substitutions.json'
+import spiritPairingsJson from '../../data/seed/spirit_pairings.json'
 
 const LOCAL_USER = 'local-user'
 const KEYS = {
   profile: 'winemate.profile',
   cellar: 'winemate.cellar',
   alerts: 'winemate.alerts',
+  bar: 'winemate.bar',
+  restock: 'winemate.restock',
 } as const
 
 function load<T>(key: string, fallback: T): T {
@@ -39,7 +56,15 @@ const wines = winesJson as Wine[]
 const priceRecords = priceRecordsJson as PriceRecord[]
 const stores = storesJson as Store[]
 const storeInventory = storeInventoryJson as StoreInventory[]
-const pairings = pairingsJson as Pairing[]
+// 와인 페어링 + 스피릿/칵테일 안주 페어링 병합 (파일 분리 — 기존 시드 무수정)
+const pairings = [...(pairingsJson as Pairing[]), ...(spiritPairingsJson as Pairing[])]
+const spirits = spiritsJson as Spirit[]
+const spiritPrices = spiritPricesJson as PriceRecord[]
+const spiritStoreInventory = spiritStoreInventoryJson as StoreInventory[]
+const ingredients = ingredientsJson as Ingredient[]
+const cocktails = cocktailsJson as Cocktail[]
+const cocktailIngredients = cocktailIngredientsJson as CocktailIngredient[]
+const substitutions = substitutionsJson as IngredientSubstitution[]
 
 export const localProvider: DataProvider = {
   mode: 'local',
@@ -105,6 +130,85 @@ export const localProvider: DataProvider = {
       reader.onerror = () => reject(reader.error)
       reader.readAsDataURL(file)
     })
+  },
+
+  // ===== BarMate 확장 =====
+  async listSpirits() {
+    return spirits
+  },
+  async getSpirit(id) {
+    return spirits.find((s) => s.id === id) ?? null
+  },
+  async listCocktails() {
+    return cocktails
+  },
+  async getCocktail(id) {
+    return cocktails.find((c) => c.id === id) ?? null
+  },
+  async listCocktailIngredients() {
+    return cocktailIngredients
+  },
+  async listIngredients() {
+    return ingredients
+  },
+  async listSubstitutions() {
+    return substitutions
+  },
+  async listSpiritPriceRecords(spiritId) {
+    return spiritPrices.filter((p) => p.spirit_id === spiritId)
+  },
+  async listSpiritStoreInventory(spiritId) {
+    return spiritStoreInventory.filter((s) => s.spirit_id === spiritId)
+  },
+
+  async listBarInventory() {
+    return load<BarInventoryItem[]>(KEYS.bar, [])
+  },
+  async addBarItem(item) {
+    const items = load<BarInventoryItem[]>(KEYS.bar, [])
+    // 같은 재료 중복 등록 방지 (unique(user_id, ingredient_id) 미러)
+    const existing = items.find((i) => i.ingredient_id === item.ingredient_id)
+    if (existing) return existing
+    const created: BarInventoryItem = { ...item, id: crypto.randomUUID(), user_id: LOCAL_USER }
+    save(KEYS.bar, [created, ...items])
+    return created
+  },
+  async updateBarItem(id, patch) {
+    const items = load<BarInventoryItem[]>(KEYS.bar, [])
+    save(
+      KEYS.bar,
+      items.map((i) => (i.id === id ? { ...i, ...patch, id: i.id, user_id: i.user_id } : i)),
+    )
+  },
+  async removeBarItem(id) {
+    const items = load<BarInventoryItem[]>(KEYS.bar, [])
+    save(
+      KEYS.bar,
+      items.filter((i) => i.id !== id),
+    )
+  },
+
+  async listRestockAlerts() {
+    return load<RestockAlert[]>(KEYS.restock, [])
+  },
+  async addRestockAlert(spiritId, channel) {
+    const alerts = load<RestockAlert[]>(KEYS.restock, [])
+    const created: RestockAlert = {
+      id: crypto.randomUUID(),
+      user_id: LOCAL_USER,
+      spirit_id: spiritId,
+      channel: channel ?? null,
+      is_active: true,
+      created_at: new Date().toISOString(),
+    }
+    save(KEYS.restock, [created, ...alerts])
+  },
+  async removeRestockAlert(id) {
+    const alerts = load<RestockAlert[]>(KEYS.restock, [])
+    save(
+      KEYS.restock,
+      alerts.filter((a) => a.id !== id),
+    )
   },
 
   async listAlerts() {

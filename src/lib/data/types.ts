@@ -7,6 +7,14 @@ import type {
   UserProfile,
   CellarEntry,
   PriceAlert,
+  Spirit,
+  Cocktail,
+  CocktailIngredient,
+  Ingredient,
+  IngredientSubstitution,
+  BarInventoryItem,
+  RestockAlert,
+  Channel,
 } from '../../types'
 
 // 모든 데이터 접근의 계약. UI는 이 인터페이스만 사용한다 (local/supabase 모드 무관).
@@ -34,4 +42,28 @@ export interface DataProvider {
   listAlerts(): Promise<PriceAlert[]>
   addAlert(wineId: string, targetPrice: number): Promise<void>
   removeAlert(id: string): Promise<void>
+
+  // ===== BarMate 확장 =====
+
+  // 공개 카탈로그
+  listSpirits(): Promise<Spirit[]>
+  getSpirit(id: string): Promise<Spirit | null>
+  listCocktails(): Promise<Cocktail[]>
+  getCocktail(id: string): Promise<Cocktail | null>
+  listCocktailIngredients(): Promise<CocktailIngredient[]>
+  listIngredients(): Promise<Ingredient[]>
+  listSubstitutions(): Promise<IngredientSubstitution[]>
+  listSpiritPriceRecords(spiritId: string): Promise<PriceRecord[]>
+  listSpiritStoreInventory(spiritId: string): Promise<StoreInventory[]>
+
+  // 홈바 인벤토리
+  listBarInventory(): Promise<BarInventoryItem[]>
+  addBarItem(item: Omit<BarInventoryItem, 'id' | 'user_id'>): Promise<BarInventoryItem>
+  updateBarItem(id: string, patch: Partial<BarInventoryItem>): Promise<void>
+  removeBarItem(id: string): Promise<void>
+
+  // 입고 알림
+  listRestockAlerts(): Promise<RestockAlert[]>
+  addRestockAlert(spiritId: string, channel?: Channel): Promise<void>
+  removeRestockAlert(id: string): Promise<void>
 }

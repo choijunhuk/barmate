@@ -1,0 +1,168 @@
+[
+  { "cocktail_id": "gin-tonic", "ingredient_id": "gin-dry", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "gin-tonic", "ingredient_id": "tonic-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "gin-tonic", "ingredient_id": "lime-wedge", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 2 },
+
+  { "cocktail_id": "whisky-highball", "ingredient_id": "whisky-blended-scotch", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "whisky-highball", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "whisky-highball", "ingredient_id": "lemon-peel", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 2 },
+
+  { "cocktail_id": "negroni", "ingredient_id": "gin-dry", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "negroni", "ingredient_id": "campari", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "negroni", "ingredient_id": "sweet-vermouth", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "negroni", "ingredient_id": "orange-peel", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "old-fashioned", "ingredient_id": "bourbon", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "old-fashioned", "ingredient_id": "sugar-cube", "amount": 1, "unit": "piece", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "old-fashioned", "ingredient_id": "angostura-bitters", "amount": 2, "unit": "dash", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "old-fashioned", "ingredient_id": "orange-peel", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "mojito", "ingredient_id": "rum-white", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "mojito", "ingredient_id": "lime-juice", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "mojito", "ingredient_id": "simple-syrup", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "mojito", "ingredient_id": "mint-leaves", "amount": 8, "unit": "piece", "is_optional": false, "sort_order": 3 },
+  { "cocktail_id": "mojito", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 4 },
+  { "cocktail_id": "mojito", "ingredient_id": "lime-wedge", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 5 },
+
+  { "cocktail_id": "margarita", "ingredient_id": "tequila-blanco", "amount": 50, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "margarita", "ingredient_id": "triple-sec", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "margarita", "ingredient_id": "lime-juice", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "margarita", "ingredient_id": "salt", "amount": 1, "unit": "dash", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "daiquiri", "ingredient_id": "rum-white", "amount": 50, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "daiquiri", "ingredient_id": "lime-juice", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "daiquiri", "ingredient_id": "simple-syrup", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "manhattan", "ingredient_id": "rye-whiskey", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "manhattan", "ingredient_id": "sweet-vermouth", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "manhattan", "ingredient_id": "angostura-bitters", "amount": 2, "unit": "dash", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "manhattan", "ingredient_id": "maraschino-cherry", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "whiskey-sour", "ingredient_id": "bourbon", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "whiskey-sour", "ingredient_id": "lemon-juice", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "whiskey-sour", "ingredient_id": "simple-syrup", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "whiskey-sour", "ingredient_id": "egg-white", "amount": 15, "unit": "ml", "is_optional": true, "sort_order": 3 },
+  { "cocktail_id": "whiskey-sour", "ingredient_id": "angostura-bitters", "amount": 1, "unit": "dash", "is_optional": true, "sort_order": 4 },
+
+  { "cocktail_id": "moscow-mule", "ingredient_id": "vodka-plain", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "moscow-mule", "ingredient_id": "ginger-beer", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "moscow-mule", "ingredient_id": "lime-juice", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "cuba-libre", "ingredient_id": "rum-white", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "cuba-libre", "ingredient_id": "cola", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "cuba-libre", "ingredient_id": "lime-juice", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "aperol-spritz", "ingredient_id": "aperol", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "aperol-spritz", "ingredient_id": "prosecco", "amount": 90, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "aperol-spritz", "ingredient_id": "soda-water", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "aperol-spritz", "ingredient_id": "orange-slice", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "martini", "ingredient_id": "gin-dry", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "martini", "ingredient_id": "dry-vermouth", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "martini", "ingredient_id": "green-olive", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 2 },
+
+  { "cocktail_id": "gimlet", "ingredient_id": "gin-dry", "amount": 60, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "gimlet", "ingredient_id": "lime-juice", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "gimlet", "ingredient_id": "simple-syrup", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "tom-collins", "ingredient_id": "gin-dry", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "tom-collins", "ingredient_id": "lemon-juice", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "tom-collins", "ingredient_id": "simple-syrup", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "tom-collins", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 3 },
+  { "cocktail_id": "tom-collins", "ingredient_id": "lemon-wedge", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 4 },
+
+  { "cocktail_id": "cosmopolitan", "ingredient_id": "vodka-plain", "amount": 40, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "cosmopolitan", "ingredient_id": "triple-sec", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "cosmopolitan", "ingredient_id": "cranberry-juice", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "cosmopolitan", "ingredient_id": "lime-juice", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 3 },
+
+  { "cocktail_id": "espresso-martini", "ingredient_id": "vodka-plain", "amount": 50, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "espresso-martini", "ingredient_id": "coffee-liqueur", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "espresso-martini", "ingredient_id": "espresso-shot", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "espresso-martini", "ingredient_id": "simple-syrup", "amount": 10, "unit": "ml", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "white-russian", "ingredient_id": "vodka-plain", "amount": 50, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "white-russian", "ingredient_id": "coffee-liqueur", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "white-russian", "ingredient_id": "heavy-cream", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "black-russian", "ingredient_id": "vodka-plain", "amount": 50, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "black-russian", "ingredient_id": "coffee-liqueur", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "pina-colada", "ingredient_id": "rum-white", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "pina-colada", "ingredient_id": "cream-of-coconut", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "pina-colada", "ingredient_id": "pineapple-juice", "amount": 90, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "pina-colada", "ingredient_id": "pineapple-wedge", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "boulevardier", "ingredient_id": "bourbon", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "boulevardier", "ingredient_id": "campari", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "boulevardier", "ingredient_id": "sweet-vermouth", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "amaretto-sour", "ingredient_id": "amaretto", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "amaretto-sour", "ingredient_id": "lemon-juice", "amount": 25, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "amaretto-sour", "ingredient_id": "simple-syrup", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "amaretto-sour", "ingredient_id": "egg-white", "amount": 15, "unit": "ml", "is_optional": true, "sort_order": 3 },
+
+  { "cocktail_id": "sidecar", "ingredient_id": "brandy-vs", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "sidecar", "ingredient_id": "cointreau-liqueur", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "sidecar", "ingredient_id": "lemon-juice", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "paloma", "ingredient_id": "tequila-blanco", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "paloma", "ingredient_id": "grapefruit-juice", "amount": 90, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "paloma", "ingredient_id": "soda-water", "amount": 20, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "paloma", "ingredient_id": "lime-juice", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 3 },
+  { "cocktail_id": "paloma", "ingredient_id": "salt", "amount": 1, "unit": "dash", "is_optional": true, "sort_order": 4 },
+
+  { "cocktail_id": "french-75", "ingredient_id": "gin-dry", "amount": 30, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "french-75", "ingredient_id": "lemon-juice", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "french-75", "ingredient_id": "simple-syrup", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 2 },
+  { "cocktail_id": "french-75", "ingredient_id": "sparkling-wine", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 3 },
+
+  { "cocktail_id": "jack-cola", "ingredient_id": "tennessee-whiskey", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "jack-cola", "ingredient_id": "cola", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "bourbon-ginger", "ingredient_id": "bourbon", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "bourbon-ginger", "ingredient_id": "ginger-ale", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "campari-soda", "ingredient_id": "campari", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "campari-soda", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "aperol-soda", "ingredient_id": "aperol", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "aperol-soda", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "kahlua-milk", "ingredient_id": "coffee-liqueur", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "kahlua-milk", "ingredient_id": "milk", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "screwdriver", "ingredient_id": "vodka-plain", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "screwdriver", "ingredient_id": "orange-juice", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "vodka-tonic", "ingredient_id": "vodka-plain", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "vodka-tonic", "ingredient_id": "tonic-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "rum-cola", "ingredient_id": "rum-white", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "rum-cola", "ingredient_id": "cola", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "rum-cola", "ingredient_id": "lime-wedge", "amount": 1, "unit": "piece", "is_optional": true, "sort_order": 2 },
+
+  { "cocktail_id": "gin-ginger", "ingredient_id": "gin-dry", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "gin-ginger", "ingredient_id": "ginger-ale", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "tea-highball", "ingredient_id": "whisky-blended-scotch", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "tea-highball", "ingredient_id": "black-tea", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "greyhound", "ingredient_id": "vodka-plain", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "greyhound", "ingredient_id": "grapefruit-juice", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+
+  { "cocktail_id": "tequila-sunrise", "ingredient_id": "tequila-blanco", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "tequila-sunrise", "ingredient_id": "orange-juice", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "tequila-sunrise", "ingredient_id": "grenadine", "amount": 15, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "dark-n-stormy", "ingredient_id": "rum-dark", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "dark-n-stormy", "ingredient_id": "ginger-beer", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "dark-n-stormy", "ingredient_id": "lime-juice", "amount": 10, "unit": "ml", "is_optional": false, "sort_order": 2 },
+
+  { "cocktail_id": "salty-dog", "ingredient_id": "vodka-plain", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "salty-dog", "ingredient_id": "grapefruit-juice", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 },
+  { "cocktail_id": "salty-dog", "ingredient_id": "salt", "amount": 1, "unit": "dash", "is_optional": true, "sort_order": 2 },
+
+  { "cocktail_id": "melon-soda", "ingredient_id": "melon-liqueur", "amount": 45, "unit": "ml", "is_optional": false, "sort_order": 0 },
+  { "cocktail_id": "melon-soda", "ingredient_id": "soda-water", "amount": 1, "unit": "filled", "is_optional": false, "sort_order": 1 }
+]
