@@ -6,6 +6,7 @@ import { cellarStats } from '../../lib/cellar'
 import { formatKrw, TYPE_LABEL } from '../../components/ui/WineCard'
 import { Empty, Loading } from '../../components/ui/states'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
 
 const TYPE_EMOJI: Record<string, string> = {
   red: '🍷',
@@ -13,19 +14,32 @@ const TYPE_EMOJI: Record<string, string> = {
   sparkling: '🍾',
   dessert: '🍯',
   rose: '🌸',
+  spirit: '🥃',
+  cocktail: '🍸',
   custom: '✍️',
+}
+
+const EXTRA_TYPE_LABEL: Record<string, string> = {
+  spirit: '스피릿',
+  cocktail: '칵테일',
+  custom: '직접 입력',
 }
 
 export default function CellarStatsPage() {
   const [entries, setEntries] = useState<CellarEntry[] | null>(null)
   const { wines, load } = useWineStore()
+  const { spirits, cocktails, load: loadBar } = useBarStore()
 
   useEffect(() => {
     void load()
+    void loadBar()
     void data.listCellarEntries().then(setEntries)
-  }, [load])
+  }, [load, loadBar])
 
-  const stats = useMemo(() => (entries ? cellarStats(entries, wines) : null), [entries, wines])
+  const stats = useMemo(
+    () => (entries ? cellarStats(entries, wines, spirits, cocktails) : null),
+    [entries, wines, spirits, cocktails],
+  )
 
   if (!entries || !stats) return <Loading />
 
@@ -69,7 +83,8 @@ export default function CellarStatsPage() {
               {Object.entries(stats.byType).map(([type, count]) => (
                 <div key={type} className="flex items-center gap-2 text-sm">
                   <span className="w-16 shrink-0 text-xs text-gray-500">
-                    {TYPE_EMOJI[type]} {type === 'custom' ? '직접 입력' : TYPE_LABEL[type as keyof typeof TYPE_LABEL]}
+                    {TYPE_EMOJI[type]}{' '}
+                    {EXTRA_TYPE_LABEL[type] ?? TYPE_LABEL[type as keyof typeof TYPE_LABEL]}
                   </span>
                   <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
                     <div

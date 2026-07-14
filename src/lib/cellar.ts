@@ -1,4 +1,4 @@
-import type { CellarEntry, UserProfile, Wine, WineType } from '../types'
+import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine, WineType } from '../types'
 
 // 4점 이상 준 와인들의 속성 평균 → 온보딩 취향과 7:3 블렌딩
 export function learnTasteFromCellar(
@@ -40,14 +40,21 @@ export function openDaysLeft(entry: CellarEntry, wine: Wine | null, today: Date)
 
 export interface CellarStats {
   total: number
-  byType: Partial<Record<WineType | 'custom', number>>
+  byType: Partial<Record<WineType | 'spirit' | 'cocktail' | 'custom', number>>
   avgRating: number | null
   avgPrice: number | null
   byMonth: { month: string; count: number }[]
 }
 
-export function cellarStats(entries: CellarEntry[], wines: Wine[]): CellarStats {
+export function cellarStats(
+  entries: CellarEntry[],
+  wines: Wine[],
+  spirits: Spirit[] = [],
+  cocktails: Cocktail[] = [],
+): CellarStats {
   const wineById = new Map(wines.map((w) => [w.id, w]))
+  const spiritById = new Map(spirits.map((s) => [s.id, s]))
+  const cocktailIds = new Set(cocktails.map((c) => c.id))
   const byType: CellarStats['byType'] = {}
   let priceSum = 0
   let priceCount = 0
@@ -55,10 +62,12 @@ export function cellarStats(entries: CellarEntry[], wines: Wine[]): CellarStats 
 
   for (const e of entries) {
     const wine = e.wine_id ? wineById.get(e.wine_id) : undefined
-    const type = wine?.type ?? 'custom'
+    const spirit = e.spirit_id ? spiritById.get(e.spirit_id) : undefined
+    const type = wine?.type ?? (spirit ? 'spirit' : e.cocktail_id && cocktailIds.has(e.cocktail_id) ? 'cocktail' : 'custom')
     byType[type] = (byType[type] ?? 0) + 1
-    if (wine) {
-      priceSum += wine.avg_price_krw
+    const price = wine?.avg_price_krw ?? spirit?.avg_price_krw
+    if (price !== undefined) {
+      priceSum += price
       priceCount++
     }
     const month = e.drank_at.slice(0, 7)

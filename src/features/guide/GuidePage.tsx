@@ -7,6 +7,7 @@ import { ROADMAPS } from './roadmaps'
 import { SERVING_GUIDES } from './serving'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
 
 export default function GuidePage() {
   return (
@@ -17,6 +18,7 @@ export default function GuidePage() {
           { to: '', label: '용어사전', end: true },
           { to: 'roadmap', label: '입문 로드맵' },
           { to: 'serving', label: '서빙 가이드' },
+          { to: 'bartending', label: '바텐딩 기초' },
         ].map((t) => (
           <NavLink
             key={t.label}
@@ -36,6 +38,7 @@ export default function GuidePage() {
         <Route index element={<Glossary />} />
         <Route path="roadmap" element={<Roadmaps />} />
         <Route path="serving" element={<Serving />} />
+        <Route path="bartending" element={<Bartending />} />
       </Routes>
     </div>
   )
@@ -93,15 +96,25 @@ function Roadmaps() {
   useEffect(() => {
     void data.listCellarEntries().then(setEntries)
   }, [])
+  // 와인 + 스피릿 기록 모두 로드맵 진행률에 반영
   const drankIds = useMemo(
-    () => new Set(entries.map((e) => e.wine_id).filter(Boolean)),
+    () => new Set(entries.flatMap((e) => [e.wine_id, e.spirit_id].filter(Boolean))),
     [entries],
   )
   const { wines, load } = useWineStore()
+  const { spirits, load: loadBar } = useBarStore()
   useEffect(() => {
     void load()
-  }, [load])
-  const wineById = useMemo(() => new Map(wines.map((w) => [w.id, w])), [wines])
+    void loadBar()
+  }, [load, loadBar])
+  const wineById = useMemo(
+    () =>
+      new Map<string, { name_ko: string }>([
+        ...wines.map((w) => [w.id, w] as const),
+        ...spirits.map((s) => [s.id, s] as const),
+      ]),
+    [wines, spirits],
+  )
 
   return (
     <div className="mt-4 space-y-4">
@@ -156,6 +169,49 @@ function Roadmaps() {
       <p className="text-center text-[11px] text-gray-400">
         셀러 다이어리에 기록하면 진행률이 자동으로 채워져요
       </p>
+    </div>
+  )
+}
+
+const BARTENDING_BASICS = [
+  {
+    emoji: '🍸',
+    title: '셰이킹 vs 스터링, 언제 뭘 쓰나',
+    body: '주스·시럽·크림·계란처럼 잘 안 섞이는 재료가 들어가면 셰이크(강하게 흔들기), 술로만 이루어진 칵테일(마티니·네그로니·맨해튼)은 스터(저어주기)예요. 셰이킹은 공기가 들어가 텍스처가 가볍고 탁해지고, 스터링은 맑고 실키하게 유지돼요.',
+  },
+  {
+    emoji: '🧊',
+    title: '얼음이 반이다',
+    body: '집 얼음은 작아서 빨리 녹아 칵테일이 금방 밍밍해져요. 편의점 컵얼음(크고 단단함)이나 대형 얼음틀을 쓰면 확 달라져요. 잔에는 얼음을 아끼지 말고 가득 — 많을수록 천천히 녹아요.',
+  },
+  {
+    emoji: '🧰',
+    title: '기본 도구 3종이면 충분',
+    body: '① 지거(계량컵, 없으면 소주잔 약 50ml) ② 바 스푼(긴 티스푼으로 대체 가능) ③ 셰이커(밀폐 텀블러로 대체 가능). 전문 도구는 취미가 붙은 다음에 사도 늦지 않아요.',
+  },
+  {
+    emoji: '🍋',
+    title: '시트러스는 즉석에서',
+    body: '병에 든 레몬·라임즙보다 생과일을 그 자리에서 짜는 게 맛 차이가 가장 커요. 하나 사면 4~5잔 분량이고, 남은 즙은 냉장 3~4일 안에 쓰세요.',
+  },
+  {
+    emoji: '🥃',
+    title: '비싼 술로 시작하지 않기',
+    body: '칵테일 베이스는 1~3만원대면 충분해요. 진토닉에 몽키47보다 탱커레이가 아깝지 않고, 하이볼엔 가쿠빈이 정석이에요. 좋은 술은 니트로 즐기세요.',
+  },
+]
+
+function Bartending() {
+  return (
+    <div className="mt-4 space-y-3">
+      {BARTENDING_BASICS.map((b) => (
+        <div key={b.title} className="rounded-2xl bg-white p-4 shadow-sm">
+          <h2 className="font-bold">
+            {b.emoji} {b.title}
+          </h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{b.body}</p>
+        </div>
+      ))}
     </div>
   )
 }

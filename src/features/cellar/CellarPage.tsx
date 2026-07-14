@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
-import type { CellarEntry, Wine } from '../../types'
+import type { CellarEntry, Cocktail, Spirit, Wine } from '../../types'
 import { data } from '../../lib/data'
 import { compressImage, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
+import { spiritMonthsLeft } from '../../lib/spirit'
+import { useBarStore } from '../../stores/useBarStore'
 import { Empty, Loading } from '../../components/ui/states'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useWineStore } from '../../stores/useWineStore'
@@ -29,17 +31,21 @@ function CellarList() {
   const addWineId = params.get('add')
   const [showForm, setShowForm] = useState(Boolean(addWineId))
   const { wines, load: loadWines } = useWineStore()
+  const { spirits, cocktails, load: loadBar } = useBarStore()
   const { profile, save: saveProfile, load: loadProfile } = useProfileStore()
 
   const refresh = useCallback(() => data.listCellarEntries().then(setEntries), [])
 
   useEffect(() => {
     void loadWines()
+    void loadBar()
     void loadProfile()
     void refresh()
-  }, [loadWines, loadProfile, refresh])
+  }, [loadWines, loadBar, loadProfile, refresh])
 
   const wineById = useMemo(() => new Map(wines.map((w) => [w.id, w])), [wines])
+  const spiritById = useMemo(() => new Map(spirits.map((s) => [s.id, s])), [spirits])
+  const cocktailById = useMemo(() => new Map(cocktails.map((c) => [c.id, c])), [cocktails])
 
   // 기록 변경 시 취향 자동 학습 (4점+ 와인 평균과 7:3 블렌딩)
   async function relearn(updated: CellarEntry[]) {
@@ -82,6 +88,8 @@ function CellarList() {
       {showForm && (
         <EntryForm
           wines={wines}
+          spirits={spirits}
+          cocktails={cocktails}
           initialWineId={addWineId}
           onDone={async () => {
             setShowForm(false)
@@ -107,7 +115,20 @@ function CellarList() {
         ) : (
           entries.map((e) => {
             const wine = e.wine_id ? (wineById.get(e.wine_id) ?? null) : null
+            const spirit = e.spirit_id ? (spiritById.get(e.spirit_id) ?? null) : null
+            const cocktail = e.cocktail_id ? (cocktailById.get(e.cocktail_id) ?? null) : null
+            const displayName =
+              wine?.name_ko ?? spirit?.name_ko ?? cocktail?.name_ko ?? e.custom_wine_name
+            const typeLabel = wine
+              ? TYPE_LABEL[wine.type]
+              : spirit
+                ? '스피릿'
+                : cocktail
+                  ? '칵테일'
+                  : null
+            // 오픈 타이머: 와인은 일 단위, 스피릿은 월 단위 (E4 게이트)
             const dday = openDaysLeft(e, wine, new Date())
+            const monthsLeft = spirit ? spiritMonthsLeft(e.opened_at, spirit, new Date()) : null
             return (
               <div key={e.id} className="rounded-2xl bg-white p-4 shadow-sm">
                 <div className="flex items-start gap-3">
@@ -121,10 +142,10 @@ function CellarList() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold">
-                        {wine ? wine.name_ko : e.custom_wine_name}
-                        {wine && (
+                        {displayName}
+                        {typeLabel && (
                           <span className="ml-1.5 text-[11px] font-normal text-gray-400">
-                            {TYPE_LABEL[wine.type]}
+                            {typeLabel}
                           </span>
                         )}
                       </p>
@@ -146,8 +167,8 @@ function CellarList() {
                 </div>
 
                 <div className="mt-3 flex items-center gap-2">
-                  {dday === null ? (
-                    wine && (
+                  {e.opened_at === null ? (
+                    (wine || spirit) && (
                       <button
                         type="button"
                         onClick={() => markOpened(e)}
@@ -156,7 +177,23 @@ function CellarList() {
                         🍾 오늘 땄어요
                       </button>
                     )
-                  ) : (
+                  ) : monthsLeft !== null ? (
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        monthsLeft < 0
+                          ? 'bg-gray-100 text-gray-400'
+                          : monthsLeft <= 1
+                            ? 'bg-amber-50 text-amber-600'
+                            : 'bg-green-50 text-green-700'
+                      }`}
+                    >
+                      {monthsLeft < 0
+                        ? '권장 기한 지남'
+                        : monthsLeft === 0
+                          ? '이번 달까지 권장'
+                          : `${monthsLeft}개월 남음`}
+                    </span>
+                  ) : dday !== null ? (
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         dday < 0
@@ -168,7 +205,7 @@ function CellarList() {
                     >
                       {dday < 0 ? '마감 지남' : dday === 0 ? '오늘까지!' : `D-${dday}`}
                     </span>
-                  )}
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => remove(e)}
@@ -187,19 +224,31 @@ function CellarList() {
   )
 }
 
+type BeverageSelection =
+  | { kind: 'wine'; id: string; name: string }
+  | { kind: 'spirit'; id: string; name: string }
+  | { kind: 'cocktail'; id: string; name: string }
+
 function EntryForm({
   wines,
+  spirits,
+  cocktails,
   initialWineId,
   onDone,
   onCancel,
 }: {
   wines: Wine[]
+  spirits: Spirit[]
+  cocktails: Cocktail[]
   initialWineId: string | null
   onDone: () => Promise<void>
   onCancel: () => void
 }) {
   const [wineQuery, setWineQuery] = useState('')
-  const [wineId, setWineId] = useState<string | null>(initialWineId)
+  const initialWine = initialWineId ? wines.find((w) => w.id === initialWineId) : null
+  const [selection, setSelection] = useState<BeverageSelection | null>(
+    initialWine ? { kind: 'wine', id: initialWine.id, name: initialWine.name_ko } : null,
+  )
   const [customName, setCustomName] = useState('')
   const [rating, setRating] = useState(4)
   const [oneLiner, setOneLiner] = useState('')
@@ -208,14 +257,24 @@ function EntryForm({
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
-  const selected = wineId ? wines.find((w) => w.id === wineId) : null
-  const matches = wineQuery.trim()
-    ? wines.filter((w) => w.name_ko.includes(wineQuery) || w.id.includes(wineQuery)).slice(0, 5)
+  // 와인·스피릿·칵테일 통합 검색
+  const matches: BeverageSelection[] = wineQuery.trim()
+    ? [
+        ...wines
+          .filter((w) => w.name_ko.includes(wineQuery) || w.id.includes(wineQuery))
+          .map((w) => ({ kind: 'wine' as const, id: w.id, name: w.name_ko })),
+        ...spirits
+          .filter((s) => s.name_ko.includes(wineQuery) || s.id.includes(wineQuery))
+          .map((s) => ({ kind: 'spirit' as const, id: s.id, name: s.name_ko })),
+        ...cocktails
+          .filter((c) => c.name_ko.includes(wineQuery) || c.id.includes(wineQuery))
+          .map((c) => ({ kind: 'cocktail' as const, id: c.id, name: c.name_ko })),
+      ].slice(0, 6)
     : []
 
   async function submit() {
-    if (!wineId && !customName.trim()) {
-      setError('와인을 선택하거나 이름을 직접 입력해주세요')
+    if (!selection && !customName.trim()) {
+      setError('술을 선택하거나 이름을 직접 입력해주세요')
       return
     }
     setSaving(true)
@@ -227,8 +286,10 @@ function EntryForm({
         photoUrl = await data.uploadPhoto(compressed)
       }
       await data.addCellarEntry({
-        wine_id: wineId,
-        custom_wine_name: wineId ? null : customName.trim(),
+        wine_id: selection?.kind === 'wine' ? selection.id : null,
+        spirit_id: selection?.kind === 'spirit' ? selection.id : null,
+        cocktail_id: selection?.kind === 'cocktail' ? selection.id : null,
+        custom_wine_name: selection ? null : customName.trim(),
         rating,
         one_liner: oneLiner.trim(),
         photo_url: photoUrl,
@@ -249,10 +310,15 @@ function EntryForm({
 
   return (
     <div className="mt-3 rounded-2xl border border-wine-100 bg-wine-50/50 p-4">
-      {selected ? (
+      {selection ? (
         <div className="flex items-center justify-between rounded-xl bg-white p-3">
-          <span className="text-sm font-semibold">{selected.name_ko}</span>
-          <button type="button" onClick={() => setWineId(null)} className="text-xs text-gray-400">
+          <span className="text-sm font-semibold">
+            {selection.name}
+            <span className="ml-1.5 text-[11px] font-normal text-gray-400">
+              {selection.kind === 'wine' ? '와인' : selection.kind === 'spirit' ? '스피릿' : '칵테일'}
+            </span>
+          </span>
+          <button type="button" onClick={() => setSelection(null)} className="text-xs text-gray-400">
             변경
           </button>
         </div>
@@ -261,20 +327,23 @@ function EntryForm({
           <input
             value={wineQuery}
             onChange={(e) => setWineQuery(e.target.value)}
-            placeholder="와인 검색 (예: 몬테스)"
+            placeholder="와인·위스키·칵테일 검색 (예: 몬테스, 하이볼)"
             className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
           />
-          {matches.map((w) => (
+          {matches.map((m) => (
             <button
-              key={w.id}
+              key={`${m.kind}-${m.id}`}
               type="button"
               onClick={() => {
-                setWineId(w.id)
+                setSelection(m)
                 setWineQuery('')
               }}
-              className="mt-1 block w-full rounded-lg bg-white px-3 py-2 text-left text-sm"
+              className="mt-1 flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left text-sm"
             >
-              {w.name_ko}
+              <span>{m.name}</span>
+              <span className="text-[10px] text-gray-400">
+                {m.kind === 'wine' ? '🍷 와인' : m.kind === 'spirit' ? '🥃 스피릿' : '🍸 칵테일'}
+              </span>
             </button>
           ))}
           <input

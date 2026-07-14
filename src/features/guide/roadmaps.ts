@@ -140,4 +140,44 @@ export const ROADMAPS: Roadmap[] = [
       },
     ],
   },
+  // BarMate: 위스키 로드맵 — wine_ids 필드에 spirit id 사용 (다이어리 spirit_id 기록과 연동)
+  {
+    id: 'whisky-soft-start',
+    name: '위스키 부드러운 시작',
+    emoji: '🥃',
+    description:
+      '위스키가 독하고 어렵게 느껴진다면 이 순서로. 달콤한 버번에서 시작해 스모키한 아일라까지, 단계마다 새로운 세계가 열려요.',
+    steps: [
+      {
+        order: 1,
+        title: '버번 — 달콤한 입문',
+        wine_ids: ['buffalo-trace', 'makers-mark'],
+        goal: '바닐라와 카라멜의 단맛으로 위스키와 친해져보세요. 하이볼부터 시작해도 좋아요.',
+      },
+      {
+        order: 2,
+        title: '블렌디드 — 부드러운 균형',
+        wine_ids: ['ballantines-finest', 'johnnie-walker-black', 'monkey-shoulder'],
+        goal: '여러 원액을 섞어 만든 균형 잡힌 맛. 니트로 마셔보며 향을 찾아보세요.',
+      },
+      {
+        order: 3,
+        title: '셰리 캐스크 — 과일의 깊이',
+        wine_ids: ['macallan-12-sherry', 'balvenie-12-doublewood', 'glenfiddich-12'],
+        goal: '셰리 와인 통에서 숙성된 건포도·견과 풍미. 싱글몰트의 세계가 시작돼요.',
+      },
+      {
+        order: 4,
+        title: '라이트 피트 — 스모크 맛보기',
+        wine_ids: ['talisker-10', 'johnnie-walker-green'],
+        goal: '은은한 훈연 향에 적응하는 단계. 바다 내음과 후추의 알싸함을 느껴보세요.',
+      },
+      {
+        order: 5,
+        title: '아일라 — 피트의 정점',
+        wine_ids: ['laphroaig-10', 'ardbeg-10'],
+        goal: '정로환(?) 소리 듣는 강렬한 피트. 여기까지 오면 당신도 위스키 덕후예요.',
+      },
+    ],
+  },
 ]
