@@ -1,0 +1,42 @@
+{
+  "agents": [
+    {
+      "agent_id": "aseed-wines-8a878bd712645386",
+      "agent_type": "seed-wines",
+      "started_at": "2026-07-14T17:55:14.232Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:03:02.968Z",
+      "duration_ms": 468736
+    },
+    {
+      "agent_id": "aseed-pairings-3b31e86f42a26caa",
+      "agent_type": "seed-pairings",
+      "started_at": "2026-07-14T18:03:47.281Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:09:27.204Z",
+      "duration_ms": 339923
+    },
+    {
+      "agent_id": "aseed-stores-bc9b3be1c35306b4",
+      "agent_type": "seed-stores",
+      "started_at": "2026-07-14T18:04:08.422Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:06:40.830Z",
+      "duration_ms": 152408
+    },
+    {
+      "agent_id": "acontent-p8-7ff57051bdfd98a8",
+      "agent_type": "content-p8",
+      "started_at": "2026-07-14T18:12:42.626Z",
+      "parent_mode": "none",
+      "status": "running"
+    }
+  ],
+  "total_spawned": 4,
+  "total_completed": 3,
+  "total_failed": 0,
+  "last_updated": "2026-07-14T18:12:42.876Z"
+}

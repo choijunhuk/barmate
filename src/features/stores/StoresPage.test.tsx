@@ -1,0 +1,32 @@
+// Phase 4 게이트: 위치 권한 거부 시 지역 선택 드롭다운 폴백
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import StoresPage from './StoresPage'
+
+beforeEach(() => {
+  // jsdom에 geolocation 없음 → getCurrentPosition이 null 반환 → 폴백 경로
+  vi.stubGlobal('navigator', { ...navigator, geolocation: undefined })
+})
+
+describe('StoresPage 폴백', () => {
+  it('위치 권한 없음 → 지역 드롭다운 렌더', async () => {
+    render(
+      <MemoryRouter initialEntries={['/stores']}>
+        <StoresPage />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByLabelText(/지역을 선택하세요/)).toBeInTheDocument()
+    // 매장 리스트도 함께 렌더 (지도 키 없어도 리스트는 항상)
+    expect(await screen.findAllByText(/스마트오더|매장/)).toBeTruthy()
+  })
+
+  it('법적 고지 문구 표시', async () => {
+    render(
+      <MemoryRouter initialEntries={['/stores']}>
+        <StoresPage />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByText(/매장 픽업/)).toBeInTheDocument()
+  })
+})

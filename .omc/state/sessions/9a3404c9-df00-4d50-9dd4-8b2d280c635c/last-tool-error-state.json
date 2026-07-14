@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"ls -la src/data/seed/ && for f in src/data/seed/*.json; do echo \\\"$f: $(node -e \\\"console.log(JSON.parse(require('fs').readFileSync('$f')).length)\\\" 2>/dev/null || echo 'invalid/partial')\\...",
+  "error": "Exit code 1\ntotal 0\ndrwxr-xr-x  2 choi  staff  64  7월 15 02:51 .\ndrwxr-xr-x  3 choi  staff  96  7월 15 02:51 ..\n(eval):1: no matches found: src/data/seed/*.json",
+  "timestamp": "2026-07-14T17:59:08.577Z",
+  "retry_count": 1
+}

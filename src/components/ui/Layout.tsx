@@ -1,4 +1,5 @@
 import { Outlet, NavLink } from 'react-router-dom'
+import AgeGate from './AgeGate'
 
 const tabs = [
   { to: '/', label: '홈', icon: '🏠' },
@@ -11,6 +12,7 @@ const tabs = [
 export default function Layout() {
   return (
     <div className="mx-auto flex min-h-svh max-w-lg flex-col bg-white shadow-sm">
+      <AgeGate />
       <main className="flex-1 pb-20">
         <Outlet />
       </main>

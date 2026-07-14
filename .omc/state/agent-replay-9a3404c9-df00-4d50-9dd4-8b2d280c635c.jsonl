@@ -1,0 +1,7 @@
+{"t":0,"agent":"aseed-w","agent_type":"seed-wines","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-w","agent_type":"seed-wines","event":"agent_stop","success":true,"duration_ms":468736}
+{"t":0,"agent":"aseed-p","agent_type":"seed-pairings","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-stores","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-stores","event":"agent_stop","success":true,"duration_ms":152408}
+{"t":0,"agent":"aseed-p","agent_type":"seed-pairings","event":"agent_stop","success":true,"duration_ms":339923}
+{"t":0,"agent":"aconten","agent_type":"content-p8","event":"agent_start","parent_mode":"none"}

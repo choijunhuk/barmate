@@ -1,0 +1,94 @@
+import { describe, it, expect } from 'vitest'
+import { cellarStats, learnTasteFromCellar, openDaysLeft } from './cellar'
+import type { CellarEntry, UserProfile, Wine } from '../types'
+
+const wine = (over: Partial<Wine> & { id: string }): Wine =>
+  ({
+    type: 'red',
+    sweetness: 3,
+    acidity: 3,
+    body: 3,
+    avg_price_krw: 20000,
+    open_shelf_life_days: 3,
+    ...over,
+  }) as Wine
+
+const entry = (over: Partial<CellarEntry> & { id: string }): CellarEntry => ({
+  user_id: 'u',
+  wine_id: null,
+  custom_wine_name: null,
+  rating: 4,
+  one_liner: '',
+  photo_url: null,
+  drank_at: '2026-07-01',
+  opened_at: null,
+  tags: [],
+  ...over,
+})
+
+const profile: UserProfile = {
+  user_id: 'u',
+  taste_sweetness: 1,
+  taste_acidity: 3,
+  taste_body: 3,
+  taste_adventure: 3,
+  budget_default: 30000,
+  onboarding_completed: true,
+}
+
+describe('learnTasteFromCellar', () => {
+  it('4점+ 와인 평균과 7:3 블렌딩', () => {
+    const wines = [wine({ id: 'sweet', sweetness: 5 })]
+    const entries = [entry({ id: 'e1', wine_id: 'sweet', rating: 5 })]
+    const learned = learnTasteFromCellar(profile, entries, wines)
+    // 1*0.7 + 5*0.3 = 2.2 → 2
+    expect(learned.taste_sweetness).toBe(2)
+  })
+
+  it('3점 이하 기록은 무시', () => {
+    const wines = [wine({ id: 'sweet', sweetness: 5 })]
+    const entries = [entry({ id: 'e1', wine_id: 'sweet', rating: 3 })]
+    expect(learnTasteFromCellar(profile, entries, wines)).toEqual(profile)
+  })
+
+  it('직접 입력(wine_id 없음)은 무시', () => {
+    const entries = [entry({ id: 'e1', custom_wine_name: '수제 와인', rating: 5 })]
+    expect(learnTasteFromCellar(profile, entries, [])).toEqual(profile)
+  })
+})
+
+describe('openDaysLeft', () => {
+  const w = wine({ id: 'w', open_shelf_life_days: 3 })
+  it('오픈 당일 → 3일 남음', () => {
+    expect(openDaysLeft(entry({ id: 'e', opened_at: '2026-07-15' }), w, new Date(2026, 6, 15))).toBe(3)
+  })
+  it('마감일 → 0', () => {
+    expect(openDaysLeft(entry({ id: 'e', opened_at: '2026-07-12' }), w, new Date(2026, 6, 15))).toBe(0)
+  })
+  it('지남 → 음수', () => {
+    expect(openDaysLeft(entry({ id: 'e', opened_at: '2026-07-10' }), w, new Date(2026, 6, 15))).toBe(-2)
+  })
+  it('오픈 안 함 → null', () => {
+    expect(openDaysLeft(entry({ id: 'e' }), w, new Date())).toBeNull()
+  })
+})
+
+describe('cellarStats', () => {
+  it('타입 분포/평균/월별 집계', () => {
+    const wines = [wine({ id: 'r', type: 'red', avg_price_krw: 30000 })]
+    const entries = [
+      entry({ id: '1', wine_id: 'r', rating: 5, drank_at: '2026-06-10' }),
+      entry({ id: '2', custom_wine_name: '직접', rating: 3, drank_at: '2026-07-01' }),
+    ]
+    const s = cellarStats(entries, wines)
+    expect(s.total).toBe(2)
+    expect(s.byType.red).toBe(1)
+    expect(s.byType.custom).toBe(1)
+    expect(s.avgRating).toBe(4)
+    expect(s.avgPrice).toBe(30000)
+    expect(s.byMonth).toEqual([
+      { month: '2026-06', count: 1 },
+      { month: '2026-07', count: 1 },
+    ])
+  })
+})

@@ -1,0 +1,91 @@
+{
+  "updatedAt": "2026-07-14T18:12:42.626Z",
+  "missions": [
+    {
+      "id": "session:9a3404c9-df00-4d50-9dd4-8b2d280c635c:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-07-14T17:55:14.232Z",
+      "updatedAt": "2026-07-14T18:12:42.626Z",
+      "status": "running",
+      "workerCount": 4,
+      "taskCounts": {
+        "total": 4,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 1,
+        "completed": 3,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "seed-wines:aseed-w",
+          "role": "seed-wines",
+          "ownership": "aseed-wines-8a878bd712645386",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T18:03:02.968Z"
+        },
+        {
+          "name": "seed-pairings:aseed-p",
+          "role": "seed-pairings",
+          "ownership": "aseed-pairings-3b31e86f42a26caa",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T18:09:27.204Z"
+        },
+        {
+          "name": "seed-stores:aseed-s",
+          "role": "seed-stores",
+          "ownership": "aseed-stores-bc9b3be1c35306b4",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T18:06:40.830Z"
+        },
+        {
+          "name": "content-p8:aconten",
+          "role": "content-p8",
+          "ownership": "acontent-p8-7ff57051bdfd98a8",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T18:12:42.626Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-stop:aseed-stores-bc9b3be1c35306b4:2026-07-14T18:06:40.830Z",
+          "at": "2026-07-14T18:06:40.830Z",
+          "kind": "completion",
+          "agent": "seed-stores:aseed-s",
+          "detail": "completed",
+          "sourceKey": "session-stop:aseed-stores-bc9b3be1c35306b4"
+        },
+        {
+          "id": "session-stop:aseed-pairings-3b31e86f42a26caa:2026-07-14T18:09:27.204Z",
+          "at": "2026-07-14T18:09:27.204Z",
+          "kind": "completion",
+          "agent": "seed-pairings:aseed-p",
+          "detail": "completed",
+          "sourceKey": "session-stop:aseed-pairings-3b31e86f42a26caa"
+        },
+        {
+          "id": "session-start:acontent-p8-7ff57051bdfd98a8:2026-07-14T18:12:42.626Z",
+          "at": "2026-07-14T18:12:42.626Z",
+          "kind": "update",
+          "agent": "content-p8:aconten",
+          "detail": "started content-p8:aconten",
+          "sourceKey": "session-start:acontent-p8-7ff57051bdfd98a8"
+        }
+      ]
+    }
+  ]
+}

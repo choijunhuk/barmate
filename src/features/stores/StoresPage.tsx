@@ -1,3 +1,145 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import type { Store, StoreInventory } from '../../types'
+import { data } from '../../lib/data'
+import { SEOUL_REGIONS, distanceKm, formatDistance, getCurrentPosition } from '../../lib/geo'
+import { CHANNEL_LABEL } from '../../lib/price'
+import { Empty, Loading } from '../../components/ui/states'
+import KakaoMap from './KakaoMap'
+import { useWineStore } from '../../stores/useWineStore'
+
+type Position = { lat: number; lng: number }
+
 export default function StoresPage() {
-  return <div className="p-6 text-center text-gray-400">stores — 준비 중</div>
+  const [params] = useSearchParams()
+  const wineId = params.get('wine')
+  const { wines, load: loadWines } = useWineStore()
+
+  const [stores, setStores] = useState<Store[] | null>(null)
+  const [inventory, setInventory] = useState<StoreInventory[]>([])
+  const [pos, setPos] = useState<Position | null>(null)
+  const [posDenied, setPosDenied] = useState(false)
+  const [region, setRegion] = useState(0)
+
+  useEffect(() => {
+    void loadWines()
+    void data.listStores().then(setStores)
+    if (wineId) void data.listStoreInventory(wineId).then(setInventory)
+    void getCurrentPosition().then((p) => {
+      if (p) setPos(p)
+      else setPosDenied(true)
+    })
+  }, [wineId, loadWines])
+
+  const center = pos ?? SEOUL_REGIONS[region]
+  const wine = wineId ? wines.find((w) => w.id === wineId) : null
+  const stockByStore = useMemo(
+    () => new Map(inventory.map((iv) => [iv.store_id, iv])),
+    [inventory],
+  )
+
+  const sorted = useMemo(() => {
+    if (!stores) return []
+    let list = stores
+    if (wineId) list = list.filter((s) => stockByStore.has(s.id))
+    return [...list]
+      .map((s) => ({ store: s, dist: distanceKm(center.lat, center.lng, s.lat, s.lng) }))
+      .sort((a, b) => a.dist - b.dist)
+  }, [stores, wineId, stockByStore, center])
+
+  const hasMapKey = Boolean(import.meta.env.VITE_KAKAO_MAP_KEY)
+
+  if (!stores) return <Loading />
+
+  return (
+    <div className="p-4">
+      <h1 className="px-1 text-xl font-bold">픽업 매장 찾기</h1>
+      {wine && (
+        <p className="mt-1 px-1 text-sm text-gray-500">
+          <b className="text-wine-700">{wine.name_ko}</b> 재고가 있는 매장이에요
+        </p>
+      )}
+
+      <div className="mt-3 rounded-2xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
+        ⚖️ 주류는 <b>온라인 결제 후 매장 픽업</b>만 가능합니다 (통신판매 불가).
+        스마트오더 뱃지가 있는 매장은 앱에서 미리 주문할 수 있어요.
+      </div>
+
+      {posDenied && (
+        <div className="mt-3">
+          <label htmlFor="region" className="px-1 text-xs text-gray-400">
+            위치 권한이 꺼져 있어요 — 지역을 선택하세요
+          </label>
+          <select
+            id="region"
+            value={region}
+            onChange={(e) => setRegion(Number(e.target.value))}
+            className="mt-1 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm"
+          >
+            {SEOUL_REGIONS.map((r, i) => (
+              <option key={r.name} value={i}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {hasMapKey ? (
+        <div className="mt-3">
+          <KakaoMap stores={sorted.map((s) => s.store)} center={center} />
+        </div>
+      ) : (
+        <p className="mt-3 rounded-2xl bg-gray-50 p-3 text-center text-xs text-gray-400">
+          지도는 Kakao Maps 키 설정 시 표시돼요 — 아래 리스트로 확인하세요
+        </p>
+      )}
+
+      <div className="mt-4 space-y-2">
+        {sorted.length === 0 ? (
+          <Empty title="조건에 맞는 매장이 없어요" hint="다른 지역을 선택해보세요" />
+        ) : (
+          sorted.map(({ store, dist }) => {
+            const stock = stockByStore.get(store.id)
+            return (
+              <div key={store.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold">
+                      {store.name}
+                      <span className="ml-1.5 text-[11px] font-normal text-gray-400">
+                        {CHANNEL_LABEL[store.channel]}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-gray-500">{store.address}</p>
+                    <p className="mt-0.5 text-xs text-gray-400">{store.phone}</p>
+                  </div>
+                  <span className="shrink-0 text-sm font-bold text-wine-700">
+                    {formatDistance(dist)}
+                  </span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {store.smart_order_available && (
+                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
+                      📱 스마트오더
+                    </span>
+                  )}
+                  {stock &&
+                    (stock.in_stock ? (
+                      <span className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-700">
+                        ✅ 재고 있음 ({stock.last_checked} 확인)
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
+                        재고 없음 ({stock.last_checked} 확인)
+                      </span>
+                    ))}
+                </div>
+              </div>
+            )
+          })
+        )}
+      </div>
+    </div>
+  )
 }
