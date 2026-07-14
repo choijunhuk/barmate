@@ -1,3 +1,149 @@
+import { useEffect, useMemo, useState } from 'react'
+import { planParty } from '../../lib/party'
+import { listFoodNames } from '../../lib/pairing'
+import WineCard, { formatKrw } from '../../components/ui/WineCard'
+import { Loading } from '../../components/ui/states'
+import { useWineStore } from '../../stores/useWineStore'
+
+const BUDGETS = [50000, 100000, 150000, 300000]
+
 export default function PartyPage() {
-  return <div className="p-6 text-center text-gray-400">party — 준비 중</div>
+  const { wines, pairings, loaded, load } = useWineStore()
+  const [people, setPeople] = useState(4)
+  const [menus, setMenus] = useState<string[]>([])
+  const [budget, setBudget] = useState(100000)
+  const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const foodOptions = useMemo(() => listFoodNames(pairings).slice(0, 24), [pairings])
+  const plan = useMemo(
+    () => (submitted ? planParty(wines, pairings, { people, menus, budget }) : null),
+    [submitted, wines, pairings, people, menus, budget],
+  )
+
+  if (!loaded) return <Loading />
+
+  function toggleMenu(m: string) {
+    setSubmitted(false)
+    setMenus((prev) => (prev.includes(m) ? prev.filter((x) => x !== m) : [...prev, m]))
+  }
+
+  return (
+    <div className="p-4">
+      <h1 className="px-1 text-xl font-bold">🎉 홈파티 모드</h1>
+      <p className="mt-1 px-1 text-sm text-gray-500">인원·메뉴·예산으로 와인 코스를 짜드려요</p>
+
+      <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-gray-700">몇 명이서 마셔요?</h2>
+        <div className="mt-2 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setPeople(Math.max(2, people - 1))
+              setSubmitted(false)
+            }}
+            className="h-10 w-10 rounded-full bg-gray-100 text-lg font-bold"
+            aria-label="인원 줄이기"
+          >
+            −
+          </button>
+          <span className="w-14 text-center text-xl font-bold">{people}명</span>
+          <button
+            type="button"
+            onClick={() => {
+              setPeople(Math.min(12, people + 1))
+              setSubmitted(false)
+            }}
+            className="h-10 w-10 rounded-full bg-gray-100 text-lg font-bold"
+            aria-label="인원 늘리기"
+          >
+            +
+          </button>
+        </div>
+      </section>
+
+      <section className="mt-3 rounded-2xl bg-white p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-gray-700">메뉴 (복수 선택)</h2>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {foodOptions.map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => toggleMenu(f)}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                menus.includes(f) ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-3 rounded-2xl bg-white p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-gray-700">총 예산</h2>
+        <div className="mt-2 grid grid-cols-4 gap-1.5">
+          {BUDGETS.map((b) => (
+            <button
+              key={b}
+              type="button"
+              onClick={() => {
+                setBudget(b)
+                setSubmitted(false)
+              }}
+              className={`rounded-xl py-2 text-xs font-medium ${
+                budget === b ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              }`}
+            >
+              {b / 10000}만원
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <button
+        type="button"
+        onClick={() => setSubmitted(true)}
+        disabled={menus.length === 0}
+        className="mt-4 w-full rounded-2xl bg-wine-600 py-3.5 font-bold text-white disabled:opacity-40"
+      >
+        {menus.length === 0 ? '메뉴를 골라주세요' : '코스 추천받기'}
+      </button>
+
+      {plan && !plan.ok && (
+        <div className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
+          💸 {plan.message}
+        </div>
+      )}
+
+      {plan?.ok && (
+        <section className="mt-5">
+          <div className="rounded-2xl bg-wine-950 p-4 text-white">
+            <p className="text-sm">
+              🍾 총 <b>{plan.totalBottles}병</b> · <b>{formatKrw(plan.totalPrice)}</b>
+            </p>
+            <p className="mt-1 text-xs text-wine-200">
+              병당 5잔 기준, 1인당 약 <b>{plan.glassesPerPerson}잔</b>
+            </p>
+          </div>
+          <div className="mt-3 space-y-3">
+            {plan.slots.map((s, i) => (
+              <div key={`${s.wine.id}-${i}`}>
+                <p className="px-1 pb-1 text-xs font-bold text-wine-600">
+                  {i + 1}. {s.role}
+                </p>
+                <WineCard wine={s.wine} reason={s.reason} />
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-center text-[11px] text-gray-400">
+            시세는 참고용이며 매장별로 다를 수 있어요
+          </p>
+        </section>
+      )}
+    </div>
+  )
 }
