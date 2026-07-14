@@ -1,13 +1,17 @@
 {
   "version": 1,
   "entries": {
+    "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
+      "last_emitted_at_ms": 1784053784850,
+      "message": "Verify changes work after editing. Test functionality before marking complete."
+    },
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
-      "last_emitted_at_ms": 1784053210373,
+      "last_emitted_at_ms": 1784053579061,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
     },
-    "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
-      "last_emitted_at_ms": 1784053104266,
-      "message": "Verify changes work after editing. Test functionality before marking complete."
+    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+      "last_emitted_at_ms": 1784053549356,
+      "message": "Read multiple files in parallel when possible for faster analysis."
     },
     "3f5e1ed3980a5eb6dfaac3b4eb901f45f888a520a0b4a1327b84dfa00ef35785": {
       "last_emitted_at_ms": 1784052760619,
@@ -21,14 +25,10 @@
       "last_emitted_at_ms": 1784052225474,
       "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 페어링 시드 100+ 작성"
     },
-    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
-      "last_emitted_at_ms": 1784052030354,
-      "message": "Read multiple files in parallel when possible for faster analysis."
-    },
     "efdcd4dec712e233381c2518cde98ab8839b9acf33c70c3e3af5b13733b4ea2a": {
       "last_emitted_at_ms": 1784051710470,
       "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 와인 시드 데이터 60종 작성"
     }
   },
-  "updated_at": "2026-07-14T18:20:10.373Z"
+  "updated_at": "2026-07-14T18:29:44.850Z"
 }

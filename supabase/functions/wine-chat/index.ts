@@ -22,10 +22,7 @@ Deno.serve(async (req) => {
   const userId = await requireUser(req)
   if (!userId) return jsonResponse({ error: '로그인이 필요해요' }, 401)
 
-  const sb = serviceClient()
-  if (!(await consumeQuota(sb, userId, 'chat')))
-    return jsonResponse({ error: '오늘 대화 횟수(10회)를 다 썼어요. 내일 다시!' }, 429)
-
+  // 입력 검증을 먼저 — 잘못된 요청이 쿼터를 소모하지 않도록
   let body: { message?: string; budget_max?: number; type?: string }
   try {
     body = await req.json()
@@ -35,6 +32,10 @@ Deno.serve(async (req) => {
   const message = body.message?.trim()
   if (!message) return jsonResponse({ error: '메시지가 비어 있어요' }, 400)
   if (message.length > 500) return jsonResponse({ error: '질문이 너무 길어요' }, 400)
+
+  const sb = serviceClient()
+  if (!(await consumeQuota(sb, userId, 'chat')))
+    return jsonResponse({ error: '오늘 대화 횟수(10회)를 다 썼어요. 내일 다시!' }, 429)
 
   // 후보 필터링: 예산/타입 조건 → 저가부터 다양하게 20개
   let query = sb

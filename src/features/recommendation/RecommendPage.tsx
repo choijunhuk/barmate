@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { recommend, spinRoulette } from '../../lib/recommend'
+import { encodeProfile } from '../../lib/share'
 import type { Wine, WineType } from '../../types'
 import { useProfileStore } from '../../stores/useProfileStore'
 import { useWineStore } from '../../stores/useWineStore'
@@ -108,7 +109,6 @@ function ShareTasteButton() {
   if (!profile) return null
 
   async function share() {
-    const { encodeProfile } = await import('../../lib/share')
     const url = `${location.origin}/share/${encodeProfile(profile!)}`
     try {
       if (navigator.share) {

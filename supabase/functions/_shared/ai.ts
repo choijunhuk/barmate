@@ -23,36 +23,21 @@ export async function requireUser(req: Request): Promise<string | null> {
   return data.user?.id ?? null
 }
 
-// true = 사용 가능(카운트 증가됨), false = 한도 초과
+// true = 사용 가능(카운트 증가됨), false = 한도 초과.
+// DB 함수에서 원자적으로 증가시켜 동시 요청 경쟁(TOCTOU)으로 한도를 넘길 수 없다.
 export async function consumeQuota(
   sb: SupabaseClient,
   userId: string,
   kind: 'scan' | 'chat',
 ): Promise<boolean> {
-  const col = kind === 'scan' ? 'scan_count' : 'chat_count'
   const limit = kind === 'scan' ? DAILY_SCAN_LIMIT : DAILY_CHAT_LIMIT
-  const today = new Date().toISOString().slice(0, 10)
-
-  const { data } = await sb
-    .from('ai_usage')
-    .select('scan_count, chat_count')
-    .eq('user_id', userId)
-    .eq('used_on', today)
-    .maybeSingle()
-
-  const current = (data?.[col] as number | undefined) ?? 0
-  if (current >= limit) return false
-
-  await sb.from('ai_usage').upsert(
-    {
-      user_id: userId,
-      used_on: today,
-      scan_count: kind === 'scan' ? current + 1 : (data?.scan_count ?? 0),
-      chat_count: kind === 'chat' ? current + 1 : (data?.chat_count ?? 0),
-    },
-    { onConflict: 'user_id,used_on' },
-  )
-  return true
+  const { data, error } = await sb.rpc('consume_ai_quota', {
+    p_user_id: userId,
+    p_kind: kind,
+    p_limit: limit,
+  })
+  if (error) throw new Error(error.message)
+  return data === true
 }
 
 interface AnthropicContent {

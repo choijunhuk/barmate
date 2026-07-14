@@ -74,10 +74,11 @@ export const QUESTIONS: Question[] = [
     title: '한 병에 얼마까지?',
     subtitle: '평소 와인 예산 (나중에 변경 가능)',
     options: [
-      { emoji: '💰', label: '1만원대', desc: '가성비가 최우선', value: 20000 },
-      { emoji: '💰💰', label: '2~3만원', desc: '무난한 데일리 와인', value: 40000 },
-      { emoji: '💰💰💰', label: '5만원대', desc: '주말엔 좀 더 좋은 걸로', value: 70000 },
-      { emoji: '💎', label: '10만원+', desc: '특별한 날엔 아낌없이', value: 200000 },
+      // 값은 각 예산 밴드의 대표값 (추천 탭 매칭 기준: [1~2만) [2~4만) [4~10만) [10만~)
+      { emoji: '💰', label: '1만원대', desc: '가성비가 최우선', value: 15000 },
+      { emoji: '💰💰', label: '2~3만원', desc: '무난한 데일리 와인', value: 30000 },
+      { emoji: '💰💰💰', label: '5만원대', desc: '주말엔 좀 더 좋은 걸로', value: 55000 },
+      { emoji: '💎', label: '10만원+', desc: '특별한 날엔 아낌없이', value: 150000 },
     ],
   },
 ]

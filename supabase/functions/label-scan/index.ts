@@ -32,10 +32,7 @@ Deno.serve(async (req) => {
   const userId = await requireUser(req)
   if (!userId) return jsonResponse({ error: '로그인이 필요해요' }, 401)
 
-  const sb = serviceClient()
-  if (!(await consumeQuota(sb, userId, 'scan')))
-    return jsonResponse({ error: '오늘 스캔 횟수(5회)를 다 썼어요. 내일 다시!' }, 429)
-
+  // 입력 검증을 먼저 — 잘못된 요청이 쿼터를 소모하지 않도록
   let body: { image_base64?: string; media_type?: string }
   try {
     body = await req.json()
@@ -43,6 +40,17 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: '잘못된 요청' }, 400)
   }
   if (!body.image_base64) return jsonResponse({ error: '이미지가 없어요' }, 400)
+  // 클라이언트는 900px JPEG로 압축해 보냄(수백 KB) — 비용 폭탄 방지 하드 캡 4MB(base64)
+  if (body.image_base64.length > 4_000_000)
+    return jsonResponse({ error: '이미지가 너무 커요. 다시 시도해주세요' }, 413)
+  const ALLOWED_MEDIA = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+  const mediaType = body.media_type ?? 'image/jpeg'
+  if (!ALLOWED_MEDIA.includes(mediaType))
+    return jsonResponse({ error: '지원하지 않는 이미지 형식이에요' }, 400)
+
+  const sb = serviceClient()
+  if (!(await consumeQuota(sb, userId, 'scan')))
+    return jsonResponse({ error: '오늘 스캔 횟수(5회)를 다 썼어요. 내일 다시!' }, 429)
 
   try {
     const text = await callClaude({
@@ -52,7 +60,7 @@ Deno.serve(async (req) => {
           type: 'image',
           source: {
             type: 'base64',
-            media_type: body.media_type ?? 'image/jpeg',
+            media_type: mediaType,
             data: body.image_base64,
           },
         },
