@@ -1,0 +1,1376 @@
+[
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "wolf-blass-red-label-cabernet-merlot",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "rotari-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-yongsan",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "yellow-tail-bubbles",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "cono-sur-viognier",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "codorniu-cava-clasico-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "wolf-blass-riesling",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-eunpyeong",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "wolf-blass-riesling",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "rotari-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "ruffino-chianti",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "marques-de-caceres-rioja-reserva",
+    "in_stock": false,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "emart-mapo-gongdeok",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "casillero-del-diablo-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "martini-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "villa-m-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "cono-sur-viognier",
+    "in_stock": false,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "in_stock": false,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "chandon-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "emart-wangsimni",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": false,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "diablo-dark-red",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "chandon-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "rotari-brut",
+    "in_stock": false,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "emart-gayang",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "diablo-dark-red",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "wolf-blass-riesling",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "sangre-de-toro",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "mateus-rose",
+    "in_stock": false,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "cono-sur-viognier",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "yellow-tail-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-jamsil",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "martini-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "gancia-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "lotte-seoul-station",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "sandeman-ruby-port",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "beringer-white-zinfandel",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "in_stock": false,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "lotte-gangbyeon",
+    "wine_id": "wolf-blass-riesling",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "santa-margherita-pinot-grigio",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "grahams-six-grapes-port",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "codorniu-cava-clasico-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "fonseca-bin-27-port",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "wolf-blass-riesling",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "costco-yangjae",
+    "wine_id": "louis-jadot-bourgogne-pinot-noir",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "rotari-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "louis-jadot-bourgogne-pinot-noir",
+    "in_stock": false,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "cono-sur-viognier",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "fonseca-bin-27-port",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "trimbach-riesling",
+    "in_stock": false,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "sandeman-ruby-port",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "costco-sangbong",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "martini-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "veuve-clicquot-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "chandon-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "grahams-six-grapes-port",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "1865-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "winenara-gangnam",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "beringer-white-zinfandel",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "yellow-tail-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "grahams-lbv-port",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "marques-de-caceres-rioja-reserva",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": false,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "winenara-jongno",
+    "wine_id": "gato-negro-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "moet-chandon-rose-imperial",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "rotari-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "ruffino-chianti",
+    "in_stock": false,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "winenara-itaewon",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "in_stock": false,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "freixenet-cava-brut",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "in_stock": true,
+    "last_checked": "2026-07-14"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "yellow-tail-bubbles",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "dailyshot-seongsu",
+    "wine_id": "gato-negro-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "mouton-cadet-rouge",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "diablo-dark-red",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "marques-de-caceres-rioja-reserva",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "codorniu-cava-clasico-brut",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "beringer-white-zinfandel",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "santa-margherita-pinot-grigio",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "dailyshot-hongdae",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "louis-jadot-bourgogne-pinot-noir",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "sandeman-ruby-port",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "yellow-tail-bubbles",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "trimbach-riesling",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "jacobs-creek-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "yellow-tail-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "cono-sur-viognier",
+    "in_stock": false,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "1865-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "dailyshot-yeouido",
+    "wine_id": "torres-vina-sol",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": false,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "villa-m-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "yellow-tail-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "cu-seocho",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-01"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "diablo-dark-red",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-07"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "mateus-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "gato-negro-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-09"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "cu-songpa",
+    "wine_id": "martini-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "gato-negro-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-10"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "yellow-tail-shiraz",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  },
+  {
+    "store_id": "gs25-gangnam",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-02"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "gato-negro-rose",
+    "in_stock": true,
+    "last_checked": "2026-07-12"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "zonin-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-03"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "villa-m-cabernet-sauvignon",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "martini-moscato-dasti",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "villa-m-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-13"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "mionetto-prosecco",
+    "in_stock": true,
+    "last_checked": "2026-07-08"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "yellow-tail-bubbles",
+    "in_stock": false,
+    "last_checked": "2026-07-11"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "sangre-de-toro",
+    "in_stock": true,
+    "last_checked": "2026-07-05"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "yellow-tail-chardonnay",
+    "in_stock": true,
+    "last_checked": "2026-07-04"
+  },
+  {
+    "store_id": "gs25-mapo",
+    "wine_id": "frontera-sauvignon-blanc",
+    "in_stock": true,
+    "last_checked": "2026-07-06"
+  }
+]

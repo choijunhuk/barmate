@@ -1,0 +1,282 @@
+[
+  {
+    "id": "emart-yongsan",
+    "name": "이마트 용산점",
+    "channel": "emart",
+    "address": "서울 용산구 한강대로23길 55",
+    "lat": 37.5299,
+    "lng": 126.9648,
+    "phone": "02-2012-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "emart-eunpyeong",
+    "name": "이마트 은평점",
+    "channel": "emart",
+    "address": "서울 은평구 통일로 883",
+    "lat": 37.6027,
+    "lng": 126.9291,
+    "phone": "02-2093-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "emart-mapo-gongdeok",
+    "name": "이마트 마포공덕점",
+    "channel": "emart",
+    "address": "서울 마포구 백범로 212",
+    "lat": 37.5443,
+    "lng": 126.9515,
+    "phone": "02-3151-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "emart-wangsimni",
+    "name": "이마트 왕십리점",
+    "channel": "emart",
+    "address": "서울 성동구 왕십리로 407",
+    "lat": 37.5613,
+    "lng": 127.0378,
+    "phone": "02-2200-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "emart-gayang",
+    "name": "이마트 가양점",
+    "channel": "emart",
+    "address": "서울 강서구 양천로47길 60",
+    "lat": 37.5606,
+    "lng": 126.8547,
+    "phone": "02-2659-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "lotte-jamsil",
+    "name": "롯데마트 잠실점",
+    "channel": "lotte",
+    "address": "서울 송파구 올림픽로 240",
+    "lat": 37.5133,
+    "lng": 127.1001,
+    "phone": "02-411-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "lotte-seoul-station",
+    "name": "롯데마트 서울역점",
+    "channel": "lotte",
+    "address": "서울 중구 한강대로 405",
+    "lat": 37.5547,
+    "lng": 126.9707,
+    "phone": "02-390-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "lotte-gangbyeon",
+    "name": "롯데마트 강변점",
+    "channel": "lotte",
+    "address": "서울 광진구 강변역로 50",
+    "lat": 37.5353,
+    "lng": 127.0946,
+    "phone": "02-2049-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "costco-yangjae",
+    "name": "코스트코 양재점",
+    "channel": "costco",
+    "address": "서울 서초구 양재대로 246",
+    "lat": 37.4837,
+    "lng": 127.0324,
+    "phone": "02-3487-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "costco-sangbong",
+    "name": "코스트코 상봉점",
+    "channel": "costco",
+    "address": "서울 중랑구 망우로 353",
+    "lat": 37.5966,
+    "lng": 127.0857,
+    "phone": "02-3399-1234",
+    "smart_order_available": false,
+    "opening_hours": {
+      "mon-fri": "10:00-22:00",
+      "sat-sun": "10:00-22:00"
+    }
+  },
+  {
+    "id": "winenara-gangnam",
+    "name": "와인나라 강남점",
+    "channel": "winenara",
+    "address": "서울 강남구 테헤란로 152",
+    "lat": 37.4979,
+    "lng": 127.0276,
+    "phone": "02-568-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "11:00-21:00",
+      "sat-sun": "11:00-20:00"
+    }
+  },
+  {
+    "id": "winenara-jongno",
+    "name": "와인나라 종로점",
+    "channel": "winenara",
+    "address": "서울 종로구 종로 51",
+    "lat": 37.5701,
+    "lng": 126.9825,
+    "phone": "02-732-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "11:00-21:00",
+      "sat-sun": "11:00-20:00"
+    }
+  },
+  {
+    "id": "winenara-itaewon",
+    "name": "와인나라 이태원점",
+    "channel": "winenara",
+    "address": "서울 용산구 이태원로 177",
+    "lat": 37.5344,
+    "lng": 126.9946,
+    "phone": "02-793-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "11:00-21:00",
+      "sat-sun": "11:00-20:00"
+    }
+  },
+  {
+    "id": "dailyshot-seongsu",
+    "name": "데일리샷 픽업 성수점",
+    "channel": "dailyshot",
+    "address": "서울 성동구 성수이로 113",
+    "lat": 37.5446,
+    "lng": 127.0559,
+    "phone": "02-467-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "09:00-22:00",
+      "sat-sun": "10:00-21:00"
+    }
+  },
+  {
+    "id": "dailyshot-hongdae",
+    "name": "데일리샷 픽업 홍대점",
+    "channel": "dailyshot",
+    "address": "서울 마포구 양화로 176",
+    "lat": 37.5563,
+    "lng": 126.9236,
+    "phone": "02-338-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "09:00-22:00",
+      "sat-sun": "10:00-21:00"
+    }
+  },
+  {
+    "id": "dailyshot-yeouido",
+    "name": "데일리샷 픽업 여의도점",
+    "channel": "dailyshot",
+    "address": "서울 영등포구 여의대로 24",
+    "lat": 37.5219,
+    "lng": 126.9245,
+    "phone": "02-761-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "09:00-22:00",
+      "sat-sun": "10:00-21:00"
+    }
+  },
+  {
+    "id": "cu-seocho",
+    "name": "CU 서초점",
+    "channel": "cu",
+    "address": "서울 서초구 서초대로 301",
+    "lat": 37.4913,
+    "lng": 127.0079,
+    "phone": "02-583-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "00:00-24:00",
+      "sat-sun": "00:00-24:00"
+    }
+  },
+  {
+    "id": "cu-songpa",
+    "name": "CU 송파점",
+    "channel": "cu",
+    "address": "서울 송파구 백제고분로 435",
+    "lat": 37.5048,
+    "lng": 127.1144,
+    "phone": "02-421-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "00:00-24:00",
+      "sat-sun": "00:00-24:00"
+    }
+  },
+  {
+    "id": "gs25-gangnam",
+    "name": "GS25 강남역점",
+    "channel": "gs25",
+    "address": "서울 강남구 강남대로 396",
+    "lat": 37.498,
+    "lng": 127.028,
+    "phone": "02-556-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "00:00-24:00",
+      "sat-sun": "00:00-24:00"
+    }
+  },
+  {
+    "id": "gs25-mapo",
+    "name": "GS25 마포점",
+    "channel": "gs25",
+    "address": "서울 마포구 마포대로 122",
+    "lat": 37.5487,
+    "lng": 126.9524,
+    "phone": "02-703-1234",
+    "smart_order_available": true,
+    "opening_hours": {
+      "mon-fri": "00:00-24:00",
+      "sat-sun": "00:00-24:00"
+    }
+  }
+]

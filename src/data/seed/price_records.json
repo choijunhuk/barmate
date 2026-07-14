@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "pr-001",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "channel": "cu",
+    "price_krw": 11800,
+    "recorded_at": "2026-05-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-002",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 10100,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-003",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "channel": "lotte",
+    "price_krw": 10900,
+    "recorded_at": "2026-05-11",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-004",
+    "wine_id": "frontera-cabernet-sauvignon",
+    "channel": "winenara",
+    "price_krw": 10700,
+    "recorded_at": "2026-05-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-005",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "channel": "gs25",
+    "price_krw": 12900,
+    "recorded_at": "2026-05-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-006",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "channel": "cu",
+    "price_krw": 12800,
+    "recorded_at": "2026-06-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-007",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 10800,
+    "recorded_at": "2026-06-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-008",
+    "wine_id": "gato-negro-cabernet-sauvignon",
+    "channel": "costco",
+    "price_krw": 8300,
+    "recorded_at": "2026-05-04",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-009",
+    "wine_id": "diablo-dark-red",
+    "channel": "gs25",
+    "price_krw": 15200,
+    "recorded_at": "2026-05-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-010",
+    "wine_id": "diablo-dark-red",
+    "channel": "winenara",
+    "price_krw": 12700,
+    "recorded_at": "2026-07-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-011",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "channel": "cu",
+    "price_krw": 15400,
+    "recorded_at": "2026-06-07",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-012",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 13800,
+    "recorded_at": "2026-06-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-013",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "channel": "other",
+    "price_krw": 12200,
+    "recorded_at": "2026-05-05",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-014",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "channel": "emart",
+    "price_krw": 13300,
+    "recorded_at": "2026-05-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-015",
+    "wine_id": "cono-sur-bicicleta-cabernet-sauvignon",
+    "channel": "costco",
+    "price_krw": 12500,
+    "recorded_at": "2026-06-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-016",
+    "wine_id": "yellow-tail-shiraz",
+    "channel": "emart",
+    "price_krw": 14000,
+    "recorded_at": "2026-06-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-017",
+    "wine_id": "yellow-tail-shiraz",
+    "channel": "gs25",
+    "price_krw": 17900,
+    "recorded_at": "2026-06-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-018",
+    "wine_id": "yellow-tail-shiraz",
+    "channel": "winenara",
+    "price_krw": 15100,
+    "recorded_at": "2026-05-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-019",
+    "wine_id": "yellow-tail-shiraz",
+    "channel": "costco",
+    "price_krw": 13200,
+    "recorded_at": "2026-05-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-020",
+    "wine_id": "yellow-tail-shiraz",
+    "channel": "cu",
+    "price_krw": 17800,
+    "recorded_at": "2026-06-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-021",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "channel": "gs25",
+    "price_krw": 26000,
+    "recorded_at": "2026-06-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-022",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "channel": "lotte",
+    "price_krw": 23700,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-023",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "channel": "winenara",
+    "price_krw": 21700,
+    "recorded_at": "2026-06-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-024",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 17900,
+    "recorded_at": "2026-06-11",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-025",
+    "wine_id": "casillero-del-diablo-cabernet-sauvignon",
+    "channel": "cu",
+    "price_krw": 25000,
+    "recorded_at": "2026-05-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-026",
+    "wine_id": "sangre-de-toro",
+    "channel": "dailyshot",
+    "price_krw": 19400,
+    "recorded_at": "2026-06-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-027",
+    "wine_id": "sangre-de-toro",
+    "channel": "other",
+    "price_krw": 20600,
+    "recorded_at": "2026-05-18",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-028",
+    "wine_id": "villa-m-cabernet-sauvignon",
+    "channel": "cu",
+    "price_krw": 39600,
+    "recorded_at": "2026-05-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-029",
+    "wine_id": "villa-m-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 33600,
+    "recorded_at": "2026-05-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-030",
+    "wine_id": "mouton-cadet-rouge",
+    "channel": "costco",
+    "price_krw": 23400,
+    "recorded_at": "2026-06-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-031",
+    "wine_id": "mouton-cadet-rouge",
+    "channel": "other",
+    "price_krw": 28700,
+    "recorded_at": "2026-05-24",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-032",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "channel": "winenara",
+    "price_krw": 24600,
+    "recorded_at": "2026-05-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-033",
+    "wine_id": "beringer-founders-estate-cabernet-sauvignon",
+    "channel": "emart",
+    "price_krw": 21900,
+    "recorded_at": "2026-05-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-034",
+    "wine_id": "wolf-blass-red-label-cabernet-merlot",
+    "channel": "costco",
+    "price_krw": 19400,
+    "recorded_at": "2026-07-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-035",
+    "wine_id": "wolf-blass-red-label-cabernet-merlot",
+    "channel": "emart",
+    "price_krw": 20700,
+    "recorded_at": "2026-06-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-036",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "channel": "winenara",
+    "price_krw": 29200,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-037",
+    "wine_id": "robert-mondavi-private-selection-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 26900,
+    "recorded_at": "2026-05-06",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-038",
+    "wine_id": "ruffino-chianti",
+    "channel": "gs25",
+    "price_krw": 30800,
+    "recorded_at": "2026-07-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-039",
+    "wine_id": "ruffino-chianti",
+    "channel": "cu",
+    "price_krw": 30900,
+    "recorded_at": "2026-06-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-040",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "channel": "winenara",
+    "price_krw": 24400,
+    "recorded_at": "2026-05-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-041",
+    "wine_id": "campo-viejo-rioja-tempranillo-crianza",
+    "channel": "costco",
+    "price_krw": 20800,
+    "recorded_at": "2026-06-14",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-042",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "channel": "cu",
+    "price_krw": 70900,
+    "recorded_at": "2026-05-24",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-043",
+    "wine_id": "penfolds-bin-28-kalimna-shiraz",
+    "channel": "other",
+    "price_krw": 57200,
+    "recorded_at": "2026-06-27",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-044",
+    "wine_id": "marques-de-caceres-rioja-reserva",
+    "channel": "cu",
+    "price_krw": 50600,
+    "recorded_at": "2026-05-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-045",
+    "wine_id": "marques-de-caceres-rioja-reserva",
+    "channel": "other",
+    "price_krw": 38100,
+    "recorded_at": "2026-07-10",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-046",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "channel": "lotte",
+    "price_krw": 48000,
+    "recorded_at": "2026-06-11",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-047",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "channel": "costco",
+    "price_krw": 33600,
+    "recorded_at": "2026-05-04",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-048",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "channel": "other",
+    "price_krw": 44200,
+    "recorded_at": "2026-07-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-049",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "channel": "emart",
+    "price_krw": 40500,
+    "recorded_at": "2026-06-20",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-050",
+    "wine_id": "montes-alpha-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 36000,
+    "recorded_at": "2026-05-06",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-051",
+    "wine_id": "1865-cabernet-sauvignon",
+    "channel": "dailyshot",
+    "price_krw": 35300,
+    "recorded_at": "2026-06-25",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-052",
+    "wine_id": "1865-cabernet-sauvignon",
+    "channel": "emart",
+    "price_krw": 37900,
+    "recorded_at": "2026-07-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-053",
+    "wine_id": "louis-jadot-bourgogne-pinot-noir",
+    "channel": "lotte",
+    "price_krw": 60100,
+    "recorded_at": "2026-06-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-054",
+    "wine_id": "louis-jadot-bourgogne-pinot-noir",
+    "channel": "winenara",
+    "price_krw": 59300,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-055",
+    "wine_id": "chateau-talbot",
+    "channel": "costco",
+    "price_krw": 128900,
+    "recorded_at": "2026-06-19",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-056",
+    "wine_id": "chateau-talbot",
+    "channel": "lotte",
+    "price_krw": 164700,
+    "recorded_at": "2026-05-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-057",
+    "wine_id": "frontera-sauvignon-blanc",
+    "channel": "dailyshot",
+    "price_krw": 10000,
+    "recorded_at": "2026-06-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-058",
+    "wine_id": "frontera-sauvignon-blanc",
+    "channel": "emart",
+    "price_krw": 9800,
+    "recorded_at": "2026-06-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-059",
+    "wine_id": "frontera-sauvignon-blanc",
+    "channel": "lotte",
+    "price_krw": 11200,
+    "recorded_at": "2026-05-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-060",
+    "wine_id": "frontera-sauvignon-blanc",
+    "channel": "gs25",
+    "price_krw": 10700,
+    "recorded_at": "2026-05-05",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-061",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "channel": "cu",
+    "price_krw": 13100,
+    "recorded_at": "2026-05-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-062",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "channel": "dailyshot",
+    "price_krw": 10800,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-063",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "channel": "gs25",
+    "price_krw": 13300,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-064",
+    "wine_id": "gato-negro-sauvignon-blanc",
+    "channel": "winenara",
+    "price_krw": 11500,
+    "recorded_at": "2026-05-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-065",
+    "wine_id": "yellow-tail-chardonnay",
+    "channel": "dailyshot",
+    "price_krw": 13800,
+    "recorded_at": "2026-06-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-066",
+    "wine_id": "yellow-tail-chardonnay",
+    "channel": "gs25",
+    "price_krw": 14800,
+    "recorded_at": "2026-07-08",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-067",
+    "wine_id": "yellow-tail-chardonnay",
+    "channel": "emart",
+    "price_krw": 13500,
+    "recorded_at": "2026-06-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-068",
+    "wine_id": "yellow-tail-chardonnay",
+    "channel": "other",
+    "price_krw": 14400,
+    "recorded_at": "2026-05-11",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-069",
+    "wine_id": "torres-vina-sol",
+    "channel": "cu",
+    "price_krw": 19800,
+    "recorded_at": "2026-06-18",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-070",
+    "wine_id": "torres-vina-sol",
+    "channel": "costco",
+    "price_krw": 14700,
+    "recorded_at": "2026-05-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-071",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "channel": "gs25",
+    "price_krw": 23700,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-072",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "channel": "cu",
+    "price_krw": 22600,
+    "recorded_at": "2026-05-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-073",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "channel": "other",
+    "price_krw": 20500,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-074",
+    "wine_id": "casillero-del-diablo-chardonnay",
+    "channel": "lotte",
+    "price_krw": 21100,
+    "recorded_at": "2026-05-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-075",
+    "wine_id": "cono-sur-viognier",
+    "channel": "dailyshot",
+    "price_krw": 19700,
+    "recorded_at": "2026-06-11",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-076",
+    "wine_id": "cono-sur-viognier",
+    "channel": "winenara",
+    "price_krw": 20200,
+    "recorded_at": "2026-05-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-077",
+    "wine_id": "jacobs-creek-chardonnay",
+    "channel": "gs25",
+    "price_krw": 21400,
+    "recorded_at": "2026-05-26",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-078",
+    "wine_id": "jacobs-creek-chardonnay",
+    "channel": "emart",
+    "price_krw": 17400,
+    "recorded_at": "2026-05-03",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-079",
+    "wine_id": "wolf-blass-riesling",
+    "channel": "lotte",
+    "price_krw": 24400,
+    "recorded_at": "2026-06-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-080",
+    "wine_id": "wolf-blass-riesling",
+    "channel": "other",
+    "price_krw": 22800,
+    "recorded_at": "2026-07-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-081",
+    "wine_id": "villa-m-chardonnay",
+    "channel": "winenara",
+    "price_krw": 33500,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-082",
+    "wine_id": "villa-m-chardonnay",
+    "channel": "other",
+    "price_krw": 29700,
+    "recorded_at": "2026-06-22",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-083",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "channel": "costco",
+    "price_krw": 28000,
+    "recorded_at": "2026-05-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-084",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "channel": "winenara",
+    "price_krw": 31700,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-085",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "channel": "gs25",
+    "price_krw": 31600,
+    "recorded_at": "2026-05-15",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-086",
+    "wine_id": "kim-crawford-sauvignon-blanc",
+    "channel": "lotte",
+    "price_krw": 29500,
+    "recorded_at": "2026-06-27",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-087",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "channel": "winenara",
+    "price_krw": 36000,
+    "recorded_at": "2026-05-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-088",
+    "wine_id": "kendall-jackson-vintners-reserve-chardonnay",
+    "channel": "dailyshot",
+    "price_krw": 34700,
+    "recorded_at": "2026-05-17",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-089",
+    "wine_id": "trimbach-riesling",
+    "channel": "cu",
+    "price_krw": 52500,
+    "recorded_at": "2026-05-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-090",
+    "wine_id": "trimbach-riesling",
+    "channel": "other",
+    "price_krw": 43400,
+    "recorded_at": "2026-07-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-091",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "channel": "other",
+    "price_krw": 47200,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-092",
+    "wine_id": "louis-jadot-bourgogne-chardonnay",
+    "channel": "costco",
+    "price_krw": 39600,
+    "recorded_at": "2026-06-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-093",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "channel": "other",
+    "price_krw": 58200,
+    "recorded_at": "2026-05-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-094",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "channel": "cu",
+    "price_krw": 67300,
+    "recorded_at": "2026-06-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-095",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "channel": "winenara",
+    "price_krw": 56400,
+    "recorded_at": "2026-06-18",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-096",
+    "wine_id": "cloudy-bay-sauvignon-blanc",
+    "channel": "dailyshot",
+    "price_krw": 48200,
+    "recorded_at": "2026-06-21",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-097",
+    "wine_id": "santa-margherita-pinot-grigio",
+    "channel": "dailyshot",
+    "price_krw": 63500,
+    "recorded_at": "2026-05-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-098",
+    "wine_id": "santa-margherita-pinot-grigio",
+    "channel": "gs25",
+    "price_krw": 66100,
+    "recorded_at": "2026-07-02",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-099",
+    "wine_id": "freixenet-cava-brut",
+    "channel": "emart",
+    "price_krw": 14000,
+    "recorded_at": "2026-05-19",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-100",
+    "wine_id": "freixenet-cava-brut",
+    "channel": "lotte",
+    "price_krw": 17100,
+    "recorded_at": "2026-07-13",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-101",
+    "wine_id": "freixenet-cava-brut",
+    "channel": "winenara",
+    "price_krw": 17600,
+    "recorded_at": "2026-05-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-102",
+    "wine_id": "freixenet-cava-brut",
+    "channel": "costco",
+    "price_krw": 15500,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-103",
+    "wine_id": "codorniu-cava-clasico-brut",
+    "channel": "other",
+    "price_krw": 15500,
+    "recorded_at": "2026-07-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-104",
+    "wine_id": "codorniu-cava-clasico-brut",
+    "channel": "gs25",
+    "price_krw": 18400,
+    "recorded_at": "2026-05-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-105",
+    "wine_id": "yellow-tail-bubbles",
+    "channel": "gs25",
+    "price_krw": 17000,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-106",
+    "wine_id": "yellow-tail-bubbles",
+    "channel": "other",
+    "price_krw": 15200,
+    "recorded_at": "2026-05-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-107",
+    "wine_id": "yellow-tail-bubbles",
+    "channel": "emart",
+    "price_krw": 13400,
+    "recorded_at": "2026-05-30",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-108",
+    "wine_id": "yellow-tail-bubbles",
+    "channel": "cu",
+    "price_krw": 15000,
+    "recorded_at": "2026-05-27",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-109",
+    "wine_id": "rotari-brut",
+    "channel": "costco",
+    "price_krw": 21300,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-110",
+    "wine_id": "rotari-brut",
+    "channel": "winenara",
+    "price_krw": 25100,
+    "recorded_at": "2026-05-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-111",
+    "wine_id": "gancia-moscato-dasti",
+    "channel": "cu",
+    "price_krw": 25400,
+    "recorded_at": "2026-06-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-112",
+    "wine_id": "gancia-moscato-dasti",
+    "channel": "lotte",
+    "price_krw": 22500,
+    "recorded_at": "2026-05-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-113",
+    "wine_id": "gancia-moscato-dasti",
+    "channel": "winenara",
+    "price_krw": 19800,
+    "recorded_at": "2026-06-07",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-114",
+    "wine_id": "gancia-moscato-dasti",
+    "channel": "other",
+    "price_krw": 21400,
+    "recorded_at": "2026-05-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-115",
+    "wine_id": "gancia-moscato-dasti",
+    "channel": "gs25",
+    "price_krw": 25600,
+    "recorded_at": "2026-06-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-116",
+    "wine_id": "martini-moscato-dasti",
+    "channel": "costco",
+    "price_krw": 15300,
+    "recorded_at": "2026-06-02",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-117",
+    "wine_id": "martini-moscato-dasti",
+    "channel": "gs25",
+    "price_krw": 21600,
+    "recorded_at": "2026-07-04",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-118",
+    "wine_id": "martini-moscato-dasti",
+    "channel": "emart",
+    "price_krw": 19200,
+    "recorded_at": "2026-07-07",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-119",
+    "wine_id": "martini-moscato-dasti",
+    "channel": "dailyshot",
+    "price_krw": 19600,
+    "recorded_at": "2026-06-25",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-120",
+    "wine_id": "zonin-prosecco",
+    "channel": "costco",
+    "price_krw": 19900,
+    "recorded_at": "2026-07-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-121",
+    "wine_id": "zonin-prosecco",
+    "channel": "emart",
+    "price_krw": 19300,
+    "recorded_at": "2026-06-07",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-122",
+    "wine_id": "mionetto-prosecco",
+    "channel": "winenara",
+    "price_krw": 27300,
+    "recorded_at": "2026-07-08",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-123",
+    "wine_id": "mionetto-prosecco",
+    "channel": "gs25",
+    "price_krw": 30900,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-124",
+    "wine_id": "chandon-brut",
+    "channel": "lotte",
+    "price_krw": 48900,
+    "recorded_at": "2026-05-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-125",
+    "wine_id": "chandon-brut",
+    "channel": "winenara",
+    "price_krw": 41200,
+    "recorded_at": "2026-05-25",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-126",
+    "wine_id": "moet-chandon-imperial-brut",
+    "channel": "lotte",
+    "price_krw": 76600,
+    "recorded_at": "2026-06-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-127",
+    "wine_id": "moet-chandon-imperial-brut",
+    "channel": "winenara",
+    "price_krw": 76100,
+    "recorded_at": "2026-06-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-128",
+    "wine_id": "moet-chandon-imperial-brut",
+    "channel": "dailyshot",
+    "price_krw": 70200,
+    "recorded_at": "2026-05-28",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-129",
+    "wine_id": "moet-chandon-imperial-brut",
+    "channel": "emart",
+    "price_krw": 70900,
+    "recorded_at": "2026-05-14",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-130",
+    "wine_id": "veuve-clicquot-brut",
+    "channel": "other",
+    "price_krw": 92700,
+    "recorded_at": "2026-05-26",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-131",
+    "wine_id": "veuve-clicquot-brut",
+    "channel": "costco",
+    "price_krw": 82500,
+    "recorded_at": "2026-05-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-132",
+    "wine_id": "dom-perignon",
+    "channel": "costco",
+    "price_krw": 239200,
+    "recorded_at": "2026-06-23",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-133",
+    "wine_id": "dom-perignon",
+    "channel": "emart",
+    "price_krw": 250800,
+    "recorded_at": "2026-05-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-134",
+    "wine_id": "dom-perignon",
+    "channel": "dailyshot",
+    "price_krw": 262900,
+    "recorded_at": "2026-05-10",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-135",
+    "wine_id": "dom-perignon",
+    "channel": "lotte",
+    "price_krw": 299000,
+    "recorded_at": "2026-05-21",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-136",
+    "wine_id": "grahams-six-grapes-port",
+    "channel": "winenara",
+    "price_krw": 31800,
+    "recorded_at": "2026-05-31",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-137",
+    "wine_id": "grahams-six-grapes-port",
+    "channel": "cu",
+    "price_krw": 36300,
+    "recorded_at": "2026-06-22",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-138",
+    "wine_id": "sandeman-ruby-port",
+    "channel": "cu",
+    "price_krw": 27900,
+    "recorded_at": "2026-06-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-139",
+    "wine_id": "sandeman-ruby-port",
+    "channel": "winenara",
+    "price_krw": 24200,
+    "recorded_at": "2026-06-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-140",
+    "wine_id": "warres-warrior-port",
+    "channel": "gs25",
+    "price_krw": 30200,
+    "recorded_at": "2026-06-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-141",
+    "wine_id": "warres-warrior-port",
+    "channel": "winenara",
+    "price_krw": 25300,
+    "recorded_at": "2026-05-15",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-142",
+    "wine_id": "fonseca-bin-27-port",
+    "channel": "winenara",
+    "price_krw": 41400,
+    "recorded_at": "2026-05-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-143",
+    "wine_id": "fonseca-bin-27-port",
+    "channel": "gs25",
+    "price_krw": 48500,
+    "recorded_at": "2026-07-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-144",
+    "wine_id": "grahams-lbv-port",
+    "channel": "gs25",
+    "price_krw": 52600,
+    "recorded_at": "2026-05-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-145",
+    "wine_id": "grahams-lbv-port",
+    "channel": "winenara",
+    "price_krw": 45700,
+    "recorded_at": "2026-07-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-146",
+    "wine_id": "villa-wolf-ice-wine",
+    "channel": "other",
+    "price_krw": 47500,
+    "recorded_at": "2026-05-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-147",
+    "wine_id": "villa-wolf-ice-wine",
+    "channel": "gs25",
+    "price_krw": 47100,
+    "recorded_at": "2026-06-23",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-148",
+    "wine_id": "peller-estates-ice-wine",
+    "channel": "costco",
+    "price_krw": 95200,
+    "recorded_at": "2026-05-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-149",
+    "wine_id": "peller-estates-ice-wine",
+    "channel": "emart",
+    "price_krw": 101700,
+    "recorded_at": "2026-05-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-150",
+    "wine_id": "inniskillin-ice-wine",
+    "channel": "dailyshot",
+    "price_krw": 119200,
+    "recorded_at": "2026-05-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-151",
+    "wine_id": "inniskillin-ice-wine",
+    "channel": "winenara",
+    "price_krw": 124900,
+    "recorded_at": "2026-05-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-152",
+    "wine_id": "mateus-rose",
+    "channel": "winenara",
+    "price_krw": 12300,
+    "recorded_at": "2026-07-12",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-153",
+    "wine_id": "mateus-rose",
+    "channel": "other",
+    "price_krw": 12100,
+    "recorded_at": "2026-05-27",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-154",
+    "wine_id": "mateus-rose",
+    "channel": "emart",
+    "price_krw": 10800,
+    "recorded_at": "2026-07-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-155",
+    "wine_id": "mateus-rose",
+    "channel": "gs25",
+    "price_krw": 14300,
+    "recorded_at": "2026-06-16",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-156",
+    "wine_id": "gato-negro-rose",
+    "channel": "costco",
+    "price_krw": 9500,
+    "recorded_at": "2026-07-03",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-157",
+    "wine_id": "gato-negro-rose",
+    "channel": "emart",
+    "price_krw": 10300,
+    "recorded_at": "2026-06-20",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-158",
+    "wine_id": "casillero-del-diablo-rose",
+    "channel": "lotte",
+    "price_krw": 16000,
+    "recorded_at": "2026-06-08",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-159",
+    "wine_id": "casillero-del-diablo-rose",
+    "channel": "winenara",
+    "price_krw": 17000,
+    "recorded_at": "2026-05-04",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-160",
+    "wine_id": "casillero-del-diablo-rose",
+    "channel": "dailyshot",
+    "price_krw": 15900,
+    "recorded_at": "2026-07-05",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-161",
+    "wine_id": "casillero-del-diablo-rose",
+    "channel": "emart",
+    "price_krw": 14100,
+    "recorded_at": "2026-06-26",
+    "is_sale": true,
+    "note": "행사가"
+  },
+  {
+    "id": "pr-162",
+    "wine_id": "beringer-white-zinfandel",
+    "channel": "emart",
+    "price_krw": 18800,
+    "recorded_at": "2026-06-13",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-163",
+    "wine_id": "beringer-white-zinfandel",
+    "channel": "winenara",
+    "price_krw": 21600,
+    "recorded_at": "2026-06-02",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-164",
+    "wine_id": "moet-chandon-rose-imperial",
+    "channel": "lotte",
+    "price_krw": 126000,
+    "recorded_at": "2026-06-29",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "pr-165",
+    "wine_id": "moet-chandon-rose-imperial",
+    "channel": "costco",
+    "price_krw": 102900,
+    "recorded_at": "2026-06-01",
+    "is_sale": false,
+    "note": "대략적 시세"
+  }
+]
