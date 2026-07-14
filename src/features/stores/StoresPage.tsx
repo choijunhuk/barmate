@@ -47,6 +47,9 @@ export default function StoresPage() {
       .sort((a, b) => a.dist - b.dist)
   }, [stores, wineId, stockByStore, center])
 
+  // 새 배열 참조로 KakaoMap effect가 매 렌더 재실행돼 지도를 재생성하지 않도록 메모이즈
+  const sortedStores = useMemo(() => sorted.map((s) => s.store), [sorted])
+
   const hasMapKey = Boolean(import.meta.env.VITE_KAKAO_MAP_KEY)
 
   if (!stores) return <Loading />
@@ -87,7 +90,7 @@ export default function StoresPage() {
 
       {hasMapKey ? (
         <div className="mt-3">
-          <KakaoMap stores={sorted.map((s) => s.store)} center={center} />
+          <KakaoMap stores={sortedStores} center={center} />
         </div>
       ) : (
         <p className="mt-3 rounded-2xl bg-gray-50 p-3 text-center text-xs text-gray-400">

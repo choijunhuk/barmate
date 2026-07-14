@@ -35,10 +35,37 @@
       "status": "completed",
       "completed_at": "2026-07-14T18:15:23.207Z",
       "duration_ms": 160581
+    },
+    {
+      "agent_id": "avalidate-arch-3820bf2c22e6860e",
+      "agent_type": "validate-arch",
+      "started_at": "2026-07-14T18:33:51.771Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:34:10.144Z",
+      "duration_ms": 18373
+    },
+    {
+      "agent_id": "avalidate-sec-0edd859ff05f3d50",
+      "agent_type": "validate-sec",
+      "started_at": "2026-07-14T18:31:42.263Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:33:17.171Z",
+      "duration_ms": 94908
+    },
+    {
+      "agent_id": "avalidate-quality-9d210ecd5651f732",
+      "agent_type": "validate-quality",
+      "started_at": "2026-07-14T18:31:48.841Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-07-14T18:35:21.904Z",
+      "duration_ms": 213063
     }
   ],
-  "total_spawned": 4,
-  "total_completed": 4,
+  "total_spawned": 8,
+  "total_completed": 8,
   "total_failed": 0,
-  "last_updated": "2026-07-14T18:15:23.456Z"
+  "last_updated": "2026-07-14T18:35:22.091Z"
 }

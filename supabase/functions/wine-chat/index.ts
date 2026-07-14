@@ -34,10 +34,9 @@ Deno.serve(async (req) => {
   if (message.length > 500) return jsonResponse({ error: '질문이 너무 길어요' }, 400)
 
   const sb = serviceClient()
-  if (!(await consumeQuota(sb, userId, 'chat')))
-    return jsonResponse({ error: '오늘 대화 횟수(10회)를 다 썼어요. 내일 다시!' }, 429)
 
   // 후보 필터링: 예산/타입 조건 → 저가부터 다양하게 20개
+  // (쿼터 소비 전에 조회 — 후보가 없으면 한도를 차감하지 않는다)
   let query = sb
     .from('wines')
     .select(
@@ -52,6 +51,9 @@ Deno.serve(async (req) => {
       reply: '조건에 맞는 와인이 없어요. 예산이나 타입을 바꿔볼까요?',
       recommendations: [],
     })
+
+  if (!(await consumeQuota(sb, userId, 'chat')))
+    return jsonResponse({ error: '오늘 대화 횟수(10회)를 다 썼어요. 내일 다시!' }, 429)
 
   const system = `너는 WineMate의 소믈리에다. 아래 후보 목록에 있는 와인만 추천할 수 있다.
 **절대 규칙: 후보 목록에 없는 와인을 지어내거나 언급하지 마라. wine_id는 반드시 목록의 id를 그대로 써라.**

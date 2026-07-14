@@ -40,10 +40,15 @@ export default function RecommendPage() {
   const activeTab = tab ?? (profile ? defaultTabIndex(profile.budget_default) : 1)
   const taste = profile ?? DEFAULT_PROFILE
 
-  const picks = useMemo(() => {
+  const { picks, hasExplorationSlot } = useMemo(() => {
     const { min, max } = BUDGET_TABS[activeTab]
     const pool = wines.filter((w) => w.avg_price_krw >= min && w.avg_price_krw < max)
-    return recommend(taste, pool, { count: 6 })
+    const count = 6
+    const picks = recommend(taste, pool, { count })
+    // 엔진이 실제로 탐험 슬롯을 교체한 조건과 동일하게 판정 (recommend.ts 참조)
+    const hasExplorationSlot =
+      taste.taste_adventure >= 4 && picks.length === count && pool.length > count
+    return { picks, hasExplorationSlot }
   }, [wines, taste, activeTab])
 
   if (!loaded) return <Loading />
@@ -85,7 +90,7 @@ export default function RecommendPage() {
               key={w.id}
               wine={w}
               reason={
-                profile && taste.taste_adventure >= 4 && i === picks.length - 1
+                profile && hasExplorationSlot && i === picks.length - 1
                   ? '탐험 슬롯! 평소 취향과 다른 새로운 시도'
                   : undefined
               }
