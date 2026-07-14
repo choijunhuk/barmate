@@ -1,6 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import type { CellarEntry } from '../../types'
+import { data } from '../../lib/data'
+import { openDaysLeft } from '../../lib/cellar'
+import { getMoodRecommendation } from '../../lib/mood'
+import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useProfileStore } from '../../stores/useProfileStore'
+import { useWineStore } from '../../stores/useWineStore'
 import { QUICK_FOODS } from '../pairing/PairingPage'
 
 const QUICK_EMOJI: Record<string, string> = {
@@ -23,6 +29,9 @@ export default function HomePage() {
         <h1 className="text-2xl font-bold text-wine-800">🍷 WineMate</h1>
         <p className="mt-1 text-sm text-gray-500">오늘 뭐 마시지? 5분 안에 해결.</p>
       </header>
+
+      <OpenTimerBanner />
+      <MoodBanner />
 
       {!profile?.onboarding_completed && (
         <Link
@@ -92,5 +101,55 @@ export default function HomePage() {
         시세는 참고용이며 매장별로 다를 수 있어요.
       </p>
     </div>
+  )
+}
+
+// 오픈 타이머 임박 배너: 딴 와인 중 남은 기한 1일 이하
+function OpenTimerBanner() {
+  const [entries, setEntries] = useState<CellarEntry[]>([])
+  const { wines, load } = useWineStore()
+
+  useEffect(() => {
+    void load()
+    void data.listCellarEntries().then(setEntries)
+  }, [load])
+
+  const urgent = useMemo(() => {
+    const wineById = new Map(wines.map((w) => [w.id, w]))
+    return entries
+      .map((e) => {
+        const wine = e.wine_id ? (wineById.get(e.wine_id) ?? null) : null
+        return { entry: e, wine, dday: openDaysLeft(e, wine, new Date()) }
+      })
+      .filter((x) => x.dday !== null && x.dday >= 0 && x.dday <= 1)
+  }, [entries, wines])
+
+  if (urgent.length === 0) return null
+  const { wine, dday } = urgent[0]
+
+  return (
+    <Link to="/cellar" className="mt-4 block rounded-2xl bg-red-50 p-4">
+      <p className="text-sm font-bold text-red-700">
+        ⏰ 열어둔 {wine ? TYPE_LABEL[wine.type] : '와인'},{' '}
+        {dday === 0 ? '오늘까지 드세요!' : '내일까지 드세요!'}
+      </p>
+      <p className="mt-0.5 text-xs text-red-500">{wine?.name_ko}</p>
+    </Link>
+  )
+}
+
+// 계절·시간대 무드 추천 배너
+function MoodBanner() {
+  const mood = getMoodRecommendation(new Date())
+  return (
+    <Link
+      to="/recommend"
+      className="mt-4 block rounded-2xl border border-wine-100 bg-wine-50 p-4"
+    >
+      <p className="text-sm font-bold text-wine-800">
+        {mood.emoji} {mood.title}
+      </p>
+      <p className="mt-0.5 text-xs text-wine-600">{mood.subtitle}</p>
+    </Link>
   )
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-07-14T18:12:42.626Z",
+  "updatedAt": "2026-07-14T18:15:23.207Z",
   "missions": [
     {
       "id": "session:9a3404c9-df00-4d50-9dd4-8b2d280c635c:none",
@@ -7,15 +7,15 @@
       "name": "none",
       "objective": "Session mission",
       "createdAt": "2026-07-14T17:55:14.232Z",
-      "updatedAt": "2026-07-14T18:12:42.626Z",
-      "status": "running",
+      "updatedAt": "2026-07-14T18:15:23.207Z",
+      "status": "done",
       "workerCount": 4,
       "taskCounts": {
         "total": 4,
         "pending": 0,
         "blocked": 0,
-        "inProgress": 1,
-        "completed": 3,
+        "inProgress": 0,
+        "completed": 4,
         "failed": 0
       },
       "agents": [
@@ -53,11 +53,11 @@
           "name": "content-p8:aconten",
           "role": "content-p8",
           "ownership": "acontent-p8-7ff57051bdfd98a8",
-          "status": "running",
+          "status": "done",
           "currentStep": null,
-          "latestUpdate": null,
+          "latestUpdate": "completed",
           "completedSummary": null,
-          "updatedAt": "2026-07-14T18:12:42.626Z"
+          "updatedAt": "2026-07-14T18:15:23.207Z"
         }
       ],
       "timeline": [
@@ -84,6 +84,14 @@
           "agent": "content-p8:aconten",
           "detail": "started content-p8:aconten",
           "sourceKey": "session-start:acontent-p8-7ff57051bdfd98a8"
+        },
+        {
+          "id": "session-stop:acontent-p8-7ff57051bdfd98a8:2026-07-14T18:15:23.207Z",
+          "at": "2026-07-14T18:15:23.207Z",
+          "kind": "completion",
+          "agent": "content-p8:aconten",
+          "detail": "completed",
+          "sourceKey": "session-stop:acontent-p8-7ff57051bdfd98a8"
         }
       ]
     }

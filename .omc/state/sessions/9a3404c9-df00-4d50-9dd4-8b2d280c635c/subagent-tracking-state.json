@@ -32,11 +32,13 @@
       "agent_type": "content-p8",
       "started_at": "2026-07-14T18:12:42.626Z",
       "parent_mode": "none",
-      "status": "running"
+      "status": "completed",
+      "completed_at": "2026-07-14T18:15:23.207Z",
+      "duration_ms": 160581
     }
   ],
   "total_spawned": 4,
-  "total_completed": 3,
+  "total_completed": 4,
   "total_failed": 0,
-  "last_updated": "2026-07-14T18:12:42.876Z"
+  "last_updated": "2026-07-14T18:15:23.456Z"
 }

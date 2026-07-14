@@ -92,3 +92,11 @@ describe('cellarStats', () => {
     ])
   })
 })
+
+describe('compressImage 5MB 게이트', () => {
+  it('5MB 초과 파일 거부', async () => {
+    const { compressImage, MAX_PHOTO_BYTES } = await import('./cellar')
+    const big = new File([new ArrayBuffer(MAX_PHOTO_BYTES + 1)], 'big.jpg', { type: 'image/jpeg' })
+    await expect(compressImage(big)).rejects.toThrow('5MB')
+  })
+})

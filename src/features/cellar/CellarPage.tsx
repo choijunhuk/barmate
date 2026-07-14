@@ -1,3 +1,346 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
+import type { CellarEntry, Wine } from '../../types'
+import { data } from '../../lib/data'
+import { compressImage, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
+import { Empty, Loading } from '../../components/ui/states'
+import { TYPE_LABEL } from '../../components/ui/WineCard'
+import { useWineStore } from '../../stores/useWineStore'
+import { useProfileStore } from '../../stores/useProfileStore'
+import CellarStatsPage from './CellarStatsPage'
+
+function todayStr(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 export default function CellarPage() {
-  return <div className="p-6 text-center text-gray-400">cellar — 준비 중</div>
+  return (
+    <Routes>
+      <Route index element={<CellarList />} />
+      <Route path="stats" element={<CellarStatsPage />} />
+    </Routes>
+  )
+}
+
+function CellarList() {
+  const [entries, setEntries] = useState<CellarEntry[] | null>(null)
+  const [params, setParams] = useSearchParams()
+  const addWineId = params.get('add')
+  const [showForm, setShowForm] = useState(Boolean(addWineId))
+  const { wines, load: loadWines } = useWineStore()
+  const { profile, save: saveProfile, load: loadProfile } = useProfileStore()
+
+  const refresh = useCallback(() => data.listCellarEntries().then(setEntries), [])
+
+  useEffect(() => {
+    void loadWines()
+    void loadProfile()
+    void refresh()
+  }, [loadWines, loadProfile, refresh])
+
+  const wineById = useMemo(() => new Map(wines.map((w) => [w.id, w])), [wines])
+
+  // 기록 변경 시 취향 자동 학습 (4점+ 와인 평균과 7:3 블렌딩)
+  async function relearn(updated: CellarEntry[]) {
+    if (profile?.onboarding_completed) {
+      const learned = learnTasteFromCellar(profile, updated, wines)
+      if (JSON.stringify(learned) !== JSON.stringify(profile)) await saveProfile(learned)
+    }
+  }
+
+  async function markOpened(entry: CellarEntry) {
+    await data.updateCellarEntry(entry.id, { opened_at: todayStr() })
+    await refresh()
+  }
+
+  async function remove(entry: CellarEntry) {
+    await data.deleteCellarEntry(entry.id)
+    await refresh()
+  }
+
+  if (!entries) return <Loading />
+
+  return (
+    <div className="p-4">
+      <div className="flex items-center justify-between px-1">
+        <h1 className="text-xl font-bold">셀러 다이어리</h1>
+        <Link to="/cellar/stats" className="text-sm font-medium text-wine-600">
+          📊 통계
+        </Link>
+      </div>
+      <p className="mt-1 px-1 text-sm text-gray-500">마신 와인을 기록하면 추천이 똑똑해져요</p>
+
+      <button
+        type="button"
+        onClick={() => setShowForm(true)}
+        className="mt-3 w-full rounded-2xl bg-wine-600 py-3 font-bold text-white"
+      >
+        + 오늘 마신 와인 기록
+      </button>
+
+      {showForm && (
+        <EntryForm
+          wines={wines}
+          initialWineId={addWineId}
+          onDone={async () => {
+            setShowForm(false)
+            setParams({})
+            const updated = await data.listCellarEntries()
+            setEntries(updated)
+            await relearn(updated)
+          }}
+          onCancel={() => {
+            setShowForm(false)
+            setParams({})
+          }}
+        />
+      )}
+
+      <div className="mt-4 space-y-3">
+        {entries.length === 0 ? (
+          <Empty
+            emoji="📔"
+            title="아직 기록이 없어요"
+            hint="첫 와인을 기록하면 취향 학습이 시작돼요"
+          />
+        ) : (
+          entries.map((e) => {
+            const wine = e.wine_id ? (wineById.get(e.wine_id) ?? null) : null
+            const dday = openDaysLeft(e, wine, new Date())
+            return (
+              <div key={e.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  {e.photo_url && (
+                    <img
+                      src={e.photo_url}
+                      alt=""
+                      className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold">
+                        {wine ? wine.name_ko : e.custom_wine_name}
+                        {wine && (
+                          <span className="ml-1.5 text-[11px] font-normal text-gray-400">
+                            {TYPE_LABEL[wine.type]}
+                          </span>
+                        )}
+                      </p>
+                      <span className="shrink-0 text-sm text-amber-500">
+                        {'★'.repeat(e.rating)}
+                        <span className="text-gray-200">{'★'.repeat(5 - e.rating)}</span>
+                      </span>
+                    </div>
+                    {e.one_liner && <p className="mt-1 text-sm text-gray-600">{e.one_liner}</p>}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-400">
+                      <span>{e.drank_at}</span>
+                      {e.tags.map((t) => (
+                        <span key={t} className="rounded-full bg-gray-100 px-2 py-0.5">
+                          #{t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center gap-2">
+                  {dday === null ? (
+                    wine && (
+                      <button
+                        type="button"
+                        onClick={() => markOpened(e)}
+                        className="rounded-full border border-wine-200 px-3 py-1 text-xs font-medium text-wine-700"
+                      >
+                        🍾 오늘 땄어요
+                      </button>
+                    )
+                  ) : (
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        dday < 0
+                          ? 'bg-gray-100 text-gray-400'
+                          : dday <= 1
+                            ? 'bg-red-50 text-red-600'
+                            : 'bg-green-50 text-green-700'
+                      }`}
+                    >
+                      {dday < 0 ? '마감 지남' : dday === 0 ? '오늘까지!' : `D-${dday}`}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => remove(e)}
+                    className="ml-auto text-xs text-gray-300"
+                    aria-label="기록 삭제"
+                  >
+                    삭제
+                  </button>
+                </div>
+              </div>
+            )
+          })
+        )}
+      </div>
+    </div>
+  )
+}
+
+function EntryForm({
+  wines,
+  initialWineId,
+  onDone,
+  onCancel,
+}: {
+  wines: Wine[]
+  initialWineId: string | null
+  onDone: () => Promise<void>
+  onCancel: () => void
+}) {
+  const [wineQuery, setWineQuery] = useState('')
+  const [wineId, setWineId] = useState<string | null>(initialWineId)
+  const [customName, setCustomName] = useState('')
+  const [rating, setRating] = useState(4)
+  const [oneLiner, setOneLiner] = useState('')
+  const [tags, setTags] = useState('')
+  const [photo, setPhoto] = useState<File | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+
+  const selected = wineId ? wines.find((w) => w.id === wineId) : null
+  const matches = wineQuery.trim()
+    ? wines.filter((w) => w.name_ko.includes(wineQuery) || w.id.includes(wineQuery)).slice(0, 5)
+    : []
+
+  async function submit() {
+    if (!wineId && !customName.trim()) {
+      setError('와인을 선택하거나 이름을 직접 입력해주세요')
+      return
+    }
+    setSaving(true)
+    setError(null)
+    try {
+      let photoUrl: string | null = null
+      if (photo) {
+        const compressed = await compressImage(photo)
+        photoUrl = await data.uploadPhoto(compressed)
+      }
+      await data.addCellarEntry({
+        wine_id: wineId,
+        custom_wine_name: wineId ? null : customName.trim(),
+        rating,
+        one_liner: oneLiner.trim(),
+        photo_url: photoUrl,
+        drank_at: todayStr(),
+        opened_at: null,
+        tags: tags
+          .split(/[,\s]+/)
+          .map((t) => t.replace(/^#/, '').trim())
+          .filter(Boolean),
+      })
+      await onDone()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '저장에 실패했어요')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="mt-3 rounded-2xl border border-wine-100 bg-wine-50/50 p-4">
+      {selected ? (
+        <div className="flex items-center justify-between rounded-xl bg-white p-3">
+          <span className="text-sm font-semibold">{selected.name_ko}</span>
+          <button type="button" onClick={() => setWineId(null)} className="text-xs text-gray-400">
+            변경
+          </button>
+        </div>
+      ) : (
+        <>
+          <input
+            value={wineQuery}
+            onChange={(e) => setWineQuery(e.target.value)}
+            placeholder="와인 검색 (예: 몬테스)"
+            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+          />
+          {matches.map((w) => (
+            <button
+              key={w.id}
+              type="button"
+              onClick={() => {
+                setWineId(w.id)
+                setWineQuery('')
+              }}
+              className="mt-1 block w-full rounded-lg bg-white px-3 py-2 text-left text-sm"
+            >
+              {w.name_ko}
+            </button>
+          ))}
+          <input
+            value={customName}
+            onChange={(e) => setCustomName(e.target.value)}
+            placeholder="목록에 없으면 직접 입력"
+            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+          />
+        </>
+      )}
+
+      <div className="mt-3 flex items-center gap-1" role="radiogroup" aria-label="별점">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => setRating(n)}
+            className={`text-2xl ${n <= rating ? 'text-amber-400' : 'text-gray-200'}`}
+            aria-label={`${n}점`}
+          >
+            ★
+          </button>
+        ))}
+      </div>
+
+      <input
+        value={oneLiner}
+        onChange={(e) => setOneLiner(e.target.value)}
+        placeholder="한줄평 (예: 삼겹살이랑 최고)"
+        className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+      />
+      <input
+        value={tags}
+        onChange={(e) => setTags(e.target.value)}
+        placeholder="태그 (쉼표 구분: 데일리, 선물용)"
+        className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+      />
+      <label className="mt-2 block text-xs text-gray-500">
+        📷 사진 (5MB 이하)
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+          className="mt-1 block w-full text-xs"
+        />
+      </label>
+
+      {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="rounded-xl border border-gray-200 bg-white py-2.5 text-sm text-gray-500"
+        >
+          취소
+        </button>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={saving}
+          className="rounded-xl bg-wine-600 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+        >
+          {saving ? '저장 중…' : '기록하기'}
+        </button>
+      </div>
+    </div>
+  )
 }
