@@ -40,15 +40,6 @@ export async function consumeQuota(
   return data === true
 }
 
-// Claude 호출 없이 끝난 요청의 카운트 되돌림 (베스트 에포트 — 실패해도 요청은 성공 처리)
-export async function refundQuota(
-  sb: SupabaseClient,
-  userId: string,
-  kind: 'scan' | 'chat',
-): Promise<void> {
-  await sb.rpc('refund_ai_quota', { p_user_id: userId, p_kind: kind })
-}
-
 interface AnthropicContent {
   type: string
   [key: string]: unknown

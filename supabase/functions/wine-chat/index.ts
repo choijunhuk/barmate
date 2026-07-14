@@ -3,7 +3,6 @@
 import {
   callClaude,
   consumeQuota,
-  refundQuota,
   corsPreflight,
   extractJson,
   jsonResponse,
@@ -33,11 +32,20 @@ Deno.serve(async (req) => {
   const message = body.message?.trim()
   if (!message) return jsonResponse({ error: '메시지가 비어 있어요' }, 400)
   if (message.length > 500) return jsonResponse({ error: '질문이 너무 길어요' }, 400)
+  const WINE_TYPES = ['red', 'white', 'sparkling', 'dessert', 'rose']
+  if (body.type !== undefined && !WINE_TYPES.includes(body.type))
+    return jsonResponse({ error: '알 수 없는 와인 타입이에요' }, 400)
+  if (
+    body.budget_max !== undefined &&
+    (typeof body.budget_max !== 'number' || body.budget_max <= 0)
+  )
+    return jsonResponse({ error: '예산 값이 올바르지 않아요' }, 400)
 
   const sb = serviceClient()
 
   // fail-closed: 요청 파라미터가 영향 주는 어떤 분기보다 먼저 쿼터를 차감.
-  // Claude 호출 없이 끝나는 경로(빈 후보)는 아래에서 원자적으로 환불.
+  // 빈 후보로 끝나도 환불하지 않는다 — 사용자가 조작 가능한 조건(budget_max/type)으로
+  // 환불을 강제해 쿼터를 무력화할 수 있으므로. 빈 결과도 1회로 계산.
   if (!(await consumeQuota(sb, userId, 'chat')))
     return jsonResponse({ error: '오늘 대화 횟수(10회)를 다 썼어요. 내일 다시!' }, 429)
 
@@ -51,13 +59,11 @@ Deno.serve(async (req) => {
   if (body.type) query = query.eq('type', body.type)
   const { data: candidates, error } = await query.order('avg_price_krw').limit(20)
   if (error) return jsonResponse({ error: error.message }, 500)
-  if (!candidates || candidates.length === 0) {
-    await refundQuota(sb, userId, 'chat') // Claude 호출 없음 → 카운트 되돌림
+  if (!candidates || candidates.length === 0)
     return jsonResponse({
       reply: '조건에 맞는 와인이 없어요. 예산이나 타입을 바꿔볼까요?',
       recommendations: [],
     })
-  }
 
   const system = `너는 WineMate의 소믈리에다. 아래 후보 목록에 있는 와인만 추천할 수 있다.
 **절대 규칙: 후보 목록에 없는 와인을 지어내거나 언급하지 마라. wine_id는 반드시 목록의 id를 그대로 써라.**
