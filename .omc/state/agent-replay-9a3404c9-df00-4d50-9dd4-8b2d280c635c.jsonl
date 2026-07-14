@@ -14,3 +14,4 @@
 {"t":0,"agent":"avalida","agent_type":"validate-arch","event":"agent_start","parent_mode":"none"}
 {"t":0,"agent":"avalida","agent_type":"validate-arch","event":"agent_stop","success":true,"duration_ms":18373}
 {"t":0,"agent":"avalida","agent_type":"validate-quality","event":"agent_stop","success":true,"duration_ms":213063}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"oh-my-claudecode:cancel"}
