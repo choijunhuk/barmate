@@ -1,0 +1,237 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import type { PriceRecord, StoreInventory } from '../../types'
+import { data } from '../../lib/data'
+import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
+import { buyIndicator, highballRecipes, serveSuggestions, SERVE_LABEL } from '../../lib/spirit'
+import { formatKrw } from '../../components/ui/WineCard'
+import { Empty, ErrorState, Loading } from '../../components/ui/states'
+import { useBarStore } from '../../stores/useBarStore'
+import { useWineStore } from '../../stores/useWineStore'
+import { SPIRIT_CATEGORY_LABEL } from './SpiritsPage'
+
+function Sparkline({ points }: { points: { date: string; price: number }[] }) {
+  if (points.length < 2) return null
+  const w = 280
+  const h = 72
+  const prices = points.map((p) => p.price)
+  const min = Math.min(...prices)
+  const max = Math.max(...prices)
+  const span = max - min || 1
+  const path = points
+    .map((p, i) => {
+      const x = (i / (points.length - 1)) * w
+      const y = h - ((p.price - min) / span) * (h - 10) - 5
+      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
+    })
+    .join(' ')
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-20 w-full" role="img" aria-label="6개월 가격 추이">
+      <path d={path} fill="none" stroke="#b52f50" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export default function SpiritDetailPage() {
+  const { id } = useParams<{ id: string }>()
+  const bar = useBarStore()
+  const { pairings, load: loadWines } = useWineStore()
+  const [prices, setPrices] = useState<PriceRecord[]>([])
+  const [inventory, setInventory] = useState<StoreInventory[]>([])
+  const [alertSet, setAlertSet] = useState(false)
+
+  useEffect(() => {
+    void bar.load()
+    void loadWines()
+    if (!id) return
+    void data.listSpiritPriceRecords(id).then(setPrices)
+    void data.listSpiritStoreInventory(id).then(setInventory)
+  }, [id, bar, loadWines])
+
+  const spirit = bar.spirits.find((s) => s.id === id)
+  const latest = useMemo(() => latestByChannel(prices), [prices])
+  const history = useMemo(() => priceHistory(prices), [prices])
+  const indicator = useMemo(() => buyIndicator(prices, new Date()), [prices])
+  const foods = useMemo(() => pairings.filter((p) => p.spirit_id === id).slice(0, 5), [pairings, id])
+  const soldOutSomewhere = inventory.some((iv) => !iv.in_stock)
+
+  if (!bar.loaded) return <Loading />
+  if (!spirit) return <ErrorState message="스피릿을 찾을 수 없어요" />
+
+  async function setRestockAlert() {
+    if (!spirit) return
+    await data.addRestockAlert(spirit.id)
+    setAlertSet(true)
+  }
+
+  return (
+    <div className="p-4">
+      <div className="rounded-3xl bg-gradient-to-b from-amber-50 to-white p-5">
+        <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+          {SPIRIT_CATEGORY_LABEL[spirit.category]}
+          {spirit.subcategory && ` · ${spirit.subcategory.replace('_', ' ')}`}
+        </span>
+        <h1 className="mt-2 text-xl font-bold">{spirit.name_ko}</h1>
+        <p className="text-sm text-gray-400">{spirit.name_en}</p>
+        <p className="mt-1 text-xs text-gray-500">
+          {spirit.country} {spirit.region} · {spirit.abv}% · 오픈 후 {spirit.open_shelf_life_months}개월 이내 권장
+        </p>
+        <p className="mt-3 text-sm text-gray-700">{spirit.description_ko}</p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {spirit.flavor_notes.map((n) => (
+            <span key={n} className="rounded-full bg-white px-2.5 py-1 text-[11px] text-gray-600 shadow-sm">
+              {n}
+            </span>
+          ))}
+        </div>
+
+        {spirit.category === 'whisky' && (
+          <div className="mt-3 flex items-center gap-2 text-xs">
+            <span className="text-gray-400">피트</span>
+            <div className="flex gap-0.5">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <span
+                  key={n}
+                  className={`h-3 w-5 rounded-sm ${n <= spirit.peat_level ? 'bg-gray-800' : 'bg-gray-200'}`}
+                />
+              ))}
+            </div>
+            <span className="text-gray-500">
+              {spirit.peat_level === 0 ? '논피트' : spirit.peat_level >= 4 ? '강한 스모크' : '은은한 스모크'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <section className="mt-5">
+        <h2 className="px-1 text-sm font-bold text-gray-700">🥃 이 병 어떻게 마실까</h2>
+        <div className="mt-2 space-y-2">
+          {serveSuggestions(spirit).map(({ style, reason }) => (
+            <div key={style} className="rounded-2xl bg-white p-4 shadow-sm">
+              <p className="font-semibold">{SERVE_LABEL[style]}</p>
+              <p className="mt-0.5 text-xs text-gray-500">{reason}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {spirit.recommended_serve.includes('highball') && (
+        <section className="mt-4 rounded-2xl bg-sky-50 p-4">
+          <h2 className="text-sm font-bold text-sky-800">🫧 하이볼 레시피</h2>
+          {highballRecipes(spirit).map((r) => (
+            <div key={r.mixer} className="mt-2 text-sm text-sky-900">
+              <b>{spirit.name_ko.split(' ')[0]} 1 : {r.mixer} {r.ratio.split(':')[1]}</b> + {r.garnish}
+              <p className="text-xs text-sky-700">{r.note}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section className="mt-5">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 className="text-sm font-bold text-gray-700">💰 시세 & 살 때 지표</h2>
+        </div>
+        {indicator && (
+          <div
+            className={`mt-2 rounded-2xl p-4 ${
+              indicator.verdict === 'good_time'
+                ? 'bg-green-50'
+                : indicator.verdict === 'expensive'
+                  ? 'bg-red-50'
+                  : 'bg-gray-50'
+            }`}
+          >
+            <p className="text-sm font-bold">
+              {indicator.verdict === 'good_time' && '📉 지금이 살 때! '}
+              {indicator.verdict === 'expensive' && '📈 평소보다 비싸요 '}
+              {indicator.verdict === 'normal' && '➖ 평균 수준 '}
+              <span className="font-normal text-gray-600">
+                6개월 평균 대비 {indicator.diffPct > 0 ? '+' : ''}
+                {indicator.diffPct}%
+              </span>
+            </p>
+            <p className="mt-0.5 text-xs text-gray-500">
+              현재 최저 {formatKrw(indicator.currentLowest)} / 6개월 평균 {formatKrw(indicator.sixMonthAvg)}
+            </p>
+          </div>
+        )}
+        <Sparkline points={history} />
+        {latest.length === 0 ? (
+          <Empty title="아직 시세 정보가 없어요" />
+        ) : (
+          <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white">
+            {latest.map((r, i) => (
+              <div
+                key={r.channel}
+                className={`flex items-center justify-between px-4 py-3 text-sm ${
+                  i === 0 ? 'bg-wine-50' : 'border-t border-gray-50'
+                }`}
+              >
+                <span>
+                  {CHANNEL_LABEL[r.channel]}
+                  {i === 0 && (
+                    <span className="ml-1.5 rounded bg-wine-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      최저가
+                    </span>
+                  )}
+                </span>
+                <span className={i === 0 ? 'font-bold text-wine-700' : 'text-gray-600'}>
+                  {formatKrw(r.price_krw)}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-1 text-center text-[11px] text-gray-400">시세는 참고용이며 매장별로 다를 수 있어요</p>
+
+        <button
+          type="button"
+          onClick={setRestockAlert}
+          disabled={alertSet}
+          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-gray-200 disabled:text-gray-400"
+        >
+          {alertSet
+            ? '✅ 입고 알림 설정됨'
+            : soldOutSomewhere
+              ? '🔔 품절 매장 입고되면 알림받기'
+              : '🔔 재입고·입고 알림받기'}
+        </button>
+      </section>
+
+      {foods.length > 0 && (
+        <section className="mt-5">
+          <h2 className="px-1 text-sm font-bold text-gray-700">🍽️ 어울리는 안주</h2>
+          <div className="mt-2 space-y-2">
+            {foods.map((p) => (
+              <div key={p.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                <p className="font-semibold">
+                  {p.food_name_ko}
+                  {p.match_level === 'specific' && (
+                    <span className="ml-1.5 text-[10px] font-bold text-wine-600">찰떡궁합</span>
+                  )}
+                </p>
+                <p className="mt-0.5 text-xs text-gray-500">{p.reason_ko}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <Link
+          to={`/stores`}
+          className="rounded-2xl bg-wine-600 py-3 text-center text-sm font-bold text-white"
+        >
+          📍 픽업 매장 찾기
+        </Link>
+        <Link
+          to={`/bar`}
+          className="rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+        >
+          🧰 내 바에 추가
+        </Link>
+      </div>
+    </div>
+  )
+}

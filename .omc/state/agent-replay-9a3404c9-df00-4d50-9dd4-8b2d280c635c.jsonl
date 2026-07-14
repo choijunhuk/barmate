@@ -15,3 +15,9 @@
 {"t":0,"agent":"avalida","agent_type":"validate-arch","event":"agent_stop","success":true,"duration_ms":18373}
 {"t":0,"agent":"avalida","agent_type":"validate-quality","event":"agent_stop","success":true,"duration_ms":213063}
 {"t":0,"agent":"system","event":"skill_invoked","skill_name":"oh-my-claudecode:cancel"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-spirits","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-spirits","event":"agent_stop","success":true,"duration_ms":259873}
+{"t":0,"agent":"aseed-c","agent_type":"seed-cocktails","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-spirit-pairings","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aseed-s","agent_type":"seed-spirit-pairings","event":"agent_stop","success":true,"duration_ms":121107}
+{"t":0,"agent":"aseed-c","agent_type":"seed-cocktails","event":"agent_stop","success":true,"duration_ms":398812}

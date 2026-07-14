@@ -13,6 +13,11 @@ import ChatPage from './features/chat/ChatPage'
 import GuidePage from './features/guide/GuidePage'
 import SharePage from './features/share/SharePage'
 import WineDetailPage from './features/recommendation/WineDetailPage'
+import MyBarPage from './features/bar/MyBarPage'
+import CocktailsPage from './features/cocktail/CocktailsPage'
+import CocktailDetailPage from './features/cocktail/CocktailDetailPage'
+import SpiritsPage from './features/spirits/SpiritsPage'
+import SpiritDetailPage from './features/spirits/SpiritDetailPage'
 
 function App() {
   return (
@@ -31,6 +36,11 @@ function App() {
         <Route path="/guide/*" element={<GuidePage />} />
         <Route path="/share/:code" element={<SharePage />} />
         <Route path="/wine/:id" element={<WineDetailPage />} />
+        <Route path="/bar/*" element={<MyBarPage />} />
+        <Route path="/cocktails" element={<CocktailsPage />} />
+        <Route path="/cocktail/:id" element={<CocktailDetailPage />} />
+        <Route path="/spirits" element={<SpiritsPage />} />
+        <Route path="/spirit/:id" element={<SpiritDetailPage />} />
       </Route>
     </Routes>
   )

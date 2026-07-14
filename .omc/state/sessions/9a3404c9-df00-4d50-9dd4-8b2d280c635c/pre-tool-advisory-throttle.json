@@ -2,45 +2,29 @@
   "version": 1,
   "entries": {
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
-      "last_emitted_at_ms": 1784054619417,
+      "last_emitted_at_ms": 1784061289739,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
     },
     "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
-      "last_emitted_at_ms": 1784054595824,
+      "last_emitted_at_ms": 1784061274904,
       "message": "Verify changes work after editing. Test functionality before marking complete."
     },
-    "2be0b56195b4a0767a05908dc477f02466d8c85d00fb0568f738248f2187d22f": {
-      "last_emitted_at_ms": 1784053905903,
-      "message": "Spawning agent: oh-my-claudecode:code-reviewer (inherit) [BACKGROUND] | Task: 코드 품질 검증"
-    },
-    "6ced1d2910480afea0a4ece111d65a45261f70b6c5652b845761e2a533d2deee": {
-      "last_emitted_at_ms": 1784053898662,
-      "message": "Spawning agent: oh-my-claudecode:security-reviewer (inherit) [BACKGROUND] | Task: 보안 검증"
+    "ac5b0405bf38d4eedb2124ab1dc40442f153e99a3d056ce5b75e7bd336dac4be": {
+      "last_emitted_at_ms": 1784060921274,
+      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 스피릿/칵테일 안주 페어링 시드"
     },
     "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
-      "last_emitted_at_ms": 1784053896603,
+      "last_emitted_at_ms": 1784060917441,
       "message": "Read multiple files in parallel when possible for faster analysis."
     },
-    "89420921dde83918d2a233f3a1892b5f86e21f179f3549f4efd0d5c816b347a0": {
-      "last_emitted_at_ms": 1784053889985,
-      "message": "Spawning agent: oh-my-claudecode:architect (inherit) [BACKGROUND] | Task: 아키텍처 기능 완결성 검증"
+    "52323d634cd88f44168ef9d3cc06e4287e7f983188eb149bbe1293cbc4e3db1d": {
+      "last_emitted_at_ms": 1784060902580,
+      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 칵테일+재료+대체재 시드 작성"
     },
-    "3f5e1ed3980a5eb6dfaac3b4eb901f45f888a520a0b4a1327b84dfa00ef35785": {
-      "last_emitted_at_ms": 1784052760619,
-      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: P8 초보 콘텐츠 데이터 작성"
-    },
-    "dbde46cfd41c37d404c85e29ecb4f3d3abd1bbcb995b1b1a4242e17f75c6e5f7": {
-      "last_emitted_at_ms": 1784052245395,
-      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 매장 시드 20개 작성"
-    },
-    "ef9cfadecdb37f095ea5971f6dab47613d284feaa3d1897d791160af3f24c203": {
-      "last_emitted_at_ms": 1784052225474,
-      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 페어링 시드 100+ 작성"
-    },
-    "efdcd4dec712e233381c2518cde98ab8839b9acf33c70c3e3af5b13733b4ea2a": {
-      "last_emitted_at_ms": 1784051710470,
-      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 와인 시드 데이터 60종 작성"
+    "cbab6dbd81785b515d510889ff1d530c4eeaa5acdf4151bd1ca16cc9525aa33e": {
+      "last_emitted_at_ms": 1784060535007,
+      "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 스피릿 시드 50종 작성"
     }
   },
-  "updated_at": "2026-07-14T18:43:39.417Z"
+  "updated_at": "2026-07-14T20:34:49.739Z"
 }

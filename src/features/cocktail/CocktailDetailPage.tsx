@@ -1,0 +1,264 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import type { RecipeUnit } from '../../types'
+import { buildShoppingList, matchCocktail, scaleAmount } from '../../lib/canMake'
+import { formatKrw } from '../../components/ui/WineCard'
+import { ErrorState, Loading } from '../../components/ui/states'
+import { useBarStore } from '../../stores/useBarStore'
+import { useWineStore } from '../../stores/useWineStore'
+import { TECHNIQUE_ICON, TECHNIQUE_LABEL } from './CocktailCard'
+
+const UNIT_LABEL: Record<RecipeUnit, string> = {
+  ml: 'ml',
+  dash: '대시',
+  piece: '개',
+  tsp: '티스푼',
+  filled: '잔 채우기',
+}
+
+// 지거 없을 때 계량법: ml → 생활 도구 환산
+function homeMeasure(amountMl: number): string {
+  if (amountMl >= 45) return `소주잔 약 ${(amountMl / 50).toFixed(1)}잔`
+  if (amountMl >= 15) return `밥숟가락 약 ${Math.round(amountMl / 15)}술`
+  return `티스푼 약 ${Math.round(amountMl / 5)}술`
+}
+
+const TECHNIQUE_GUIDE: Record<string, string> = {
+  build: '잔에 얼음을 채우고 재료를 순서대로 부은 뒤 가볍게 한 번 저어주세요.',
+  shake: '셰이커(없으면 밀폐 텀블러)에 얼음과 재료를 넣고 10~15초 세게 흔들어 걸러 따르세요.',
+  stir: '믹싱 글라스(없으면 컵)에 얼음과 재료를 넣고 바 스푼으로 30초쯤 차분히 저어 걸러 따르세요.',
+  blend: '블렌더에 얼음과 재료를 넣고 곱게 갈아주세요.',
+}
+
+export default function CocktailDetailPage() {
+  const { id } = useParams<{ id: string }>()
+  const bar = useBarStore()
+  const { pairings } = useWineStore()
+  const wineStore = useWineStore()
+  const [servings, setServings] = useState(1)
+  const [homeMode, setHomeMode] = useState(false)
+
+  useEffect(() => {
+    void bar.load()
+    void wineStore.load()
+  }, [bar, wineStore])
+
+  const cocktail = bar.cocktails.find((c) => c.id === id)
+  const rows = useMemo(
+    () =>
+      bar.recipes
+        .filter((r) => r.cocktail_id === id)
+        .sort((a, b) => a.sort_order - b.sort_order),
+    [bar.recipes, id],
+  )
+  const ingredientById = useMemo(
+    () => new Map(bar.ingredients.map((i) => [i.id, i])),
+    [bar.ingredients],
+  )
+  const match = useMemo(
+    () => (cocktail && bar.loaded ? matchCocktail(cocktail, bar.canMakeContext()) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cocktail, bar.loaded, bar.inventory],
+  )
+  const shopping = useMemo(
+    () => (cocktail && bar.loaded ? buildShoppingList([cocktail.id], bar.canMakeContext()) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [cocktail, bar.loaded, bar.inventory],
+  )
+  const owned = useMemo(
+    () => new Set(bar.inventory.map((i) => i.ingredient_id)),
+    [bar.inventory],
+  )
+  const subByOriginal = useMemo(() => {
+    const map = new Map<string, typeof bar.substitutions>()
+    for (const s of bar.substitutions) {
+      if (!map.has(s.original_id)) map.set(s.original_id, [])
+      map.get(s.original_id)!.push(s)
+    }
+    return map
+  }, [bar.substitutions])
+
+  // 칵테일 안주 페어링 (spirit_pairings에 cocktail_id로 등록된 것)
+  const foods = useMemo(
+    () => pairings.filter((p) => p.cocktail_id === id).slice(0, 4),
+    [pairings, id],
+  )
+
+  if (!bar.loaded) return <Loading />
+  if (!cocktail) return <ErrorState message="칵테일을 찾을 수 없어요" />
+
+  return (
+    <div className="p-4">
+      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-white p-5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+            {TECHNIQUE_ICON[cocktail.technique]} {TECHNIQUE_LABEL[cocktail.technique]}
+          </span>
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+            🥃 {cocktail.glass_type}
+          </span>
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+            도수 약 {cocktail.abv_estimate}%
+          </span>
+          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+            난이도 {'★'.repeat(cocktail.difficulty)}
+          </span>
+        </div>
+        <h1 className="mt-2 text-xl font-bold">{cocktail.name_ko}</h1>
+        <p className="text-sm text-gray-400">{cocktail.name_en}</p>
+        <p className="mt-2 text-sm text-gray-700">{cocktail.description_ko}</p>
+        {cocktail.story_ko && (
+          <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-xs text-gray-500">
+            💬 {cocktail.story_ko}
+          </p>
+        )}
+      </div>
+
+      <section className="mt-5">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-sm font-bold text-gray-700">🧾 재료</h2>
+          <div className="flex items-center gap-1.5">
+            {[1, 2, 4].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setServings(n)}
+                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  servings === n ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                }`}
+              >
+                {n}잔
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <label className="mt-2 flex items-center gap-2 px-1 text-xs text-gray-500">
+          <input
+            type="checkbox"
+            checked={homeMode}
+            onChange={(e) => setHomeMode(e.target.checked)}
+          />
+          지거 없어요 (소주잔·숟가락 계량)
+        </label>
+
+        <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white">
+          {rows.map((row, i) => {
+            const ing = ingredientById.get(row.ingredient_id)
+            const has = ing?.is_pantry_item || owned.has(row.ingredient_id)
+            const amount = scaleAmount(row, servings)
+            const subs = !has ? (subByOriginal.get(row.ingredient_id) ?? []) : []
+            return (
+              <div
+                key={row.ingredient_id}
+                className={`px-4 py-3 text-sm ${i > 0 ? 'border-t border-gray-50' : ''}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={has ? '' : 'text-gray-400'}>
+                    {has ? '✅' : '⬜'} {ing?.name_ko ?? row.ingredient_id}
+                    {row.is_optional && (
+                      <span className="ml-1 text-[10px] text-gray-400">(선택)</span>
+                    )}
+                  </span>
+                  <span className="shrink-0 text-gray-600">
+                    {row.unit === 'filled'
+                      ? '잔 채우기'
+                      : `${amount}${UNIT_LABEL[row.unit]}`}
+                    {homeMode && row.unit === 'ml' && (
+                      <span className="ml-1 text-[10px] text-wine-600">
+                        ≈ {homeMeasure(amount)}
+                      </span>
+                    )}
+                  </span>
+                </div>
+                {subs.length > 0 && (
+                  <p className="mt-1 text-[11px] text-amber-700">
+                    🔄 대체:{' '}
+                    {subs
+                      .slice(0, 2)
+                      .map(
+                        (s) =>
+                          `${ingredientById.get(s.substitute_id)?.name_ko ?? s.substitute_id} (${s.ratio_note}${s.note_ko ? ', ' + s.note_ko : ''})`,
+                      )
+                      .join(' / ')}
+                  </p>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="mt-4 rounded-2xl bg-gray-50 p-4">
+        <h2 className="text-sm font-bold text-gray-700">
+          {TECHNIQUE_ICON[cocktail.technique]} 만드는 법
+        </h2>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
+          {rows
+            .filter((r) => !r.is_optional)
+            .map((r) => {
+              const ing = ingredientById.get(r.ingredient_id)
+              return (
+                <li key={r.ingredient_id}>
+                  {ing?.name_ko}{' '}
+                  {r.unit === 'filled' ? '잔 끝까지' : `${scaleAmount(r, servings)}${UNIT_LABEL[r.unit]}`}
+                </li>
+              )
+            })}
+          <li>{TECHNIQUE_GUIDE[cocktail.technique]}</li>
+          {rows.some((r) => r.is_optional) && (
+            <li>
+              가니시:{' '}
+              {rows
+                .filter((r) => r.is_optional)
+                .map((r) => ingredientById.get(r.ingredient_id)?.name_ko)
+                .filter(Boolean)
+                .join(', ')}
+            </li>
+          )}
+        </ol>
+      </section>
+
+      {match && match.status !== 'ready' && shopping && shopping.items.length > 0 && (
+        <section className="mt-4 rounded-2xl border border-wine-100 bg-wine-50/50 p-4">
+          <h2 className="text-sm font-bold text-wine-800">🛒 쇼핑리스트</h2>
+          <div className="mt-2 space-y-1">
+            {shopping.items.map((item) => (
+              <div key={item.ingredient.id} className="flex justify-between text-sm">
+                <span>{item.ingredient.name_ko}</span>
+                <span className="text-gray-600">
+                  {item.lowestPrice !== null ? formatKrw(item.lowestPrice) : '가격 정보 없음'}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 border-t border-wine-100 pt-2 text-right text-sm font-bold text-wine-800">
+            셋업 총 {formatKrw(shopping.total)}
+            {shopping.hasUnknownPrice && ' + α'}
+          </p>
+          <p className="text-right text-[10px] text-gray-400">시세는 참고용, 매장별 상이</p>
+          <Link
+            to="/stores"
+            className="mt-2 block rounded-xl bg-wine-600 py-2.5 text-center text-sm font-bold text-white"
+          >
+            📍 픽업 매장 찾기
+          </Link>
+        </section>
+      )}
+
+      {foods.length > 0 && (
+        <section className="mt-4">
+          <h2 className="px-1 text-sm font-bold text-gray-700">🍽️ 어울리는 안주</h2>
+          <div className="mt-2 space-y-2">
+            {foods.map((p) => (
+              <div key={p.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                <p className="font-semibold">{p.food_name_ko}</p>
+                <p className="mt-0.5 text-xs text-gray-500">{p.reason_ko}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  )
+}
