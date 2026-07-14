@@ -2,12 +2,14 @@ import { useMemo, useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { aiAvailable, chatWine } from '../../lib/ai'
 import WineCard from '../../components/ui/WineCard'
+import CocktailCard from '../cocktail/CocktailCard'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
 
 interface Message {
   role: 'user' | 'assistant'
   text: string
-  wineIds?: { wine_id: string; reason: string }[]
+  wineIds?: { wine_id?: string; cocktail_id?: string; reason: string }[]
 }
 
 const EXAMPLES = [
@@ -18,6 +20,7 @@ const EXAMPLES = [
 
 export default function ChatPage() {
   const { wines, load } = useWineStore()
+  const bar = useBarStore()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -25,7 +28,8 @@ export default function ChatPage() {
 
   useEffect(() => {
     void load()
-  }, [load])
+    void bar.load()
+  }, [load, bar])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -108,9 +112,16 @@ export default function ChatPage() {
             </div>
             {m.wineIds && m.wineIds.length > 0 && (
               <div className="mt-2 space-y-2">
-                {m.wineIds.map((r) => {
-                  const wine = wineById.get(r.wine_id)
-                  return wine ? <WineCard key={r.wine_id} wine={wine} reason={r.reason} /> : null
+                {m.wineIds.map((r, ri) => {
+                  if (r.wine_id) {
+                    const wine = wineById.get(r.wine_id)
+                    return wine ? <WineCard key={ri} wine={wine} reason={r.reason} /> : null
+                  }
+                  if (r.cocktail_id) {
+                    const cocktail = bar.cocktails.find((c) => c.id === r.cocktail_id)
+                    return cocktail ? <CocktailCard key={ri} cocktail={cocktail} /> : null
+                  }
+                  return null
                 })}
               </div>
             )}

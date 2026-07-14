@@ -1,5 +1,6 @@
-import type { Pairing, Wine } from '../types'
+import type { Cocktail, CocktailIngredient, Ingredient, Pairing, Wine } from '../types'
 import { findPairingsForFood } from './pairing'
+import { scaleAmount } from './canMake'
 
 // 홈파티 코스: 식전 스파클링 1 → 메인 페어링 1~2 → (여유 시) 디저트 와인
 // 병당 5잔 기준 잔 수 계산.
@@ -150,5 +151,40 @@ export function planParty(
     totalPrice: spent,
     totalBottles,
     glassesPerPerson: Math.round(((totalBottles * GLASSES_PER_BOTTLE) / people) * 10) / 10,
+  }
+}
+
+// BarMate: 웰컴 칵테일 — 만들기 쉬운 클래식 1종 + 인원수만큼 재료량 계산
+export interface WelcomeCocktailPlan {
+  cocktail: Cocktail
+  ingredients: { ingredient: Ingredient; amount: number; unit: CocktailIngredient['unit'] }[]
+}
+
+const WELCOME_CANDIDATES = ['aperol-spritz', 'gin-tonic', 'whisky-highball', 'mojito']
+
+export function planWelcomeCocktail(
+  cocktails: Cocktail[],
+  recipes: CocktailIngredient[],
+  ingredients: Ingredient[],
+  people: number,
+): WelcomeCocktailPlan | null {
+  const ingredientById = new Map(ingredients.map((i) => [i.id, i]))
+  const pick =
+    WELCOME_CANDIDATES.map((id) => cocktails.find((c) => c.id === id)).find(Boolean) ??
+    cocktails.find((c) => c.difficulty === 1 && c.technique === 'build')
+  if (!pick) return null
+
+  const rows = recipes
+    .filter((r) => r.cocktail_id === pick.id && !r.is_optional)
+    .sort((a, b) => a.sort_order - b.sort_order)
+  return {
+    cocktail: pick,
+    ingredients: rows.map((r) => ({
+      ingredient:
+        ingredientById.get(r.ingredient_id) ??
+        ({ id: r.ingredient_id, name_ko: r.ingredient_id } as Ingredient),
+      amount: scaleAmount(r, people),
+      unit: r.unit,
+    })),
   }
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { CellarEntry } from '../../types'
 import { data } from '../../lib/data'
 import { cellarStats } from '../../lib/cellar'
+import { weeklyAlcohol, WEEKLY_LOW_RISK_GRAMS } from '../../lib/alcohol'
 import { formatKrw, TYPE_LABEL } from '../../components/ui/WineCard'
 import { Empty, Loading } from '../../components/ui/states'
 import { useWineStore } from '../../stores/useWineStore'
@@ -38,6 +39,10 @@ export default function CellarStatsPage() {
 
   const stats = useMemo(
     () => (entries ? cellarStats(entries, wines, spirits, cocktails) : null),
+    [entries, wines, spirits, cocktails],
+  )
+  const weekly = useMemo(
+    () => (entries ? weeklyAlcohol(entries, wines, spirits, cocktails).slice(-4) : []),
     [entries, wines, spirits, cocktails],
   )
 
@@ -97,6 +102,38 @@ export default function CellarStatsPage() {
               ))}
             </div>
           </section>
+
+          {weekly.length > 0 && (
+            <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
+              <h2 className="text-sm font-bold text-gray-700">주간 알코올 (추정)</h2>
+              <p className="mt-0.5 text-[11px] text-gray-400">
+                기록 1건 = 1잔 가정 · 순수 알코올 환산 · 저위험 기준 주 {WEEKLY_LOW_RISK_GRAMS}g
+              </p>
+              <div className="mt-2 space-y-1.5">
+                {weekly.map((w) => (
+                  <div key={w.weekStart} className="flex items-center gap-2 text-xs">
+                    <span className="w-16 shrink-0 text-gray-500">{w.weekStart.slice(5)}주</span>
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+                      <div
+                        className={`h-full rounded-full ${w.overLowRisk ? 'bg-amber-400' : 'bg-green-400'}`}
+                        style={{
+                          width: `${Math.min(100, (w.grams / (WEEKLY_LOW_RISK_GRAMS * 1.5)) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                    <span className="w-20 text-right text-gray-500">
+                      {w.drinks}잔 · {w.grams}g
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {weekly.some((w) => w.overLowRisk) && (
+                <p className="mt-2 rounded-lg bg-gray-50 p-2 text-[11px] text-gray-500">
+                  참고: 최근 저위험 기준을 넘은 주가 있어요. 물과 함께, 천천히 즐기세요.
+                </p>
+              )}
+            </section>
+          )}
 
           <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
             <h2 className="text-sm font-bold text-gray-700">월별 기록</h2>

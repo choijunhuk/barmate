@@ -64,3 +64,41 @@ export function recommendGift(wines: Wine[], recipient: Recipient, budget: numbe
 
   return [...pool].sort((a, b) => score(b) - score(a)).slice(0, 3)
 }
+
+// BarMate: 위스키 선물 — 선물 수요가 와인보다 큼. 상사/부모님(아버지) 카테고리 강화
+import type { Spirit } from '../types'
+
+const FAMOUS_SPIRIT_PREFIXES = [
+  'johnnie-walker', 'ballantines', 'chivas', 'macallan', 'balvenie', 'glenfiddich',
+  'glenlivet', 'hibiki', 'yamazaki', 'jack-daniels', 'jim-beam', 'tanqueray',
+  'bombay', 'hendricks', 'absolut', 'grey-goose', 'baileys',
+]
+
+export const GIFT_SPIRIT_CATEGORY: Record<Recipient, Spirit['category'][]> = {
+  boss: ['whisky'],
+  parents: ['whisky', 'brandy'],
+  friend: ['whisky', 'gin', 'rum'],
+  partner: ['liqueur', 'gin'],
+}
+
+export function isFamousSpiritBrand(spirit: Spirit): boolean {
+  return FAMOUS_SPIRIT_PREFIXES.some((p) => spirit.id.startsWith(p))
+}
+
+export function recommendGiftSpirits(
+  spirits: Spirit[],
+  recipient: Recipient,
+  budget: number,
+): Spirit[] {
+  const categories = GIFT_SPIRIT_CATEGORY[recipient]
+  const pool = spirits.filter(
+    (s) => s.avg_price_krw <= budget && categories.includes(s.category),
+  )
+  const score = (s: Spirit) =>
+    (isFamousSpiritBrand(s) ? 2 : 0) +
+    (s.beginner_friendly ? 1 : 0) +
+    (s.avg_price_krw / budget) * 1.5 +
+    // 상사·부모님 선물에 강한 피트는 모험 — 감점
+    (recipient === 'boss' || recipient === 'parents' ? (s.peat_level >= 3 ? -1.5 : 0) : 0)
+  return [...pool].sort((a, b) => score(b) - score(a)).slice(0, 3)
+}

@@ -7,6 +7,8 @@ import { getMoodRecommendation } from '../../lib/mood'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useProfileStore } from '../../stores/useProfileStore'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
+import { matchAll } from '../../lib/canMake'
 import { QUICK_FOODS } from '../pairing/PairingPage'
 
 const QUICK_EMOJI: Record<string, string> = {
@@ -32,6 +34,7 @@ export default function HomePage() {
 
       <OpenTimerBanner />
       <MoodBanner />
+      <CanMakeWidget />
 
       {!profile?.onboarding_completed && (
         <Link
@@ -138,7 +141,7 @@ function OpenTimerBanner() {
   )
 }
 
-// 계절·시간대 무드 추천 배너
+// 계절·시간대 무드 추천 배너 — 전 카테고리 (와인 + 스피릿/칵테일)
 function MoodBanner() {
   const mood = getMoodRecommendation(new Date())
   return (
@@ -150,6 +153,47 @@ function MoodBanner() {
         {mood.emoji} {mood.title}
       </p>
       <p className="mt-0.5 text-xs text-wine-600">{mood.subtitle}</p>
+      <p className="mt-0.5 text-xs text-amber-700">🥃 {mood.barNote}</p>
+    </Link>
+  )
+}
+
+// 내 바 기반 "지금 만들 수 있는 칵테일 N개" 위젯
+function CanMakeWidget() {
+  const bar = useBarStore()
+  useEffect(() => {
+    void bar.load()
+  }, [bar])
+
+  const readyCount = useMemo(() => {
+    if (!bar.loaded) return null
+    return matchAll(bar.canMakeContext()).filter(
+      (m) => m.status === 'ready' || m.status === 'emergency',
+    ).length
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bar.loaded, bar.inventory])
+
+  if (readyCount === null) return null
+
+  return (
+    <Link to="/bar" className="mt-4 block rounded-2xl bg-gray-900 p-4 text-white">
+      {bar.inventory.length === 0 ? (
+        <>
+          <p className="text-sm font-bold">🍸 홈바 시작하기</p>
+          <p className="mt-0.5 text-xs text-gray-300">
+            갖고 있는 술·믹서 2개만 등록하면 만들 수 있는 칵테일을 알려드려요
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="text-sm font-bold">
+            🍸 지금 만들 수 있는 칵테일 <span className="text-amber-300">{readyCount}개</span>
+          </p>
+          <p className="mt-0.5 text-xs text-gray-300">
+            보유 재료 {bar.inventory.length}개 기준 · 내 바에서 확인 →
+          </p>
+        </>
+      )}
     </Link>
   )
 }

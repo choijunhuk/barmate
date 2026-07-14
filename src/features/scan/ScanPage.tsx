@@ -85,7 +85,12 @@ export default function ScanPage() {
             <p className="text-sm text-gray-400">{result.name_en}</p>
           )}
           <p className="mt-1 text-sm text-gray-500">
-            {[result.grape, result.country].filter(Boolean).join(' · ')}
+            {[
+              result.kind === 'spirit' ? result.category : result.grape,
+              result.country,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
 
           {result.matched_wine_id ? (
@@ -94,6 +99,13 @@ export default function ScanPage() {
               className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
             >
               🍷 상세 정보 · 시세 보기
+            </Link>
+          ) : result.matched_spirit_id ? (
+            <Link
+              to={`/spirit/${result.matched_spirit_id}`}
+              className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
+            >
+              🥃 상세 정보 · 시세 보기
             </Link>
           ) : (
             <>

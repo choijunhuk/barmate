@@ -1,27 +1,39 @@
 import { useEffect, useMemo, useState } from 'react'
-import { planParty } from '../../lib/party'
+import { Link } from 'react-router-dom'
+import { planParty, planWelcomeCocktail } from '../../lib/party'
 import { listFoodNames } from '../../lib/pairing'
 import WineCard, { formatKrw } from '../../components/ui/WineCard'
 import { Loading } from '../../components/ui/states'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
 
 const BUDGETS = [50000, 100000, 150000, 300000]
 
 export default function PartyPage() {
   const { wines, pairings, loaded, load } = useWineStore()
+  const bar = useBarStore()
   const [people, setPeople] = useState(4)
   const [menus, setMenus] = useState<string[]>([])
   const [budget, setBudget] = useState(100000)
+  const [withWelcome, setWithWelcome] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     void load()
-  }, [load])
+    void bar.load()
+  }, [load, bar])
 
   const foodOptions = useMemo(() => listFoodNames(pairings).slice(0, 24), [pairings])
   const plan = useMemo(
     () => (submitted ? planParty(wines, pairings, { people, menus, budget }) : null),
     [submitted, wines, pairings, people, menus, budget],
+  )
+  const welcome = useMemo(
+    () =>
+      submitted && withWelcome
+        ? planWelcomeCocktail(bar.cocktails, bar.recipes, bar.ingredients, people)
+        : null,
+    [submitted, withWelcome, bar.cocktails, bar.recipes, bar.ingredients, people],
   )
 
   if (!loaded) return <Loading />
@@ -104,6 +116,17 @@ export default function PartyPage() {
         </div>
       </section>
 
+      <label className="mt-3 flex items-center gap-2 rounded-2xl bg-white p-4 text-sm shadow-sm">
+        <input
+          type="checkbox"
+          checked={withWelcome}
+          onChange={(e) => {
+            setWithWelcome(e.target.checked)
+          }}
+        />
+        🍸 웰컴 칵테일 포함 (도착하자마자 한 잔씩)
+      </label>
+
       <button
         type="button"
         onClick={() => setSubmitted(true)}
@@ -129,6 +152,23 @@ export default function PartyPage() {
               병당 5잔 기준, 1인당 약 <b>{plan.glassesPerPerson}잔</b>
             </p>
           </div>
+          {welcome && (
+            <div className="mt-3 rounded-2xl bg-sky-50 p-4">
+              <p className="text-xs font-bold text-sky-700">0. 웰컴 칵테일</p>
+              <Link to={`/cocktail/${welcome.cocktail.id}`} className="mt-1 block">
+                <p className="font-semibold text-sky-900">{welcome.cocktail.name_ko}</p>
+                <p className="mt-1 text-xs text-sky-800">
+                  {people}잔 기준:{' '}
+                  {welcome.ingredients
+                    .map(
+                      (i) =>
+                        `${i.ingredient.name_ko} ${i.unit === 'filled' ? '잔 채우기' : `${i.amount}${i.unit === 'ml' ? 'ml' : i.unit}`}`,
+                    )
+                    .join(' · ')}
+                </p>
+              </Link>
+            </div>
+          )}
           <div className="mt-3 space-y-3">
             {plan.slots.map((s, i) => (
               <div key={`${s.wine.id}-${i}`}>

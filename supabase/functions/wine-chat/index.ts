@@ -12,7 +12,7 @@ import {
 
 interface ChatResult {
   reply: string
-  recommendations: { wine_id: string; reason: string }[]
+  recommendations: { wine_id?: string; cocktail_id?: string; reason: string }[]
 }
 
 Deno.serve(async (req) => {
@@ -65,13 +65,50 @@ Deno.serve(async (req) => {
       recommendations: [],
     })
 
-  const system = `너는 WineMate의 소믈리에다. 아래 후보 목록에 있는 와인만 추천할 수 있다.
-**절대 규칙: 후보 목록에 없는 와인을 지어내거나 언급하지 마라. wine_id는 반드시 목록의 id를 그대로 써라.**
-사용자 상황(음식, 날씨, 기분, 예산)에 맞춰 1~3개를 고르고 이유를 한국어로 친근하게 설명한다.
-JSON만 출력: {"reply": "전체 답변 (친근한 한국어, 2~3문장)", "recommendations": [{"wine_id": "...", "reason": "한 줄 이유"}]}
+  // BarMate: 유저 홈바 인벤토리 + 만들 수 있는 칵테일 컨텍스트
+  const { data: inventory } = await sb
+    .from('user_bar_inventory')
+    .select('ingredient_id, mixers_and_ingredients(name_ko)')
+    .eq('user_id', userId)
+  const ownedIds = new Set((inventory ?? []).map((i) => i.ingredient_id as string))
+  const ownedNames = (inventory ?? [])
+    .map((i) => (i as unknown as { mixers_and_ingredients: { name_ko: string } | null }).mixers_and_ingredients?.name_ko)
+    .filter(Boolean)
 
-## 후보 목록
-${JSON.stringify(candidates)}`
+  let cocktailContext = ''
+  let cocktailIds = new Set<string>()
+  if (ownedIds.size > 0) {
+    const [{ data: cocktails }, { data: recipes }, { data: pantry }] = await Promise.all([
+      sb.from('cocktails').select('id, name_ko, base_spirit_category, sweetness, abv_estimate, description_ko'),
+      sb.from('cocktail_ingredients').select('cocktail_id, ingredient_id, is_optional'),
+      sb.from('mixers_and_ingredients').select('id').eq('is_pantry_item', true),
+    ])
+    const pantryIds = new Set((pantry ?? []).map((p) => p.id as string))
+    const required = new Map<string, string[]>()
+    for (const r of recipes ?? []) {
+      if (r.is_optional || pantryIds.has(r.ingredient_id as string)) continue
+      const list = required.get(r.cocktail_id as string) ?? []
+      list.push(r.ingredient_id as string)
+      required.set(r.cocktail_id as string, list)
+    }
+    const makeable = (cocktails ?? []).filter((c) => {
+      const req = required.get(c.id as string) ?? []
+      return req.length > 0 && req.every((i) => ownedIds.has(i))
+    })
+    cocktailIds = new Set(makeable.map((c) => c.id as string))
+    if (makeable.length > 0) {
+      cocktailContext = `\n## 사용자 홈바 보유 재료\n${ownedNames.join(', ')}\n## 보유 재료로 지금 만들 수 있는 칵테일 (cocktail_id로 추천 가능)\n${JSON.stringify(makeable)}`
+    }
+  }
+
+  const system = `너는 BarMate의 소믈리에 겸 바텐더다. 아래 목록에 있는 와인·칵테일만 추천할 수 있다.
+**절대 규칙: 목록에 없는 와인/칵테일/재료를 지어내거나 언급하지 마라. wine_id/cocktail_id는 반드시 목록의 id를 그대로 써라.**
+사용자가 "집에 있는 걸로"라고 하면 보유 재료로 만들 수 있는 칵테일에서만 골라라. 보유 재료 밖의 재료가 필요한 레시피는 제안하지 마라.
+사용자 상황(음식, 날씨, 기분, 예산)에 맞춰 1~3개를 고르고 이유를 한국어로 친근하게 설명한다.
+JSON만 출력: {"reply": "전체 답변 (친근한 한국어, 2~3문장)", "recommendations": [{"wine_id": "..." 또는 "cocktail_id": "...", "reason": "한 줄 이유"}]}
+
+## 와인 후보 목록
+${JSON.stringify(candidates)}${cocktailContext}`
 
   try {
     const text = await callClaude({
@@ -80,10 +117,12 @@ ${JSON.stringify(candidates)}`
       maxTokens: 800,
     })
     const result = extractJson<ChatResult>(text)
-    // DB 외 와인 방어: 후보에 없는 id 제거
-    const validIds = new Set(candidates.map((c) => c.id as string))
-    result.recommendations = (result.recommendations ?? []).filter((r) =>
-      validIds.has(r.wine_id),
+    // DB 외 항목 방어: 후보에 없는 id 제거 (와인·칵테일 양쪽)
+    const validWineIds = new Set(candidates.map((c) => c.id as string))
+    result.recommendations = (result.recommendations ?? []).filter(
+      (r) =>
+        (r.wine_id && validWineIds.has(r.wine_id)) ||
+        (r.cocktail_id && cocktailIds.has(r.cocktail_id)),
     )
     return jsonResponse(result)
   } catch (e) {

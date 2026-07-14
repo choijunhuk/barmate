@@ -3,6 +3,8 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import type { InventoryAmount } from '../../types'
 import { matchAll } from '../../lib/canMake'
 import { cocktailsUsingIngredient, expiringItems } from '../../lib/bar'
+import { aiAvailable, scanShelf, type ShelfCandidate } from '../../lib/ai'
+import { compressImage } from '../../lib/cellar'
 import { Empty, Loading } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import CellarPage from '../cellar/CellarPage'
@@ -48,6 +50,121 @@ export default function MyBarPage() {
 function todayStr(): string {
   const d = new Date()
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+// 선반 사진 한 장 → 병 인식 → 사용자가 체크 확인 후 일괄 등록 (오인식 수정 필수 플로우)
+function ShelfScan({
+  onDone,
+  addItem,
+}: {
+  onDone: () => void
+  addItem: (ingredientId: string) => Promise<void>
+}) {
+  const [busy, setBusy] = useState(false)
+  const [candidates, setCandidates] = useState<ShelfCandidate[] | null>(null)
+  const [checked, setChecked] = useState<Set<string>>(new Set())
+  const [error, setError] = useState<string | null>(null)
+
+  async function onFile(file: File) {
+    setBusy(true)
+    setError(null)
+    try {
+      const compressed = await compressImage(file)
+      const r = await scanShelf(compressed)
+      setCandidates(r.candidates)
+      // 매칭된 것만 기본 체크 (오인식은 사용자가 해제)
+      setChecked(
+        new Set(
+          r.candidates
+            .filter((c) => c.matched_ingredient_id && c.confidence !== 'low')
+            .map((c) => c.matched_ingredient_id!),
+        ),
+      )
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '스캔에 실패했어요')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function saveChecked() {
+    for (const id of checked) await addItem(id)
+    setCandidates(null)
+    onDone()
+  }
+
+  return (
+    <div className="mt-3">
+      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-wine-300 bg-wine-50/50 py-3 text-sm font-medium text-wine-700">
+        {busy ? '📷 선반 읽는 중…' : '📷 선반 사진으로 한 번에 등록'}
+        <input
+          type="file"
+          accept="image/*"
+          capture="environment"
+          disabled={busy}
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            if (f) void onFile(f)
+          }}
+        />
+      </label>
+      {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+
+      {candidates && (
+        <div className="mt-2 rounded-2xl border border-wine-100 bg-white p-4">
+          <p className="text-sm font-bold">인식된 병 {candidates.length}개 — 맞는 것만 체크하세요</p>
+          <div className="mt-2 space-y-1.5">
+            {candidates.map((c, i) => (
+              <label key={i} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  disabled={!c.matched_ingredient_id}
+                  checked={c.matched_ingredient_id ? checked.has(c.matched_ingredient_id) : false}
+                  onChange={(e) => {
+                    if (!c.matched_ingredient_id) return
+                    const next = new Set(checked)
+                    if (e.target.checked) next.add(c.matched_ingredient_id)
+                    else next.delete(c.matched_ingredient_id)
+                    setChecked(next)
+                  }}
+                />
+                <span className={c.matched_ingredient_id ? '' : 'text-gray-400'}>
+                  {c.detected_name}
+                  {c.matched_name && c.matched_name !== c.detected_name && (
+                    <span className="text-xs text-gray-400"> → {c.matched_name}(으)로 등록</span>
+                  )}
+                  {!c.matched_ingredient_id && (
+                    <span className="text-[10px]"> — 재료 목록에 없음 (검색으로 직접 추가)</span>
+                  )}
+                  {c.confidence === 'low' && (
+                    <span className="ml-1 text-[10px] text-amber-600">확실하지 않음</span>
+                  )}
+                </span>
+              </label>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setCandidates(null)}
+              className="rounded-xl border border-gray-200 py-2 text-sm text-gray-500"
+            >
+              취소
+            </button>
+            <button
+              type="button"
+              onClick={() => void saveChecked()}
+              disabled={checked.size === 0}
+              className="rounded-xl bg-wine-600 py-2 text-sm font-bold text-white disabled:opacity-40"
+            >
+              {checked.size}개 등록
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }
 
 function Inventory() {
@@ -113,6 +230,8 @@ function Inventory() {
           <span className="font-bold text-wine-600">+ 추가</span>
         </button>
       ))}
+
+      {aiAvailable() && <ShelfScan onDone={() => void bar.refreshInventory()} addItem={bar.addItem} />}
 
       {expiring.length > 0 && (
         <section className="mt-4 rounded-2xl bg-red-50 p-4">
