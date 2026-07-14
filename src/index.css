@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine-50: #fdf2f4;
+  --color-wine-100: #fbe5e9;
+  --color-wine-200: #f5cdd6;
+  --color-wine-300: #eda6b5;
+  --color-wine-400: #e2748d;
+  --color-wine-500: #d24a68;
+  --color-wine-600: #b52f50;
+  --color-wine-700: #922343;
+  --color-wine-800: #7a203c;
+  --color-wine-900: #5f1d33;
+  --color-wine-950: #400c1d;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+html {
+  word-break: keep-all;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
