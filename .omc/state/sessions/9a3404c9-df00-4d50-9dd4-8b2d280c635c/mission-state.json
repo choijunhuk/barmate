@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-07-14T20:35:10.550Z",
+  "updatedAt": "2026-07-14T20:57:16.888Z",
   "missions": [
     {
       "id": "session:9a3404c9-df00-4d50-9dd4-8b2d280c635c:none",
@@ -7,15 +7,15 @@
       "name": "none",
       "objective": "Session mission",
       "createdAt": "2026-07-14T17:55:14.232Z",
-      "updatedAt": "2026-07-14T20:35:10.550Z",
+      "updatedAt": "2026-07-14T20:57:16.888Z",
       "status": "done",
-      "workerCount": 10,
+      "workerCount": 13,
       "taskCounts": {
-        "total": 10,
+        "total": 13,
         "pending": 0,
         "blocked": 0,
         "inProgress": 0,
-        "completed": 10,
+        "completed": 13,
         "failed": 0
       },
       "agents": [
@@ -118,48 +118,86 @@
           "latestUpdate": "completed",
           "completedSummary": null,
           "updatedAt": "2026-07-14T20:30:44.511Z"
+        },
+        {
+          "name": "validate-arch-e:avalida",
+          "role": "validate-arch-e",
+          "ownership": "avalidate-arch-e-6cc11d6a94b8cd2b",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T20:55:43.270Z"
+        },
+        {
+          "name": "validate-sec-e:avalida",
+          "role": "validate-sec-e",
+          "ownership": "avalidate-sec-e-470d30115fd3c9f5",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T20:55:06.416Z"
+        },
+        {
+          "name": "validate-quality-e:avalida",
+          "role": "validate-quality-e",
+          "ownership": "avalidate-quality-e-45ebe82ce92c2230",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-14T20:57:16.888Z"
         }
       ],
       "timeline": [
         {
-          "id": "session-stop:aseed-spirits-82b54cb217205aa9:2026-07-14T20:26:36.809Z",
-          "at": "2026-07-14T20:26:36.809Z",
-          "kind": "completion",
-          "agent": "seed-spirits:aseed-s",
-          "detail": "completed",
-          "sourceKey": "session-stop:aseed-spirits-82b54cb217205aa9"
-        },
-        {
-          "id": "session-start:aseed-cocktails-4b93ca1f12df07ea:2026-07-14T20:28:31.738Z",
-          "at": "2026-07-14T20:28:31.738Z",
+          "id": "session-start:avalidate-arch-e-6cc11d6a94b8cd2b:2026-07-14T20:53:03.283Z",
+          "at": "2026-07-14T20:53:03.283Z",
           "kind": "update",
-          "agent": "seed-cocktails:aseed-c",
-          "detail": "started seed-cocktails:aseed-c",
-          "sourceKey": "session-start:aseed-cocktails-4b93ca1f12df07ea"
+          "agent": "validate-arch-e:avalida",
+          "detail": "started validate-arch-e:avalida",
+          "sourceKey": "session-start:avalidate-arch-e-6cc11d6a94b8cd2b"
         },
         {
-          "id": "session-start:aseed-spirit-pairings-bc0604224ea30e03:2026-07-14T20:28:43.404Z",
-          "at": "2026-07-14T20:28:43.404Z",
+          "id": "session-start:avalidate-sec-e-470d30115fd3c9f5:2026-07-14T20:53:11.659Z",
+          "at": "2026-07-14T20:53:11.659Z",
           "kind": "update",
-          "agent": "seed-spirit-pairings:aseed-s",
-          "detail": "started seed-spirit-pairings:aseed-s",
-          "sourceKey": "session-start:aseed-spirit-pairings-bc0604224ea30e03"
+          "agent": "validate-sec-e:avalida",
+          "detail": "started validate-sec-e:avalida",
+          "sourceKey": "session-start:avalidate-sec-e-470d30115fd3c9f5"
         },
         {
-          "id": "session-stop:aseed-spirit-pairings-bc0604224ea30e03:2026-07-14T20:30:44.511Z",
-          "at": "2026-07-14T20:30:44.511Z",
-          "kind": "completion",
-          "agent": "seed-spirit-pairings:aseed-s",
-          "detail": "completed",
-          "sourceKey": "session-stop:aseed-spirit-pairings-bc0604224ea30e03"
+          "id": "session-start:avalidate-quality-e-45ebe82ce92c2230:2026-07-14T20:53:20.694Z",
+          "at": "2026-07-14T20:53:20.694Z",
+          "kind": "update",
+          "agent": "validate-quality-e:avalida",
+          "detail": "started validate-quality-e:avalida",
+          "sourceKey": "session-start:avalidate-quality-e-45ebe82ce92c2230"
         },
         {
-          "id": "session-stop:aseed-cocktails-4b93ca1f12df07ea:2026-07-14T20:35:10.550Z",
-          "at": "2026-07-14T20:35:10.550Z",
+          "id": "session-stop:avalidate-sec-e-470d30115fd3c9f5:2026-07-14T20:55:06.416Z",
+          "at": "2026-07-14T20:55:06.416Z",
           "kind": "completion",
-          "agent": "seed-cocktails:aseed-c",
+          "agent": "validate-sec-e:avalida",
           "detail": "completed",
-          "sourceKey": "session-stop:aseed-cocktails-4b93ca1f12df07ea"
+          "sourceKey": "session-stop:avalidate-sec-e-470d30115fd3c9f5"
+        },
+        {
+          "id": "session-stop:avalidate-arch-e-6cc11d6a94b8cd2b:2026-07-14T20:55:43.270Z",
+          "at": "2026-07-14T20:55:43.270Z",
+          "kind": "completion",
+          "agent": "validate-arch-e:avalida",
+          "detail": "completed",
+          "sourceKey": "session-stop:avalidate-arch-e-6cc11d6a94b8cd2b"
+        },
+        {
+          "id": "session-stop:avalidate-quality-e-45ebe82ce92c2230:2026-07-14T20:57:16.888Z",
+          "at": "2026-07-14T20:57:16.888Z",
+          "kind": "completion",
+          "agent": "validate-quality-e:avalida",
+          "detail": "completed",
+          "sourceKey": "session-stop:avalidate-quality-e-45ebe82ce92c2230"
         }
       ]
     }

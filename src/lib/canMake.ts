@@ -186,7 +186,7 @@ export function buildShoppingList(
   }
 }
 
-// 인분 조절: 레시피 양 배수 (ml/tsp/dash만 배수, piece/filled는 그대로)
+// 인분 조절: 레시피 양 배수. filled("잔 채우기")만 잔별 고정 — 나머지(ml/tsp/dash/piece)는 인분 비례
 export function scaleAmount(row: CocktailIngredient, servings: number): number {
   if (row.unit === 'filled') return row.amount
   return Math.round(row.amount * servings * 10) / 10

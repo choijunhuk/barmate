@@ -31,3 +31,27 @@ describe('시드 페어링 (실데이터)', () => {
     expect(broken).toEqual([])
   })
 })
+
+// BarMate 회귀 게이트: 병합된 스피릿 페어링이 와인 검색에 혼입되지 않는다
+import spiritPairingsJson from '../data/seed/spirit_pairings.json'
+import { listFoodNames } from './pairing'
+
+const merged = [...pairings, ...(spiritPairingsJson as Pairing[])]
+
+describe('스피릿 페어링 혼입 방지 (병합 배열)', () => {
+  it('와인 음식 검색 category 결과는 전부 wine_type 보유', () => {
+    for (const q of ['치킨', '삼겹살', '회', '피자']) {
+      const r = findPairingsForFood(merged, wines, q)
+      expect(r.category.every((p) => p.wine_type != null)).toBe(true)
+      expect(r.specific.every((s) => s.wine.id)).toBe(true)
+    }
+  })
+
+  it('자동완성에 스피릿 전용 안주 미노출', () => {
+    const names = listFoodNames(merged)
+    const spiritOnly = (spiritPairingsJson as Pairing[])
+      .map((p) => p.food_name_ko)
+      .filter((f) => !pairings.some((wp) => wp.food_name_ko === f))
+    for (const f of spiritOnly) expect(names).not.toContain(f)
+  })
+})

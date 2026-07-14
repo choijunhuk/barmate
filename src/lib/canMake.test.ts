@@ -188,3 +188,9 @@ describe('scaleAmount', () => {
     expect(scaleAmount(recipe('x', 'tonic-water', { amount: 1, unit: 'filled' }), 4)).toBe(1)
   })
 })
+
+describe('scaleAmount piece 배수', () => {
+  it('piece는 인분 비례 (가니시 개수), filled만 고정', () => {
+    expect(scaleAmount(recipe('x', 'lime', { amount: 1, unit: 'piece' }), 4)).toBe(4)
+  })
+})

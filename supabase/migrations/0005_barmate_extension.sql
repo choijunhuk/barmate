@@ -137,7 +137,8 @@ create unique index store_inventory_spirit_uidx on store_inventory(store_id, spi
   where spirit_id is not null;
 
 -- ===== 통합 검색 뷰 (장기 확장 지점 — 주종 추가 시 UNION 팔만 늘림) =====
-create view beverages as
+-- security_invoker: 뷰가 하위 테이블 RLS를 우회하지 않도록 (유저 테이블 팔 추가 대비 방어)
+create view beverages with (security_invoker = true) as
   select id, 'wine' as kind, name_ko, name_en, type::text as category,
          avg_price_krw, price_tier, beginner_friendly, description_ko, image_url
     from wines

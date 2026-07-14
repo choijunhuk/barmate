@@ -1,17 +1,29 @@
 {
   "version": 1,
   "entries": {
-    "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
-      "last_emitted_at_ms": 1784062192864,
-      "message": "Verify changes work after editing. Test functionality before marking complete."
-    },
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
-      "last_emitted_at_ms": 1784062091074,
+      "last_emitted_at_ms": 1784062697845,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
     },
+    "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
+      "last_emitted_at_ms": 1784062538591,
+      "message": "Verify changes work after editing. Test functionality before marking complete."
+    },
+    "ef81737c96e17eedd47244b783392533733e85396191fe64636310098237bbf5": {
+      "last_emitted_at_ms": 1784062398390,
+      "message": "Spawning agent: oh-my-claudecode:code-reviewer (inherit) [BACKGROUND] | Task: BarMate 품질 검증"
+    },
     "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
-      "last_emitted_at_ms": 1784061535385,
+      "last_emitted_at_ms": 1784062391846,
       "message": "Read multiple files in parallel when possible for faster analysis."
+    },
+    "f7c06e6cd709b1dfb91a0dd2e55164e5668001fb88846fdf7c5b8e741d4f125b": {
+      "last_emitted_at_ms": 1784062389521,
+      "message": "Spawning agent: oh-my-claudecode:security-reviewer (inherit) [BACKGROUND] | Task: BarMate 보안 검증"
+    },
+    "3c27be9a142260ec2ef0b9d7f1d34ca0de5bed32186d3c7336038dd5d78b80f0": {
+      "last_emitted_at_ms": 1784062381446,
+      "message": "Spawning agent: oh-my-claudecode:architect (inherit) [BACKGROUND] | Task: BarMate 아키텍처 검증"
     },
     "ac5b0405bf38d4eedb2124ab1dc40442f153e99a3d056ce5b75e7bd336dac4be": {
       "last_emitted_at_ms": 1784060921274,
@@ -26,5 +38,5 @@
       "message": "Spawning agent: oh-my-claudecode:executor (inherit) [BACKGROUND] | Task: 스피릿 시드 50종 작성"
     }
   },
-  "updated_at": "2026-07-14T20:49:52.864Z"
+  "updated_at": "2026-07-14T20:58:17.845Z"
 }

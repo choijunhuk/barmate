@@ -7,6 +7,11 @@ export interface FoodPairingResult {
   category: Pairing[]
 }
 
+// 와인 페어링 행만 (BarMate 병합 배열에서 스피릿/칵테일 행 제외 — 와인 검색 혼입 방지)
+function winePairingsOnly(pairings: Pairing[]): Pairing[] {
+  return pairings.filter((p) => p.wine_id != null || p.wine_type != null)
+}
+
 export function findPairingsForFood(
   pairings: Pairing[],
   wines: Wine[],
@@ -16,7 +21,7 @@ export function findPairingsForFood(
   if (!q) return { specific: [], category: [] }
   const wineById = new Map(wines.map((w) => [w.id, w]))
 
-  const matched = pairings.filter(
+  const matched = winePairingsOnly(pairings).filter(
     (p) => p.food_name_ko.includes(q) || p.food_category === q,
   )
 
@@ -26,7 +31,7 @@ export function findPairingsForFood(
     .map((p) => ({ pairing: p, wine: wineById.get(p.wine_id!)! }))
 
   const category = matched
-    .filter((p) => p.match_level === 'category')
+    .filter((p) => p.match_level === 'category' && p.wine_type != null)
     .sort((a, b) => b.match_score - a.match_score)
 
   return { specific, category }
@@ -43,10 +48,10 @@ export function findFoodsForWine(pairings: Pairing[], wine: Wine): Pairing[] {
 }
 
 export function listFoodCategories(pairings: Pairing[]): FoodCategory[] {
-  return [...new Set(pairings.map((p) => p.food_category))]
+  return [...new Set(winePairingsOnly(pairings).map((p) => p.food_category))]
 }
 
-// 자동완성용 음식명 목록
+// 자동완성용 음식명 목록 — 와인 페어링이 존재하는 음식만 (스피릿 전용 안주 제외)
 export function listFoodNames(pairings: Pairing[]): string[] {
-  return [...new Set(pairings.map((p) => p.food_name_ko))]
+  return [...new Set(winePairingsOnly(pairings).map((p) => p.food_name_ko))]
 }
