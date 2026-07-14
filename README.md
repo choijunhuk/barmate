@@ -1,9 +1,11 @@
-# 🍷 WineMate
+# 🥃 BarMate (구 WineMate)
 
-한국 사용자를 위한 와인 추천 · 시세 · 픽업 · 페어링 통합 웹앱.
+한국 사용자를 위한 홈바 통합 웹앱 — 와인·칵테일·스피릿(위스키/양주)·홈바 인벤토리.
 "오늘 뭐 마시지?"를 5분 안에 해결합니다.
 
-- 취향 기반 추천 (30초 온보딩 + 마신 기록으로 자동 학습)
+- **내 재료로 지금 만들 수 있는 칵테일** (대체재 그래프 포함 매칭 — 킬러 기능)
+- 위스키/양주 시세·"지금이 살 때" 지표·입고 알림, 하이볼 빌더
+- 취향 기반 와인 추천 (30초 온보딩 + 마신 기록으로 자동 학습)
 - 예산별 가성비 추천 + 채널별 시세 비교 (이마트/코스트코/데일리샷/편의점…)
 - 픽업 매장 찾기 (주류 온라인 판매 불가 → 스마트오더 픽업 컨셉)
 - 한식 중심 음식↔와인 양방향 페어링 (치킨 → 카바 브뤼!)
@@ -48,7 +50,7 @@ npm run build        # 타입체크 + 프로덕션 빌드
 4. AI 기능 (Edge Functions):
    ```bash
    supabase secrets set ANTHROPIC_API_KEY=<key>
-   supabase functions deploy label-scan wine-chat price-alert-check
+   supabase functions deploy label-scan shelf-scan wine-chat price-alert-check restock-check
    ```
    가격 알림 웹 푸시는 VAPID 키 추가 후 `supabase/migrations/0002`의 pg_cron 주석 참고.
 5. 타입 재생성: `npm run gen:types`

@@ -3,7 +3,20 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 
-const routes = ['/', '/recommend', '/pairing', '/stores', '/cellar', '/onboarding']
+const routes = [
+  '/',
+  '/recommend',
+  '/pairing',
+  '/stores',
+  '/cellar',
+  '/onboarding',
+  // BarMate 확장 라우트 (회귀 게이트)
+  '/bar',
+  '/cocktails',
+  '/spirits',
+  '/cocktail/gin-tonic',
+  '/spirit/suntory-kakubin',
+]
 
 describe('route shell', () => {
   it.each(routes)('renders %s without crash', (path) => {

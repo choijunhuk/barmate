@@ -1,6 +1,28 @@
-# WineMate 아키텍처
+# BarMate (구 WineMate) 아키텍처
 
-한국 사용자를 위한 와인 추천/시세/픽업/페어링 통합 웹앱.
+한국 사용자를 위한 홈바 통합 웹앱 — 와인 + 칵테일 + 스피릿(위스키/양주) + 홈바 인벤토리.
+
+## BarMate 확장 설계 (E0 승인 결정)
+
+**wines 유지 + spirits/cocktails 신설** (beverages 상위 테이블 통합안 기각 — 재작성 비용·회귀 위험 대비 이득 없음):
+
+```
+wines ─┐                    spirits ──┬── mixers_and_ingredients.spirit_id
+       ├─ pairings.wine_id /          │      (재료 마스터: spirit|liqueur|mixer|juice|syrup|garnish|bitters)
+       │  spirit_id / cocktail_id     │
+       ├─ cellar_entries (3종 참조)    ├── cocktails ── cocktail_ingredients ── ingredients
+       ├─ price_records (wine|spirit) │
+       └─ store_inventory (wine|spirit) └── restock_alerts (price_alerts 패턴)
+
+ingredient_substitutions: 재료 대체재 그래프 (perfect|good|emergency)
+  — canMake 엔진은 단일 홉만 탐색 → 그래프 순환이 있어도 무한루프 불가 (테스트 강제)
+user_bar_inventory: 홈바 보유 재료 (unique(user_id, ingredient_id))
+```
+
+- 공통 지점은 `BeverageRef` 유니온(src/types) + `beverages` SQL 뷰(0005) 하나로 관리.
+  주종 추가 시(맥주/사케) 이 두 곳에 팔만 추가하면 됨 — supertable 마이그레이션 불필요.
+- 기존 테이블 확장은 전부 nullable 컬럼 추가 + CHECK 재정의 → **기존 데이터·시드 무손실**.
+- 오픈 타이머 분기: 와인=일(`openDaysLeft`), 스피릿=월(`spiritMonthsLeft`), 재료=일(`ingredientDaysLeft`).
 
 ## 스택
 
@@ -39,11 +61,11 @@ supabase/
 docs/             # 데이터 수급 전략 등
 ```
 
-## 라우트 (고정 셸)
+## 라우트
 
-`/` 홈 · `/onboarding` 취향 테스트 · `/recommend` 추천 · `/pairing` 페어링 ·
-`/stores` 매장 · `/cellar/*` 다이어리(+stats) · `/party` · `/gift` · `/scan` ·
-`/chat` · `/guide/*` 사전/로드맵/서빙 · `/share/:code` 취향 공유 · `/wine/:id` 상세
+하단 탭(도메인): `/` 홈 · `/recommend` 와인 · `/cocktails` 칵테일 · `/spirits` 스피릿 · `/bar/*` 내 바(인벤토리+다이어리)
+기능 라우트: `/onboarding` · `/pairing` · `/stores` · `/cellar/*` (하위호환) · `/party` · `/gift` ·
+`/scan` · `/chat` · `/guide/*` (사전/로드맵/서빙/바텐딩) · `/share/:code` · `/wine/:id` · `/spirit/:id` · `/cocktail/:id`
 
 ## 원칙
 
@@ -65,6 +87,11 @@ docs/             # 데이터 수급 전략 등
 | `gift.ts` | 수신자별 안전 추천 (유명 브랜드 + beginner 가중) |
 | `mood.ts` | 월/시간 기반 무드 배너 룰 |
 | `share.ts` | 취향 공유 코드 (취향 4수치만 — 개인정보 제외, 테스트로 강제) |
+| `canMake.ts` | **킬러 기능**: 지금 만들 수 있는 칵테일 (대체재 단일 홉, ready/emergency/one_more), 쇼핑리스트 합산, 인분 배수 |
+| `bar.ts` | 재료 오픈 타이머 + 소모 임박 → 칵테일 제안 |
+| `spirit.ts` | 마시는 법 추천, 하이볼 빌더 룰, "지금이 살 때" 지표(6개월 평균 대비), 월 단위 타이머 |
+| `search.ts` | 통합 검색 (beverages 뷰의 로컬 동등 구현) |
+| `alcohol.ts` | 도수 트래커 — 주간 순수 알코올 g 환산, 절주 톤 (조장 문구 금지) |
 
 ## AI (Edge Functions — 키는 서버에만)
 

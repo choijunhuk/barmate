@@ -9,6 +9,7 @@ import { useProfileStore } from '../../stores/useProfileStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { useBarStore } from '../../stores/useBarStore'
 import { matchAll } from '../../lib/canMake'
+import { beverageUrl, searchBeverages } from '../../lib/search'
 import { QUICK_FOODS } from '../pairing/PairingPage'
 
 const QUICK_EMOJI: Record<string, string> = {
@@ -32,6 +33,7 @@ export default function HomePage() {
         <p className="mt-1 text-sm text-gray-500">오늘 뭐 마시지? 5분 안에 해결.</p>
       </header>
 
+      <GlobalSearch />
       <OpenTimerBanner />
       <MoodBanner />
       <CanMakeWidget />
@@ -103,6 +105,48 @@ export default function HomePage() {
         <br />
         시세는 참고용이며 매장별로 다를 수 있어요.
       </p>
+    </div>
+  )
+}
+
+// 통합 검색 — 와인·스피릿·칵테일
+function GlobalSearch() {
+  const { wines, load } = useWineStore()
+  const bar = useBarStore()
+  const [q, setQ] = useState('')
+
+  useEffect(() => {
+    void load()
+    void bar.load()
+  }, [load, bar])
+
+  const hits = useMemo(
+    () => searchBeverages(q, wines, bar.spirits, bar.cocktails, 6),
+    [q, wines, bar.spirits, bar.cocktails],
+  )
+
+  return (
+    <div className="mt-4">
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="🔍 와인·위스키·칵테일 통합 검색"
+        className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+      />
+      {hits.length > 0 && (
+        <div className="mt-1 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+          {hits.map((h) => (
+            <Link
+              key={`${h.kind}-${h.id}`}
+              to={beverageUrl(h)}
+              className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50"
+            >
+              <span className="min-w-0 truncate">{h.name_ko}</span>
+              <span className="shrink-0 text-[10px] text-gray-400">{h.sub}</span>
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
