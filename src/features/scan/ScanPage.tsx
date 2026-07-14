@@ -1,3 +1,115 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { aiAvailable, scanLabel, type ScanResult } from '../../lib/ai'
+import { compressImage } from '../../lib/cellar'
+
 export default function ScanPage() {
-  return <div className="p-6 text-center text-gray-400">scan — 준비 중</div>
+  const [busy, setBusy] = useState(false)
+  const [result, setResult] = useState<ScanResult | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  if (!aiAvailable()) {
+    return (
+      <div className="p-6">
+        <h1 className="text-xl font-bold">📷 라벨 스캔</h1>
+        <div className="mt-4 rounded-2xl bg-gray-50 p-5 text-sm leading-relaxed text-gray-600">
+          라벨 스캔은 <b>Supabase 백엔드 연결 시</b> 사용할 수 있어요.
+          <br />
+          <code className="text-xs">.env</code>에 <code className="text-xs">VITE_SUPABASE_URL</code>을
+          설정하고 Edge Function(<code className="text-xs">label-scan</code>)을 배포하면 활성화됩니다.
+          <br />
+          <br />
+          지금은 <Link to="/cellar" className="font-medium text-wine-600 underline">셀러 다이어리</Link>에서
+          직접 입력으로 기록할 수 있어요.
+        </div>
+      </div>
+    )
+  }
+
+  async function onFile(file: File) {
+    setBusy(true)
+    setError(null)
+    setResult(null)
+    try {
+      const compressed = await compressImage(file)
+      setResult(await scanLabel(compressed))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '스캔에 실패했어요')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="p-4">
+      <h1 className="px-1 text-xl font-bold">📷 라벨 스캔</h1>
+      <p className="mt-1 px-1 text-sm text-gray-500">
+        와인 라벨을 찍으면 어떤 와인인지 알려드려요 (하루 5회)
+      </p>
+
+      <label className="mt-4 flex h-44 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-wine-300 bg-wine-50/50">
+        <span className="text-4xl">{busy ? '🔍' : '📸'}</span>
+        <span className="text-sm font-medium text-wine-700">
+          {busy ? '라벨 읽는 중…' : '카메라 / 갤러리에서 선택'}
+        </span>
+        <input
+          type="file"
+          accept="image/*"
+          capture="environment"
+          disabled={busy}
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            if (f) void onFile(f)
+          }}
+        />
+      </label>
+
+      {error && (
+        <div className="mt-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600">{error}</div>
+      )}
+
+      {result && !result.found && (
+        <div className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
+          라벨을 알아보지 못했어요 😢 라벨이 화면에 꽉 차게, 밝은 곳에서 다시 찍어보세요.
+        </div>
+      )}
+
+      {result?.found && (
+        <div className="mt-4 rounded-2xl bg-white p-5 shadow-sm">
+          <p className="text-xs font-bold text-wine-600">
+            판독 결과 {result.confidence === 'high' ? '(확실!)' : '(추정)'}
+          </p>
+          <h2 className="mt-1 text-lg font-bold">{result.name_ko ?? result.name_en}</h2>
+          {result.name_ko && result.name_en && (
+            <p className="text-sm text-gray-400">{result.name_en}</p>
+          )}
+          <p className="mt-1 text-sm text-gray-500">
+            {[result.grape, result.country].filter(Boolean).join(' · ')}
+          </p>
+
+          {result.matched_wine_id ? (
+            <Link
+              to={`/wine/${result.matched_wine_id}`}
+              className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
+            >
+              🍷 상세 정보 · 시세 보기
+            </Link>
+          ) : (
+            <>
+              <p className="mt-3 rounded-xl bg-gray-50 p-3 text-xs text-gray-500">
+                아직 DB에 없는 와인이에요. 다이어리에 직접 기록해두면 취향 학습에 반영돼요!
+              </p>
+              <Link
+                to="/cellar"
+                className="mt-2 block rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+              >
+                📔 다이어리에 직접 기록하기
+              </Link>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
 }
