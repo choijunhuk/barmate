@@ -94,10 +94,43 @@ export default function RecommendPage() {
       </div>
 
       <Roulette wines={wines} />
+      {profile?.onboarding_completed && <ShareTasteButton />}
       <p className="mt-6 text-center text-[11px] text-gray-400">
         시세는 참고용이며 매장별로 다를 수 있어요
       </p>
     </div>
+  )
+}
+
+function ShareTasteButton() {
+  const profile = useProfileStore((s) => s.profile)
+  const [copied, setCopied] = useState(false)
+  if (!profile) return null
+
+  async function share() {
+    const { encodeProfile } = await import('../../lib/share')
+    const url = `${location.origin}/share/${encodeProfile(profile!)}`
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: '내 와인 취향', url })
+        return
+      }
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // 사용자가 공유 시트를 닫은 경우 등 — 무시
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className="mt-4 w-full rounded-2xl border border-wine-200 py-3 text-sm font-medium text-wine-700"
+    >
+      {copied ? '✅ 링크 복사됨!' : '🔗 내 취향 공유하고 친구와 궁합 보기'}
+    </button>
   )
 }
 

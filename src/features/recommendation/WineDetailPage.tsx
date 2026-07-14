@@ -6,6 +6,7 @@ import { findFoodsForWine } from '../../lib/pairing'
 import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
 import { TYPE_LABEL, TYPE_COLOR, formatKrw } from '../../components/ui/WineCard'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
+import Term from '../../components/ui/Term'
 import { useWineStore } from '../../stores/useWineStore'
 
 const GLASS_LABEL: Record<Wine['glass_type'], string> = {
@@ -19,7 +20,9 @@ const GLASS_LABEL: Record<Wine['glass_type'], string> = {
 function AttrBar({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-center gap-2 text-xs">
-      <span className="w-8 shrink-0 text-gray-400">{label}</span>
+      <span className="w-8 shrink-0 text-gray-400">
+        <Term>{label}</Term>
+      </span>
       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
         <div className="h-full rounded-full bg-wine-400" style={{ width: `${value * 20}%` }} />
       </div>
