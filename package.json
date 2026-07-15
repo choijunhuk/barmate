@@ -12,9 +12,11 @@
     "verify:seed": "node scripts/verify-seed.mjs",
     "seed:supabase": "node scripts/seed-supabase.mjs",
     "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts",
-    "coverage:images": "node scripts/image-coverage.mjs"
+    "coverage:images": "node scripts/image-coverage.mjs",
+    "budget": "node scripts/bundle-budget.mjs"
   },
   "dependencies": {
+    "@sentry/react": "^10.65.0",
     "@supabase/supabase-js": "^2.110.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
