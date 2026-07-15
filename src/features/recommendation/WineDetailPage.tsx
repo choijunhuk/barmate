@@ -4,6 +4,7 @@ import type { PriceRecord, Wine } from '../../types'
 import { data } from '../../lib/data'
 import { findFoodsForWine } from '../../lib/pairing'
 import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
+import { latestFreshness } from '../../lib/freshness'
 import { TYPE_LABEL, TYPE_COLOR, formatKrw } from '../../components/ui/WineCard'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import Term from '../../components/ui/Term'
@@ -72,6 +73,7 @@ export default function WineDetailPage() {
   const heroImage = useBeverageImage(id ? { kind: 'wine', id } : null)
   const latest = useMemo(() => latestByChannel(prices), [prices])
   const history = useMemo(() => priceHistory(prices), [prices])
+  const freshness = useMemo(() => latestFreshness(prices, new Date()), [prices])
   const foods = useMemo(
     () => (wine ? findFoodsForWine(pairings, wine).slice(0, 6) : []),
     [pairings, wine],
@@ -169,6 +171,12 @@ export default function WineDetailPage() {
           </div>
         )}
         <Sparkline points={history} />
+        {freshness && (
+          <p className={`mt-1 text-center text-[11px] ${freshness.stale ? 'text-faint' : 'text-muted'}`}>
+            {freshness.label}
+            {freshness.stale && ' · 오래된 정보일 수 있어요'}
+          </p>
+        )}
         <p className="mt-1 text-center text-[11px] text-faint">
           시세는 참고용이며 매장별로 다를 수 있어요
         </p>

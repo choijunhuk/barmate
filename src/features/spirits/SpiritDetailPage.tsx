@@ -4,6 +4,7 @@ import type { PriceRecord, StoreInventory } from '../../types'
 import { data } from '../../lib/data'
 import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
 import { buyIndicator, highballRecipes, serveSuggestions, SERVE_LABEL } from '../../lib/spirit'
+import { latestFreshness } from '../../lib/freshness'
 import { formatKrw } from '../../components/ui/WineCard'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
@@ -51,6 +52,7 @@ export default function SpiritDetailPage() {
   const spirit = bar.spirits.find((s) => s.id === id)
   const latest = useMemo(() => latestByChannel(prices), [prices])
   const history = useMemo(() => priceHistory(prices), [prices])
+  const freshness = useMemo(() => latestFreshness(prices, new Date()), [prices])
   const indicator = useMemo(() => buyIndicator(prices, new Date()), [prices])
   const foods = useMemo(() => pairings.filter((p) => p.spirit_id === id).slice(0, 5), [pairings, id])
   const soldOutSomewhere = inventory.some((iv) => !iv.in_stock)
@@ -182,6 +184,12 @@ export default function SpiritDetailPage() {
               </div>
             ))}
           </div>
+        )}
+        {freshness && (
+          <p className={`mt-1 text-center text-[11px] ${freshness.stale ? 'text-faint' : 'text-muted'}`}>
+            {freshness.label}
+            {freshness.stale && ' · 오래된 정보일 수 있어요'}
+          </p>
         )}
         <p className="mt-1 text-center text-[11px] text-faint">시세는 참고용이며 매장별로 다를 수 있어요</p>
 
