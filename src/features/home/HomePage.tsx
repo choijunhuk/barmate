@@ -10,6 +10,7 @@ import { useWineStore } from '../../stores/useWineStore'
 import { useBarStore } from '../../stores/useBarStore'
 import { matchAll } from '../../lib/canMake'
 import { beverageUrl, searchBeverages } from '../../lib/search'
+import type { ActiveDeal } from '../../lib/data/types'
 import { QUICK_FOODS } from '../pairing/PairingPage'
 
 const QUICK_EMOJI: Record<string, string> = {
@@ -48,6 +49,7 @@ export default function HomePage() {
       </header>
 
       <GlobalSearch />
+      <DealBanner />
       <OpenTimerBanner />
       <MoodBanner />
       <CanMakeWidget />
@@ -162,6 +164,37 @@ function GlobalSearch() {
         </div>
       )}
     </div>
+  )
+}
+
+// 자동 게시 특가 배너 — 7일 평균 대비 급락 감지
+function DealBanner() {
+  const { wines, load } = useWineStore()
+  const [deals, setDeals] = useState<ActiveDeal[]>([])
+
+  useEffect(() => {
+    void load()
+    void data.listActiveDeals().then(setDeals).catch(() => {})
+  }, [load])
+
+  if (deals.length === 0) return null
+  const top = deals[0]
+  const wine = wines.find((w) => w.id === top.wine_id)
+  if (!wine) return null
+
+  return (
+    <Link to={`/wine/${top.wine_id}`} className="mt-4 block rounded-2xl bg-wine-700 p-4 text-white">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-copper-200">🔥 지금 특가 · 7일 평균 대비 -{top.drop_pct}%</p>
+          <p className="mt-0.5 truncate font-bold">{wine.name_ko}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="nums text-lg font-black">{top.current_lowest.toLocaleString('ko-KR')}원</p>
+          {deals.length > 1 && <p className="text-[10px] text-copper-200">외 {deals.length - 1}건</p>}
+        </div>
+      </div>
+    </Link>
   )
 }
 

@@ -19,6 +19,7 @@ import CocktailDetailPage from './features/cocktail/CocktailDetailPage'
 import SpiritsPage from './features/spirits/SpiritsPage'
 import SpiritDetailPage from './features/spirits/SpiritDetailPage'
 import DesignPage from './features/design/DesignPage'
+import AdminPage from './features/admin/AdminPage'
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
         <Route path="/spirits" element={<SpiritsPage />} />
         <Route path="/spirit/:id" element={<SpiritDetailPage />} />
         <Route path="/design" element={<DesignPage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Route>
     </Routes>
   )

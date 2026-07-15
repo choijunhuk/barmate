@@ -70,4 +70,14 @@ export interface DataProvider {
 
   // 오픈 라이선스 이미지 (없으면 절차적 아트로 폴백)
   listBeverageImages(): Promise<BeverageImage[]>
+
+  // 자동 게시 특가 (급락 감지)
+  listActiveDeals(): Promise<ActiveDeal[]>
+}
+
+export interface ActiveDeal {
+  wine_id: string
+  current_lowest: number
+  week_avg: number
+  drop_pct: number
 }

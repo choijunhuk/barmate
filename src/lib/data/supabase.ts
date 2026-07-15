@@ -256,6 +256,14 @@ export const supabaseProvider: DataProvider = {
     throwIf(error)
     return (data ?? []) as BeverageImage[]
   },
+  async listActiveDeals() {
+    const { data, error } = await getSupabase()
+      .from('active_deals')
+      .select('wine_id, current_lowest, week_avg, drop_pct')
+      .order('drop_pct', { ascending: false })
+    throwIf(error)
+    return (data ?? []) as import('./types').ActiveDeal[]
+  },
 
   async listAlerts() {
     const { data, error } = await getSupabase()
