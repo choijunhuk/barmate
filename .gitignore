@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# OMC 세션 상태 (로컬 전용)
+.omc/
