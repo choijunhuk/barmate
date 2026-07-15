@@ -67,20 +67,20 @@ export default function SpiritDetailPage() {
   return (
     <div className="p-4">
       <div className="rounded-3xl bg-gradient-to-b from-amber-50 to-white p-5">
-        <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+        <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
           {SPIRIT_CATEGORY_LABEL[spirit.category]}
           {spirit.subcategory && ` · ${spirit.subcategory.replace('_', ' ')}`}
         </span>
         <h1 className="mt-2 text-xl font-bold">{spirit.name_ko}</h1>
-        <p className="text-sm text-gray-400">{spirit.name_en}</p>
-        <p className="mt-1 text-xs text-gray-500">
+        <p className="text-sm text-faint">{spirit.name_en}</p>
+        <p className="mt-1 text-xs text-muted">
           {spirit.country} {spirit.region} · {spirit.abv}% · 오픈 후 {spirit.open_shelf_life_months}개월 이내 권장
         </p>
-        <p className="mt-3 text-sm text-gray-700">{spirit.description_ko}</p>
+        <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {spirit.flavor_notes.map((n) => (
-            <span key={n} className="rounded-full bg-white px-2.5 py-1 text-[11px] text-gray-600 shadow-sm">
+            <span key={n} className="rounded-full bg-surface px-2.5 py-1 text-[11px] text-muted shadow-sm">
               {n}
             </span>
           ))}
@@ -88,16 +88,16 @@ export default function SpiritDetailPage() {
 
         {spirit.category === 'whisky' && (
           <div className="mt-3 flex items-center gap-2 text-xs">
-            <span className="text-gray-400">피트</span>
+            <span className="text-faint">피트</span>
             <div className="flex gap-0.5">
               {[1, 2, 3, 4, 5].map((n) => (
                 <span
                   key={n}
-                  className={`h-3 w-5 rounded-sm ${n <= spirit.peat_level ? 'bg-gray-800' : 'bg-gray-200'}`}
+                  className={`h-3 w-5 rounded-sm ${n <= spirit.peat_level ? 'bg-gray-800' : 'bg-line'}`}
                 />
               ))}
             </div>
-            <span className="text-gray-500">
+            <span className="text-muted">
               {spirit.peat_level === 0 ? '논피트' : spirit.peat_level >= 4 ? '강한 스모크' : '은은한 스모크'}
             </span>
           </div>
@@ -105,12 +105,12 @@ export default function SpiritDetailPage() {
       </div>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-gray-700">🥃 이 병 어떻게 마실까</h2>
+        <h2 className="px-1 text-sm font-bold text-ink">🥃 이 병 어떻게 마실까</h2>
         <div className="mt-2 space-y-2">
           {serveSuggestions(spirit).map(({ style, reason }) => (
-            <div key={style} className="rounded-2xl bg-white p-4 shadow-sm">
+            <div key={style} className="rounded-2xl bg-surface p-4 shadow-sm">
               <p className="font-semibold">{SERVE_LABEL[style]}</p>
-              <p className="mt-0.5 text-xs text-gray-500">{reason}</p>
+              <p className="mt-0.5 text-xs text-muted">{reason}</p>
             </div>
           ))}
         </div>
@@ -130,7 +130,7 @@ export default function SpiritDetailPage() {
 
       <section className="mt-5">
         <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-bold text-gray-700">💰 시세 & 살 때 지표</h2>
+          <h2 className="text-sm font-bold text-ink">💰 시세 & 살 때 지표</h2>
         </div>
         {indicator && (
           <div
@@ -139,19 +139,19 @@ export default function SpiritDetailPage() {
                 ? 'bg-green-50'
                 : indicator.verdict === 'expensive'
                   ? 'bg-red-50'
-                  : 'bg-gray-50'
+                  : 'bg-surface-2'
             }`}
           >
             <p className="text-sm font-bold">
               {indicator.verdict === 'good_time' && '📉 지금이 살 때! '}
               {indicator.verdict === 'expensive' && '📈 평소보다 비싸요 '}
               {indicator.verdict === 'normal' && '➖ 평균 수준 '}
-              <span className="font-normal text-gray-600">
+              <span className="font-normal text-muted">
                 6개월 평균 대비 {indicator.diffPct > 0 ? '+' : ''}
                 {indicator.diffPct}%
               </span>
             </p>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <p className="mt-0.5 text-xs text-muted">
               현재 최저 {formatKrw(indicator.currentLowest)} / 6개월 평균 {formatKrw(indicator.sixMonthAvg)}
             </p>
           </div>
@@ -160,12 +160,12 @@ export default function SpiritDetailPage() {
         {latest.length === 0 ? (
           <Empty title="아직 시세 정보가 없어요" />
         ) : (
-          <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white">
+          <div className="mt-2 overflow-hidden rounded-2xl border border-line bg-surface">
             {latest.map((r, i) => (
               <div
                 key={r.channel}
                 className={`flex items-center justify-between px-4 py-3 text-sm ${
-                  i === 0 ? 'bg-wine-50' : 'border-t border-gray-50'
+                  i === 0 ? 'bg-wine-50' : 'border-t border-line'
                 }`}
               >
                 <span>
@@ -176,20 +176,20 @@ export default function SpiritDetailPage() {
                     </span>
                   )}
                 </span>
-                <span className={i === 0 ? 'font-bold text-wine-700' : 'text-gray-600'}>
+                <span className={i === 0 ? 'font-bold text-wine-700' : 'text-muted'}>
                   {formatKrw(r.price_krw)}
                 </span>
               </div>
             ))}
           </div>
         )}
-        <p className="mt-1 text-center text-[11px] text-gray-400">시세는 참고용이며 매장별로 다를 수 있어요</p>
+        <p className="mt-1 text-center text-[11px] text-faint">시세는 참고용이며 매장별로 다를 수 있어요</p>
 
         <button
           type="button"
           onClick={setRestockAlert}
           disabled={alertSet}
-          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-gray-200 disabled:text-gray-400"
+          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-line disabled:text-faint"
         >
           {alertSet
             ? '✅ 입고 알림 설정됨'
@@ -201,17 +201,17 @@ export default function SpiritDetailPage() {
 
       {foods.length > 0 && (
         <section className="mt-5">
-          <h2 className="px-1 text-sm font-bold text-gray-700">🍽️ 어울리는 안주</h2>
+          <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 안주</h2>
           <div className="mt-2 space-y-2">
             {foods.map((p) => (
-              <div key={p.id} className="rounded-2xl bg-white p-4 shadow-sm">
+              <div key={p.id} className="rounded-2xl bg-surface p-4 shadow-sm">
                 <p className="font-semibold">
                   {p.food_name_ko}
                   {p.match_level === 'specific' && (
                     <span className="ml-1.5 text-[10px] font-bold text-wine-600">찰떡궁합</span>
                   )}
                 </p>
-                <p className="mt-0.5 text-xs text-gray-500">{p.reason_ko}</p>
+                <p className="mt-0.5 text-xs text-muted">{p.reason_ko}</p>
               </div>
             ))}
           </div>

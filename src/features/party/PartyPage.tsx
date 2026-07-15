@@ -45,11 +45,11 @@ export default function PartyPage() {
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">🎉 홈파티 모드</h1>
-      <p className="mt-1 px-1 text-sm text-gray-500">인원·메뉴·예산으로 와인 코스를 짜드려요</p>
+      <h1 className="px-1 text-xl font-bold font-display">🎉 홈파티 모드</h1>
+      <p className="mt-1 px-1 text-sm text-muted">인원·메뉴·예산으로 와인 코스를 짜드려요</p>
 
-      <section className="mt-4 rounded-2xl bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-gray-700">몇 명이서 마셔요?</h2>
+      <section className="mt-4 rounded-2xl bg-surface p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-ink">몇 명이서 마셔요?</h2>
         <div className="mt-2 flex items-center gap-4">
           <button
             type="button"
@@ -57,7 +57,7 @@ export default function PartyPage() {
               setPeople(Math.max(2, people - 1))
               setSubmitted(false)
             }}
-            className="h-10 w-10 rounded-full bg-gray-100 text-lg font-bold"
+            className="h-10 w-10 rounded-full bg-surface-2 text-lg font-bold"
             aria-label="인원 줄이기"
           >
             −
@@ -69,7 +69,7 @@ export default function PartyPage() {
               setPeople(Math.min(12, people + 1))
               setSubmitted(false)
             }}
-            className="h-10 w-10 rounded-full bg-gray-100 text-lg font-bold"
+            className="h-10 w-10 rounded-full bg-surface-2 text-lg font-bold"
             aria-label="인원 늘리기"
           >
             +
@@ -77,8 +77,8 @@ export default function PartyPage() {
         </div>
       </section>
 
-      <section className="mt-3 rounded-2xl bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-gray-700">메뉴 (복수 선택)</h2>
+      <section className="mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-ink">메뉴 (복수 선택)</h2>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {foodOptions.map((f) => (
             <button
@@ -86,7 +86,7 @@ export default function PartyPage() {
               type="button"
               onClick={() => toggleMenu(f)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-                menus.includes(f) ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                menus.includes(f) ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
               }`}
             >
               {f}
@@ -95,8 +95,8 @@ export default function PartyPage() {
         </div>
       </section>
 
-      <section className="mt-3 rounded-2xl bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-gray-700">총 예산</h2>
+      <section className="mt-3 rounded-2xl bg-surface p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-ink">총 예산</h2>
         <div className="mt-2 grid grid-cols-4 gap-1.5">
           {BUDGETS.map((b) => (
             <button
@@ -107,7 +107,7 @@ export default function PartyPage() {
                 setSubmitted(false)
               }}
               className={`rounded-xl py-2 text-xs font-medium ${
-                budget === b ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                budget === b ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
               }`}
             >
               {b / 10000}만원
@@ -116,7 +116,7 @@ export default function PartyPage() {
         </div>
       </section>
 
-      <label className="mt-3 flex items-center gap-2 rounded-2xl bg-white p-4 text-sm shadow-sm">
+      <label className="mt-3 flex items-center gap-2 rounded-2xl bg-surface p-4 text-sm shadow-sm">
         <input
           type="checkbox"
           checked={withWelcome}
@@ -179,7 +179,7 @@ export default function PartyPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-[11px] text-gray-400">
+          <p className="mt-3 text-center text-[11px] text-faint">
             시세는 참고용이며 매장별로 다를 수 있어요
           </p>
         </section>

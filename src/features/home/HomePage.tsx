@@ -19,6 +19,15 @@ const QUICK_EMOJI: Record<string, string> = {
   마라탕: '🌶️',
 }
 
+function greeting(): string {
+  const h = new Date().getHours()
+  if (h < 6) return '깊은 밤이에요'
+  if (h < 11) return '좋은 아침이에요'
+  if (h < 17) return '나른한 오후예요'
+  if (h < 22) return '하루의 끝, 한 잔'
+  return '오늘도 수고했어요'
+}
+
 export default function HomePage() {
   const { profile, load } = useProfileStore()
 
@@ -28,9 +37,14 @@ export default function HomePage() {
 
   return (
     <div className="p-4">
-      <header className="px-1 pt-2">
-        <h1 className="text-2xl font-bold text-wine-800">🍷 WineMate</h1>
-        <p className="mt-1 text-sm text-gray-500">오늘 뭐 마시지? 5분 안에 해결.</p>
+      <header className="px-1 pt-3">
+        <p className="text-xs font-medium tracking-wide text-copper-700 dark:text-copper-300">
+          {greeting()}
+        </p>
+        <h1 className="font-display mt-1 text-2xl leading-snug text-ink">
+          오늘 밤,
+          <br />뭐 마실까요?
+        </h1>
       </header>
 
       <GlobalSearch />
@@ -51,13 +65,13 @@ export default function HomePage() {
       )}
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-gray-700">🛵 배달음식엔 이 와인</h2>
+        <h2 className="px-1 text-sm font-bold text-ink">🛵 배달음식엔 이 와인</h2>
         <div className="mt-2 grid grid-cols-4 gap-2">
           {QUICK_FOODS.map((f) => (
             <Link
               key={f}
               to={`/pairing?q=${encodeURIComponent(f)}`}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-white py-3 shadow-sm"
+              className="flex flex-col items-center gap-1 rounded-2xl bg-surface py-3 shadow-sm"
             >
               <span className="text-2xl">{QUICK_EMOJI[f]}</span>
               <span className="text-xs font-medium">{f}</span>
@@ -67,25 +81,25 @@ export default function HomePage() {
       </section>
 
       <section className="mt-5 grid grid-cols-2 gap-3">
-        <Link to="/recommend" className="rounded-2xl bg-white p-4 shadow-sm">
+        <Link to="/recommend" className="rounded-2xl bg-surface p-4 shadow-sm">
           <span className="text-2xl">🍷</span>
           <p className="mt-1 font-semibold">맞춤 추천</p>
-          <p className="text-xs text-gray-400">예산별 가성비 와인</p>
+          <p className="text-xs text-faint">예산별 가성비 와인</p>
         </Link>
-        <Link to="/party" className="rounded-2xl bg-white p-4 shadow-sm">
+        <Link to="/party" className="rounded-2xl bg-surface p-4 shadow-sm">
           <span className="text-2xl">🎉</span>
           <p className="mt-1 font-semibold">홈파티 모드</p>
-          <p className="text-xs text-gray-400">인원·메뉴·예산으로 코스</p>
+          <p className="text-xs text-faint">인원·메뉴·예산으로 코스</p>
         </Link>
-        <Link to="/gift" className="rounded-2xl bg-white p-4 shadow-sm">
+        <Link to="/gift" className="rounded-2xl bg-surface p-4 shadow-sm">
           <span className="text-2xl">🎁</span>
           <p className="mt-1 font-semibold">선물 고르기</p>
-          <p className="text-xs text-gray-400">실패 없는 안전 추천</p>
+          <p className="text-xs text-faint">실패 없는 안전 추천</p>
         </Link>
-        <Link to="/guide" className="rounded-2xl bg-white p-4 shadow-sm">
+        <Link to="/guide" className="rounded-2xl bg-surface p-4 shadow-sm">
           <span className="text-2xl">📖</span>
           <p className="mt-1 font-semibold">와인 입문</p>
-          <p className="text-xs text-gray-400">용어사전 · 로드맵</p>
+          <p className="text-xs text-faint">용어사전 · 로드맵</p>
         </Link>
       </section>
 
@@ -100,7 +114,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <p className="mt-6 text-center text-[11px] leading-relaxed text-gray-400">
+      <p className="mt-6 text-center text-[11px] leading-relaxed text-faint">
         주류는 온라인 결제 후 매장 픽업만 가능합니다.
         <br />
         시세는 참고용이며 매장별로 다를 수 있어요.
@@ -131,10 +145,10 @@ function GlobalSearch() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="🔍 와인·위스키·칵테일 통합 검색"
-        className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+        className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
       />
       {hits.length > 0 && (
-        <div className="mt-1 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+        <div className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
           {hits.map((h) => (
             <Link
               key={`${h.kind}-${h.id}`}
@@ -142,7 +156,7 @@ function GlobalSearch() {
               className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50"
             >
               <span className="min-w-0 truncate">{h.name_ko}</span>
-              <span className="shrink-0 text-[10px] text-gray-400">{h.sub}</span>
+              <span className="shrink-0 text-[10px] text-faint">{h.sub}</span>
             </Link>
           ))}
         </div>
@@ -224,7 +238,7 @@ function CanMakeWidget() {
       {bar.inventory.length === 0 ? (
         <>
           <p className="text-sm font-bold">🍸 홈바 시작하기</p>
-          <p className="mt-0.5 text-xs text-gray-300">
+          <p className="mt-0.5 text-xs text-faint">
             갖고 있는 술·믹서 2개만 등록하면 만들 수 있는 칵테일을 알려드려요
           </p>
         </>
@@ -233,7 +247,7 @@ function CanMakeWidget() {
           <p className="text-sm font-bold">
             🍸 지금 만들 수 있는 칵테일 <span className="text-amber-300">{readyCount}개</span>
           </p>
-          <p className="mt-0.5 text-xs text-gray-300">
+          <p className="mt-0.5 text-xs text-faint">
             보유 재료 {bar.inventory.length}개 기준 · 내 바에서 확인 →
           </p>
         </>

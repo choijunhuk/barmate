@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { SpiritCategory } from '../../types'
 import { matchAll } from '../../lib/canMake'
-import { Empty, Loading } from '../../components/ui/states'
+import { Empty, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import CocktailCard from './CocktailCard'
 
@@ -55,11 +55,11 @@ export default function CocktailsPage() {
     return [...pool].sort((a, b) => rank(a.id) - rank(b.id) || a.difficulty - b.difficulty)
   }, [bar.cocktails, tab, requiredCount, matchByCocktail])
 
-  if (!bar.loaded) return <Loading />
+  if (!bar.loaded) return <ListSkeleton />
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">🍸 칵테일</h1>
+      <h1 className="px-1 text-xl font-bold font-display">🍸 칵테일</h1>
       <Link
         to="/bar"
         className="mt-3 block rounded-2xl bg-wine-50 px-4 py-3 text-sm text-wine-800"
@@ -74,7 +74,7 @@ export default function CocktailsPage() {
             type="button"
             onClick={() => setTab(t.value)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
-              tab === t.value ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              tab === t.value ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {t.label}

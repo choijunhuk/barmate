@@ -35,25 +35,25 @@ export default function OnboardingPage() {
           <button
             type="button"
             onClick={() => setStep(step - 1)}
-            className="text-gray-400"
+            className="text-faint"
             aria-label="이전 질문"
           >
             ←
           </button>
         )}
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
           <div
             className="h-full rounded-full bg-wine-500 transition-all"
             style={{ width: `${((step + 1) / QUESTIONS.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs text-gray-400">
+        <span className="text-xs text-faint">
           {step + 1}/{QUESTIONS.length}
         </span>
       </div>
 
       <h2 className="text-xl font-bold">{q.title}</h2>
-      <p className="mt-1 text-sm text-gray-500">{q.subtitle}</p>
+      <p className="mt-1 text-sm text-muted">{q.subtitle}</p>
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         {q.options.map((o) => (
@@ -65,17 +65,17 @@ export default function OnboardingPage() {
             className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 p-5 text-center transition active:scale-95 ${
               answers[q.id] === o.value
                 ? 'border-wine-500 bg-wine-50'
-                : 'border-gray-100 bg-white hover:border-wine-200'
+                : 'border-line bg-surface hover:border-wine-200'
             }`}
           >
             <span className="text-3xl">{o.emoji}</span>
             <span className="font-semibold">{o.label}</span>
-            <span className="text-xs leading-snug text-gray-500">{o.desc}</span>
+            <span className="text-xs leading-snug text-muted">{o.desc}</span>
           </button>
         ))}
       </div>
 
-      {saving && <p className="mt-6 text-center text-sm text-gray-400">저장 중…</p>}
+      {saving && <p className="mt-6 text-center text-sm text-faint">저장 중…</p>}
     </div>
   )
 }
