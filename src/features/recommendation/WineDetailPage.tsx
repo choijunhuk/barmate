@@ -7,6 +7,8 @@ import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
 import { TYPE_LABEL, TYPE_COLOR, formatKrw } from '../../components/ui/WineCard'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import Term from '../../components/ui/Term'
+import BeverageImage from '../../components/ui/BeverageImage'
+import ImageAttribution, { useBeverageImage } from '../../components/ui/ImageAttribution'
 import { useWineStore } from '../../stores/useWineStore'
 
 const GLASS_LABEL: Record<Wine['glass_type'], string> = {
@@ -67,6 +69,7 @@ export default function WineDetailPage() {
     void data.listPriceRecords(id).then(setPrices)
   }, [id, load])
 
+  const heroImage = useBeverageImage(id ? { kind: 'wine', id } : null)
   const latest = useMemo(() => latestByChannel(prices), [prices])
   const history = useMemo(() => priceHistory(prices), [prices])
   const foods = useMemo(
@@ -87,12 +90,26 @@ export default function WineDetailPage() {
 
   return (
     <div className="p-4">
-      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-white p-5">
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${TYPE_COLOR[wine.type]}`}>
-          {TYPE_LABEL[wine.type]}
-        </span>
-        <h1 className="mt-2 text-xl font-bold">{wine.name_ko}</h1>
-        <p className="text-sm text-faint">{wine.name_en}</p>
+      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5">
+        <div className="flex gap-4">
+          <BeverageImage
+            id={wine.id}
+            kind="wine"
+            category={wine.type}
+            name={wine.name_ko}
+            abv={wine.abv}
+            imageUrl={heroImage?.url ?? wine.image_url}
+            className="h-24 w-24 shrink-0 rounded-2xl"
+          />
+          <div className="min-w-0 flex-1">
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${TYPE_COLOR[wine.type]}`}>
+              {TYPE_LABEL[wine.type]}
+            </span>
+            <h1 className="font-display mt-2 text-xl font-semibold">{wine.name_ko}</h1>
+            <p className="text-sm text-faint">{wine.name_en}</p>
+            <ImageAttribution image={heroImage} />
+          </div>
+        </div>
         <p className="mt-1 text-xs text-muted">
           {wine.country} {wine.region} · {wine.grape_varieties.join(', ')} · {wine.abv}%
         </p>

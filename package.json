@@ -11,7 +11,8 @@
     "test": "vitest run",
     "verify:seed": "node scripts/verify-seed.mjs",
     "seed:supabase": "node scripts/seed-supabase.mjs",
-    "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts"
+    "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts",
+    "coverage:images": "node scripts/image-coverage.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.5",

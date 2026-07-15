@@ -15,6 +15,7 @@ import type {
   IngredientSubstitution,
   BarInventoryItem,
   RestockAlert,
+  BeverageImage,
 } from '../../types'
 import type { DataProvider } from './types'
 
@@ -245,6 +246,15 @@ export const supabaseProvider: DataProvider = {
       .update({ is_active: false })
       .eq('id', id)
     throwIf(error)
+  },
+
+  async listBeverageImages() {
+    const { data, error } = await getSupabase()
+      .from("beverage_images")
+      .select("*")
+      .eq("status", "active")
+    throwIf(error)
+    return (data ?? []) as BeverageImage[]
   },
 
   async listAlerts() {

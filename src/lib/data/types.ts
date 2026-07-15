@@ -15,6 +15,7 @@ import type {
   BarInventoryItem,
   RestockAlert,
   Channel,
+  BeverageImage,
 } from '../../types'
 
 // 모든 데이터 접근의 계약. UI는 이 인터페이스만 사용한다 (local/supabase 모드 무관).
@@ -66,4 +67,7 @@ export interface DataProvider {
   listRestockAlerts(): Promise<RestockAlert[]>
   addRestockAlert(spiritId: string, channel?: Channel): Promise<void>
   removeRestockAlert(id: string): Promise<void>
+
+  // 오픈 라이선스 이미지 (없으면 절차적 아트로 폴백)
+  listBeverageImages(): Promise<BeverageImage[]>
 }

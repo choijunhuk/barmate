@@ -66,7 +66,7 @@ export default function SpiritDetailPage() {
 
   return (
     <div className="p-4">
-      <div className="rounded-3xl bg-gradient-to-b from-amber-50 to-white p-5">
+      <div className="rounded-3xl bg-gradient-to-b from-amber-50 to-surface p-5">
         <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
           {SPIRIT_CATEGORY_LABEL[spirit.category]}
           {spirit.subcategory && ` · ${spirit.subcategory.replace('_', ' ')}`}
