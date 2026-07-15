@@ -40,8 +40,8 @@ export default function ChatPage() {
   if (!aiAvailable()) {
     return (
       <div className="p-6">
-        <h1 className="text-xl font-bold">💬 AI 소믈리에</h1>
-        <div className="mt-4 rounded-2xl bg-gray-50 p-5 text-sm leading-relaxed text-gray-600">
+        <h1 className="text-xl font-bold font-display">💬 AI 소믈리에</h1>
+        <div className="mt-4 rounded-2xl bg-surface-2 p-5 text-sm leading-relaxed text-muted">
           AI 소믈리에는 <b>Supabase 백엔드 연결 시</b> 사용할 수 있어요.
           <br />
           Edge Function(<code className="text-xs">wine-chat</code>) 배포 후 활성화됩니다.
@@ -78,8 +78,8 @@ export default function ChatPage() {
 
   return (
     <div className="flex min-h-[calc(100svh-5rem)] flex-col p-4">
-      <h1 className="px-1 text-xl font-bold">💬 AI 소믈리에</h1>
-      <p className="mt-1 px-1 text-xs text-gray-400">
+      <h1 className="px-1 text-xl font-bold font-display">💬 AI 소믈리에</h1>
+      <p className="mt-1 px-1 text-xs text-faint">
         등록된 와인 중에서만 추천해요 · 하루 10회
       </p>
 
@@ -105,7 +105,7 @@ export default function ChatPage() {
               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                 m.role === 'user'
                   ? 'ml-auto bg-wine-600 text-white'
-                  : 'bg-gray-100 text-gray-800'
+                  : 'bg-surface-2 text-ink'
               }`}
             >
               {m.text}
@@ -127,7 +127,7 @@ export default function ChatPage() {
             )}
           </div>
         ))}
-        {busy && <p className="text-sm text-gray-400">🍷 고르는 중…</p>}
+        {busy && <p className="text-sm text-faint">🍷 고르는 중…</p>}
         <div ref={bottomRef} />
       </div>
 
@@ -142,7 +142,7 @@ export default function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="상황을 말해주세요 (음식·기분·예산)"
-          className="flex-1 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+          className="flex-1 rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
         />
         <button
           type="submit"

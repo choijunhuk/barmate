@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { track } from '../../lib/analytics'
 import { Link, useSearchParams } from 'react-router-dom'
 import { findPairingsForFood, listFoodCategories, listFoodNames } from '../../lib/pairing'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
@@ -6,9 +7,10 @@ import WineCard from '../../components/ui/WineCard'
 import { Empty, Loading } from '../../components/ui/states'
 import { useWineStore } from '../../stores/useWineStore'
 
-export const QUICK_FOODS = ['치킨', '피자', '족발', '마라탕'] as const
+export { QUICK_FOODS } from './constants'
 
 export default function PairingPage() {
+  useEffect(() => { track('pairing_view') }, [])
   const { wines, pairings, loaded, load } = useWineStore()
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
@@ -43,7 +45,7 @@ export default function PairingPage() {
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">음식 ↔ 와인 페어링</h1>
+      <h1 className="px-1 text-xl font-bold font-display">음식 ↔ 와인 페어링</h1>
 
       <form
         className="mt-3"
@@ -56,11 +58,11 @@ export default function PairingPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="오늘 먹는 음식 검색 (예: 삼겹살)"
-          className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+          className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
         />
       </form>
       {suggestions.length > 0 && (
-        <div className="mt-1 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm">
+        <div className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
           {suggestions.map((s) => (
             <button
               key={s}
@@ -81,7 +83,7 @@ export default function PairingPage() {
             type="button"
             onClick={() => search(c)}
             className={`rounded-full px-3 py-1.5 text-xs font-medium ${
-              query === c ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              query === c ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {c}
@@ -122,21 +124,21 @@ export default function PairingPage() {
 
       {result.category.length > 0 && (
         <section className="mt-6">
-          <h2 className="px-1 text-sm font-bold text-gray-500">이 계열이 무난해요</h2>
+          <h2 className="px-1 text-sm font-bold text-muted">이 계열이 무난해요</h2>
           <div className="mt-2 space-y-2">
             {result.category.map((p) => (
               <Link
                 key={p.id}
                 to={`/recommend`}
-                className="block rounded-2xl bg-gray-50 p-4"
+                className="block rounded-2xl bg-surface-2 p-4"
               >
                 <p className="font-semibold">
                   {p.wine_type ? TYPE_LABEL[p.wine_type] : ''} 전반{' '}
-                  <span className="text-xs font-normal text-gray-400">
+                  <span className="text-xs font-normal text-faint">
                     궁합 {'★'.repeat(p.match_score)}
                   </span>
                 </p>
-                <p className="mt-1 text-sm text-gray-600">{p.reason_ko}</p>
+                <p className="mt-1 text-sm text-muted">{p.reason_ko}</p>
               </Link>
             ))}
           </div>

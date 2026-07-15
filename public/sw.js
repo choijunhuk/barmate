@@ -1,11 +1,16 @@
-// WineMate 서비스 워커 — 앱 셸 + 정적 에셋 캐시, 오프라인 시 마지막 화면(추천 포함) 제공
+// BarMate 서비스 워커 — 앱 셸 + 정적 에셋 캐시, 오프라인 시 마지막 화면(추천 포함) 제공
 // 시드 데이터는 JS 번들에 포함되므로 에셋 캐시만으로 오프라인 추천이 동작한다.
-const CACHE = 'winemate-v1'
+const CACHE = 'barmate-v2'
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png']
 
 self.addEventListener('install', (e) => {
+  // 즉시 skipWaiting 하지 않음 — 클라이언트가 업데이트 프롬프트를 띄운 뒤 사용자가 수락하면 적용
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(APP_SHELL)))
-  self.skipWaiting()
+})
+
+// 클라이언트가 "새로고침" 수락 시 대기 중인 새 워커를 활성화
+self.addEventListener('message', (e) => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting()
 })
 
 self.addEventListener('activate', (e) => {

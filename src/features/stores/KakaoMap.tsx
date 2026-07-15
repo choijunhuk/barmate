@@ -72,5 +72,5 @@ export default function KakaoMap({ stores, center, onSelect }: Props) {
     }
   }, [stores, center, onSelect])
 
-  return <div ref={ref} className="h-64 w-full rounded-2xl bg-gray-100" />
+  return <div ref={ref} className="h-64 w-full rounded-2xl bg-surface-2" />
 }

@@ -12,7 +12,7 @@ import { useBarStore } from '../../stores/useBarStore'
 export default function GuidePage() {
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">📖 와인 입문 가이드</h1>
+      <h1 className="px-1 text-xl font-bold font-display">📖 와인 입문 가이드</h1>
       <nav className="mt-3 flex gap-2">
         {[
           { to: '', label: '용어사전', end: true },
@@ -26,7 +26,7 @@ export default function GuidePage() {
             end={t.end}
             className={({ isActive }) =>
               `rounded-full px-4 py-1.5 text-sm font-medium ${
-                isActive ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                isActive ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
               }`
             }
           >
@@ -62,7 +62,7 @@ function Glossary() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="용어 검색 (예: 탄닌)"
-        className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+        className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
       />
       <div className="mt-3 space-y-2">
         {filtered.map((g) => (
@@ -70,17 +70,17 @@ function Glossary() {
             key={g.term}
             type="button"
             onClick={() => setOpenTerm(openTerm === g.term ? null : g.term)}
-            className="block w-full rounded-2xl bg-white p-4 text-left shadow-sm"
+            className="block w-full rounded-2xl bg-surface p-4 text-left shadow-sm"
           >
             <div className="flex items-baseline justify-between">
               <p className="font-semibold">
-                {g.term} <span className="text-xs font-normal text-gray-400">{g.term_en}</span>
+                {g.term} <span className="text-xs font-normal text-faint">{g.term_en}</span>
               </p>
-              <span className="text-xs text-gray-300">{openTerm === g.term ? '▲' : '▼'}</span>
+              <span className="text-xs text-faint">{openTerm === g.term ? '▲' : '▼'}</span>
             </div>
-            <p className="mt-0.5 text-xs text-gray-500">{g.short}</p>
+            <p className="mt-0.5 text-xs text-muted">{g.short}</p>
             {openTerm === g.term && (
-              <p className="mt-2 border-t border-gray-50 pt-2 text-sm leading-relaxed text-gray-600">
+              <p className="mt-2 border-t border-line pt-2 text-sm leading-relaxed text-muted">
                 {g.description}
               </p>
             )}
@@ -121,7 +121,7 @@ function Roadmaps() {
       {ROADMAPS.map((r) => {
         const doneSteps = r.steps.filter((s) => s.wine_ids.some((id) => drankIds.has(id)))
         return (
-          <div key={r.id} className="rounded-3xl bg-white p-5 shadow-sm">
+          <div key={r.id} className="rounded-3xl bg-surface p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="font-bold">
                 {r.emoji} {r.name}
@@ -130,8 +130,8 @@ function Roadmaps() {
                 {doneSteps.length}/{r.steps.length} 단계
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-gray-500">{r.description}</p>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-100">
+            <p className="mt-1 text-xs leading-relaxed text-muted">{r.description}</p>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-2">
               <div
                 className="h-full rounded-full bg-wine-500 transition-all"
                 style={{ width: `${(doneSteps.length / r.steps.length) * 100}%` }}
@@ -144,14 +144,14 @@ function Roadmaps() {
                   <li key={s.order} className="flex gap-2.5">
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        done ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-400'
+                        done ? 'bg-wine-600 text-white' : 'bg-surface-2 text-faint'
                       }`}
                     >
                       {done ? '✓' : s.order}
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold">{s.title}</p>
-                      <p className="text-xs text-gray-500">{s.goal}</p>
+                      <p className="text-xs text-muted">{s.goal}</p>
                       <p className="mt-0.5 truncate text-[11px] text-wine-500">
                         {s.wine_ids
                           .map((id) => wineById.get(id)?.name_ko)
@@ -166,7 +166,7 @@ function Roadmaps() {
           </div>
         )
       })}
-      <p className="text-center text-[11px] text-gray-400">
+      <p className="text-center text-[11px] text-faint">
         셀러 다이어리에 기록하면 진행률이 자동으로 채워져요
       </p>
     </div>
@@ -205,11 +205,11 @@ function Bartending() {
   return (
     <div className="mt-4 space-y-3">
       {BARTENDING_BASICS.map((b) => (
-        <div key={b.title} className="rounded-2xl bg-white p-4 shadow-sm">
+        <div key={b.title} className="rounded-2xl bg-surface p-4 shadow-sm">
           <h2 className="font-bold">
             {b.emoji} {b.title}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{b.body}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted">{b.body}</p>
         </div>
       ))}
     </div>
@@ -220,15 +220,15 @@ function Serving() {
   return (
     <div className="mt-4 space-y-3">
       {SERVING_GUIDES.map((s) => (
-        <div key={s.type} className="rounded-2xl bg-white p-4 shadow-sm">
+        <div key={s.type} className="rounded-2xl bg-surface p-4 shadow-sm">
           <h2 className="font-bold">
             {s.emoji} {TYPE_LABEL[s.type]}{' '}
             <span className="ml-1 rounded-full bg-wine-50 px-2 py-0.5 text-xs font-semibold text-wine-700">
               {s.temp}
             </span>
           </h2>
-          <p className="mt-1.5 text-sm text-gray-600">🧊 {s.fridge_tip}</p>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1.5 text-sm text-muted">🧊 {s.fridge_tip}</p>
+          <p className="mt-1 text-xs text-muted">
             {s.glass} — {s.glass_shape}
           </p>
         </div>

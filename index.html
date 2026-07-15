@@ -4,11 +4,38 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7a203c" />
-    <meta name="description" content="취향 기반 와인 추천, 시세 비교, 픽업 매장, 한식 페어링 — 오늘 뭐 마시지를 5분 안에" />
+    <meta name="theme-color" content="#6b1f2e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14100d" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="와인·칵테일·위스키·홈바 통합 — 오늘 뭐 마시지를 5분 안에" />
+    <meta property="og:title" content="BarMate — 오늘 뭐 마시지?" />
+    <meta property="og:description" content="내 재료로 만드는 칵테일부터 시세·페어링·픽업 매장까지, 홈바 통합 앱" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>WineMate — 오늘 뭐 마시지?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>BarMate — 오늘 뭐 마시지?</title>
+    <script>
+      // FOUC 방지: React 로드 전에 테마 확정
+      (function () {
+        try {
+          var t = localStorage.getItem('winemate.theme')
+          if (t !== 'light' && t !== 'dark') {
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.setAttribute('data-theme', t)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

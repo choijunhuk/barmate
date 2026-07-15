@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { track } from '../../lib/analytics'
 import { Link } from 'react-router-dom'
 import { recommend, spinRoulette } from '../../lib/recommend'
 import { encodeProfile } from '../../lib/share'
@@ -6,7 +7,7 @@ import type { Wine, WineType } from '../../types'
 import { useProfileStore } from '../../stores/useProfileStore'
 import { useWineStore } from '../../stores/useWineStore'
 import WineCard, { TYPE_LABEL } from '../../components/ui/WineCard'
-import { Empty, Loading } from '../../components/ui/states'
+import { Empty, ListSkeleton } from '../../components/ui/states'
 
 const BUDGET_TABS = [
   { label: '1만원대', min: 10000, max: 20000 },
@@ -28,6 +29,7 @@ function defaultTabIndex(budget: number): number {
 }
 
 export default function RecommendPage() {
+  useEffect(() => { track('recommend_view') }, [])
   const { profile, load: loadProfile } = useProfileStore()
   const { wines, loaded, load } = useWineStore()
   const [tab, setTab] = useState<number | null>(null)
@@ -51,11 +53,11 @@ export default function RecommendPage() {
     return { picks, hasExplorationSlot }
   }, [wines, taste, activeTab])
 
-  if (!loaded) return <Loading />
+  if (!loaded) return <ListSkeleton />
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">취향 맞춤 추천</h1>
+      <h1 className="px-1 text-xl font-bold font-display">취향 맞춤 추천</h1>
 
       {!profile && (
         <Link
@@ -73,7 +75,7 @@ export default function RecommendPage() {
             type="button"
             onClick={() => setTab(i)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-              activeTab === i ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              activeTab === i ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {t.label}
@@ -101,7 +103,7 @@ export default function RecommendPage() {
 
       <Roulette wines={wines} />
       {profile?.onboarding_completed && <ShareTasteButton />}
-      <p className="mt-6 text-center text-[11px] text-gray-400">
+      <p className="mt-6 text-center text-[11px] text-faint">
         시세는 참고용이며 매장별로 다를 수 있어요
       </p>
     </div>
@@ -163,7 +165,7 @@ function Roulette({ wines }: { wines: Wine[] }) {
         <button
           type="button"
           onClick={() => setType(undefined)}
-          className={`rounded-full px-3 py-1 text-xs ${!type ? 'bg-white text-wine-900' : 'bg-wine-800 text-wine-200'}`}
+          className={`rounded-full px-3 py-1 text-xs ${!type ? 'bg-surface text-wine-900' : 'bg-wine-800 text-wine-200'}`}
         >
           전체
         </button>
@@ -172,7 +174,7 @@ function Roulette({ wines }: { wines: Wine[] }) {
             key={t}
             type="button"
             onClick={() => setType(t)}
-            className={`rounded-full px-3 py-1 text-xs ${type === t ? 'bg-white text-wine-900' : 'bg-wine-800 text-wine-200'}`}
+            className={`rounded-full px-3 py-1 text-xs ${type === t ? 'bg-surface text-wine-900' : 'bg-wine-800 text-wine-200'}`}
           >
             {TYPE_LABEL[t]}
           </button>
@@ -184,7 +186,7 @@ function Roulette({ wines }: { wines: Wine[] }) {
             key={b ?? 'all'}
             type="button"
             onClick={() => setBudgetMax(b)}
-            className={`rounded-full px-3 py-1 text-xs ${budgetMax === b ? 'bg-white text-wine-900' : 'bg-wine-800 text-wine-200'}`}
+            className={`rounded-full px-3 py-1 text-xs ${budgetMax === b ? 'bg-surface text-wine-900' : 'bg-wine-800 text-wine-200'}`}
           >
             {b ? `~${b / 10000}만원` : '무제한'}
           </button>
@@ -198,7 +200,7 @@ function Roulette({ wines }: { wines: Wine[] }) {
           }`}
         >
           {result ? (
-            <div className="rounded-2xl bg-white p-1 text-gray-900">
+            <div className="rounded-2xl bg-surface p-1 text-ink">
               <WineCard wine={result} />
             </div>
           ) : (

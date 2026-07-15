@@ -1,19 +1,23 @@
 {
   "name": "winemate",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint src",
     "preview": "vite preview",
     "test": "vitest run",
     "verify:seed": "node scripts/verify-seed.mjs",
     "seed:supabase": "node scripts/seed-supabase.mjs",
-    "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts"
+    "gen:types": "supabase gen types typescript --linked > src/types/database.types.ts",
+    "coverage:images": "node scripts/image-coverage.mjs",
+    "budget": "node scripts/bundle-budget.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
+    "@sentry/react": "^10.65.0",
     "@supabase/supabase-js": "^2.110.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -21,6 +25,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/vite": "^4.3.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

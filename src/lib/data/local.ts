@@ -191,6 +191,27 @@ export const localProvider: DataProvider = {
   async listRestockAlerts() {
     return load<RestockAlert[]>(KEYS.restock, [])
   },
+
+  async listBeverageImages() {
+    return [] as import("../../types").BeverageImage[] // 로컬 모드: 절차적 아트만 사용
+  },
+  async listActiveDeals() {
+    // 로컬: 시드 시세에서 직접 급락 감지 (Supabase는 active_deals 테이블)
+    const { findDeals } = await import('../deal')
+    const byWine = new Map<string, PriceRecord[]>()
+    for (const p of priceRecords) {
+      if (!p.wine_id) continue
+      const arr = byWine.get(p.wine_id) ?? []
+      arr.push(p)
+      byWine.set(p.wine_id, arr)
+    }
+    return findDeals(byWine, new Date()).map(({ wineId, deal }) => ({
+      wine_id: wineId,
+      current_lowest: deal.currentLowest,
+      week_avg: deal.weekAvg,
+      drop_pct: deal.dropPct,
+    }))
+  },
   async addRestockAlert(spiritId, channel) {
     const alerts = load<RestockAlert[]>(KEYS.restock, [])
     const created: RestockAlert = {

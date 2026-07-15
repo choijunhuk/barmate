@@ -89,26 +89,26 @@ export default function CocktailDetailPage() {
 
   return (
     <div className="p-4">
-      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-white p-5">
+      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
             {TECHNIQUE_ICON[cocktail.technique]} {TECHNIQUE_LABEL[cocktail.technique]}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
             🥃 {cocktail.glass_type}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
             도수 약 {cocktail.abv_estimate}%
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 text-[11px] shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
             난이도 {'★'.repeat(cocktail.difficulty)}
           </span>
         </div>
         <h1 className="mt-2 text-xl font-bold">{cocktail.name_ko}</h1>
-        <p className="text-sm text-gray-400">{cocktail.name_en}</p>
-        <p className="mt-2 text-sm text-gray-700">{cocktail.description_ko}</p>
+        <p className="text-sm text-faint">{cocktail.name_en}</p>
+        <p className="mt-2 text-sm text-ink">{cocktail.description_ko}</p>
         {cocktail.story_ko && (
-          <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-xs text-gray-500">
+          <p className="mt-2 rounded-xl bg-surface/70 px-3 py-2 text-xs text-muted">
             💬 {cocktail.story_ko}
           </p>
         )}
@@ -116,7 +116,7 @@ export default function CocktailDetailPage() {
 
       <section className="mt-5">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-sm font-bold text-gray-700">🧾 재료</h2>
+          <h2 className="text-sm font-bold text-ink">🧾 재료</h2>
           <div className="flex items-center gap-1.5">
             {[1, 2, 4].map((n) => (
               <button
@@ -124,7 +124,7 @@ export default function CocktailDetailPage() {
                 type="button"
                 onClick={() => setServings(n)}
                 className={`rounded-full px-3 py-1 text-xs font-medium ${
-                  servings === n ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                  servings === n ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
                 }`}
               >
                 {n}잔
@@ -133,7 +133,7 @@ export default function CocktailDetailPage() {
           </div>
         </div>
 
-        <label className="mt-2 flex items-center gap-2 px-1 text-xs text-gray-500">
+        <label className="mt-2 flex items-center gap-2 px-1 text-xs text-muted">
           <input
             type="checkbox"
             checked={homeMode}
@@ -142,7 +142,7 @@ export default function CocktailDetailPage() {
           지거 없어요 (소주잔·숟가락 계량)
         </label>
 
-        <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white">
+        <div className="mt-2 overflow-hidden rounded-2xl border border-line bg-surface">
           {rows.map((row, i) => {
             const ing = ingredientById.get(row.ingredient_id)
             const has = ing?.is_pantry_item || owned.has(row.ingredient_id)
@@ -151,16 +151,16 @@ export default function CocktailDetailPage() {
             return (
               <div
                 key={row.ingredient_id}
-                className={`px-4 py-3 text-sm ${i > 0 ? 'border-t border-gray-50' : ''}`}
+                className={`px-4 py-3 text-sm ${i > 0 ? 'border-t border-line' : ''}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className={has ? '' : 'text-gray-400'}>
+                  <span className={has ? '' : 'text-faint'}>
                     {has ? '✅' : '⬜'} {ing?.name_ko ?? row.ingredient_id}
                     {row.is_optional && (
-                      <span className="ml-1 text-[10px] text-gray-400">(선택)</span>
+                      <span className="ml-1 text-[10px] text-faint">(선택)</span>
                     )}
                   </span>
-                  <span className="shrink-0 text-gray-600">
+                  <span className="shrink-0 text-muted">
                     {row.unit === 'filled'
                       ? '잔 채우기'
                       : `${amount}${UNIT_LABEL[row.unit]}`}
@@ -189,11 +189,11 @@ export default function CocktailDetailPage() {
         </div>
       </section>
 
-      <section className="mt-4 rounded-2xl bg-gray-50 p-4">
-        <h2 className="text-sm font-bold text-gray-700">
+      <section className="mt-4 rounded-2xl bg-surface-2 p-4">
+        <h2 className="text-sm font-bold text-ink">
           {TECHNIQUE_ICON[cocktail.technique]} 만드는 법
         </h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-600">
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
           {rows
             .filter((r) => !r.is_optional)
             .map((r) => {
@@ -226,7 +226,7 @@ export default function CocktailDetailPage() {
             {shopping.items.map((item) => (
               <div key={item.ingredient.id} className="flex justify-between text-sm">
                 <span>{item.ingredient.name_ko}</span>
-                <span className="text-gray-600">
+                <span className="text-muted">
                   {item.lowestPrice !== null ? formatKrw(item.lowestPrice) : '가격 정보 없음'}
                 </span>
               </div>
@@ -236,7 +236,7 @@ export default function CocktailDetailPage() {
             셋업 총 {formatKrw(shopping.total)}
             {shopping.hasUnknownPrice && ' + α'}
           </p>
-          <p className="text-right text-[10px] text-gray-400">시세는 참고용, 매장별 상이</p>
+          <p className="text-right text-[10px] text-faint">시세는 참고용, 매장별 상이</p>
           <Link
             to="/stores"
             className="mt-2 block rounded-xl bg-wine-600 py-2.5 text-center text-sm font-bold text-white"
@@ -248,12 +248,12 @@ export default function CocktailDetailPage() {
 
       {foods.length > 0 && (
         <section className="mt-4">
-          <h2 className="px-1 text-sm font-bold text-gray-700">🍽️ 어울리는 안주</h2>
+          <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 안주</h2>
           <div className="mt-2 space-y-2">
             {foods.map((p) => (
-              <div key={p.id} className="rounded-2xl bg-white p-4 shadow-sm">
+              <div key={p.id} className="rounded-2xl bg-surface p-4 shadow-sm">
                 <p className="font-semibold">{p.food_name_ko}</p>
-                <p className="mt-0.5 text-xs text-gray-500">{p.reason_ko}</p>
+                <p className="mt-0.5 text-xs text-muted">{p.reason_ko}</p>
               </div>
             ))}
           </div>

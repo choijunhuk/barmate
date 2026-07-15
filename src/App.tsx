@@ -1,46 +1,63 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/ui/Layout'
 import HomePage from './features/home/HomePage'
-import OnboardingPage from './features/onboarding/OnboardingPage'
-import RecommendPage from './features/recommendation/RecommendPage'
-import PairingPage from './features/pairing/PairingPage'
-import StoresPage from './features/stores/StoresPage'
-import CellarPage from './features/cellar/CellarPage'
-import PartyPage from './features/party/PartyPage'
-import GiftPage from './features/gift/GiftPage'
-import ScanPage from './features/scan/ScanPage'
-import ChatPage from './features/chat/ChatPage'
-import GuidePage from './features/guide/GuidePage'
-import SharePage from './features/share/SharePage'
-import WineDetailPage from './features/recommendation/WineDetailPage'
-import MyBarPage from './features/bar/MyBarPage'
-import CocktailsPage from './features/cocktail/CocktailsPage'
-import CocktailDetailPage from './features/cocktail/CocktailDetailPage'
-import SpiritsPage from './features/spirits/SpiritsPage'
-import SpiritDetailPage from './features/spirits/SpiritDetailPage'
+import { Loading } from './components/ui/states'
+
+// 라우트 코드 스플리팅 — 홈만 eager(초기 페인트), 나머지는 진입 시 로드
+const OnboardingPage = lazy(() => import('./features/onboarding/OnboardingPage'))
+const RecommendPage = lazy(() => import('./features/recommendation/RecommendPage'))
+const PairingPage = lazy(() => import('./features/pairing/PairingPage'))
+const StoresPage = lazy(() => import('./features/stores/StoresPage'))
+const CellarPage = lazy(() => import('./features/cellar/CellarPage'))
+const PartyPage = lazy(() => import('./features/party/PartyPage'))
+const GiftPage = lazy(() => import('./features/gift/GiftPage'))
+const ScanPage = lazy(() => import('./features/scan/ScanPage'))
+const ChatPage = lazy(() => import('./features/chat/ChatPage'))
+const GuidePage = lazy(() => import('./features/guide/GuidePage'))
+const SharePage = lazy(() => import('./features/share/SharePage'))
+const WineDetailPage = lazy(() => import('./features/recommendation/WineDetailPage'))
+const MyBarPage = lazy(() => import('./features/bar/MyBarPage'))
+const CocktailsPage = lazy(() => import('./features/cocktail/CocktailsPage'))
+const CocktailDetailPage = lazy(() => import('./features/cocktail/CocktailDetailPage'))
+const SpiritsPage = lazy(() => import('./features/spirits/SpiritsPage'))
+const SpiritDetailPage = lazy(() => import('./features/spirits/SpiritDetailPage'))
+const DesignPage = lazy(() => import('./features/design/DesignPage'))
+const AdminPage = lazy(() => import('./features/admin/AdminPage'))
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/onboarding" element={<OnboardingPage />} />
-        <Route path="/recommend" element={<RecommendPage />} />
-        <Route path="/pairing" element={<PairingPage />} />
-        <Route path="/stores" element={<StoresPage />} />
-        <Route path="/cellar/*" element={<CellarPage />} />
-        <Route path="/party" element={<PartyPage />} />
-        <Route path="/gift" element={<GiftPage />} />
-        <Route path="/scan" element={<ScanPage />} />
-        <Route path="/chat" element={<ChatPage />} />
-        <Route path="/guide/*" element={<GuidePage />} />
-        <Route path="/share/:code" element={<SharePage />} />
-        <Route path="/wine/:id" element={<WineDetailPage />} />
-        <Route path="/bar/*" element={<MyBarPage />} />
-        <Route path="/cocktails" element={<CocktailsPage />} />
-        <Route path="/cocktail/:id" element={<CocktailDetailPage />} />
-        <Route path="/spirits" element={<SpiritsPage />} />
-        <Route path="/spirit/:id" element={<SpiritDetailPage />} />
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={<Loading />}>
+              <Routes>
+                <Route path="/onboarding" element={<OnboardingPage />} />
+                <Route path="/recommend" element={<RecommendPage />} />
+                <Route path="/pairing" element={<PairingPage />} />
+                <Route path="/stores" element={<StoresPage />} />
+                <Route path="/cellar/*" element={<CellarPage />} />
+                <Route path="/party" element={<PartyPage />} />
+                <Route path="/gift" element={<GiftPage />} />
+                <Route path="/scan" element={<ScanPage />} />
+                <Route path="/chat" element={<ChatPage />} />
+                <Route path="/guide/*" element={<GuidePage />} />
+                <Route path="/share/:code" element={<SharePage />} />
+                <Route path="/wine/:id" element={<WineDetailPage />} />
+                <Route path="/bar/*" element={<MyBarPage />} />
+                <Route path="/cocktails" element={<CocktailsPage />} />
+                <Route path="/cocktail/:id" element={<CocktailDetailPage />} />
+                <Route path="/spirits" element={<SpiritsPage />} />
+                <Route path="/spirit/:id" element={<SpiritDetailPage />} />
+                <Route path="/design" element={<DesignPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+              </Routes>
+            </Suspense>
+          }
+        />
       </Route>
     </Routes>
   )

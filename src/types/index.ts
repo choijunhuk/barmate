@@ -246,3 +246,18 @@ export type BeverageRef =
   | { kind: 'wine'; id: string }
   | { kind: 'spirit'; id: string }
   | { kind: 'cocktail'; id: string }
+
+// 오픈 라이선스 이미지 (P2 tier-1) — 출처 표기 필수
+export interface BeverageImage {
+  id: string
+  wine_id: string | null
+  spirit_id: string | null
+  cocktail_id: string | null
+  source: 'wikimedia' | 'openfoodfacts' | 'user_upload' | 'illustration'
+  url: string
+  thumb_url: string | null
+  license: string
+  license_url: string | null
+  author: string | null
+  source_page_url: string | null
+}
