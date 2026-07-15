@@ -40,6 +40,21 @@ jobs:
           path: dist
           retention-days: 1
 
+  # E2E 스모크 — main 대상 PR(릴리즈)에서만 실행 (webkit 설치 비용)
+  e2e:
+    name: E2E smoke (webkit)
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npm run e2e
+
   # Vercel 배포 — VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID 시크릿 설정 시에만 동작.
   # main = 프로덕션, dev = 프리뷰. 시크릿 없으면 스킵(실패 아님).
   deploy:
