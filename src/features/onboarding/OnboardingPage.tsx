@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { QUESTIONS, buildProfile, type Answers, type Question } from './questions'
+import { track } from '../../lib/analytics'
 import { useProfileStore } from '../../stores/useProfileStore'
 
 export default function OnboardingPage() {
@@ -22,6 +23,7 @@ export default function OnboardingPage() {
     setSaving(true)
     try {
       await save(buildProfile(next as Answers))
+      track('onboarding_complete')
       navigate('/recommend')
     } finally {
       setSaving(false)

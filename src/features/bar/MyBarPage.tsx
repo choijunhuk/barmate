@@ -4,6 +4,7 @@ import type { InventoryAmount } from '../../types'
 import { matchAll } from '../../lib/canMake'
 import { cocktailsUsingIngredient, expiringItems } from '../../lib/bar'
 import { aiAvailable, scanShelf, type ShelfCandidate } from '../../lib/ai'
+import { track } from '../../lib/analytics'
 import { compressImage } from '../../lib/cellar'
 import { Empty, Loading } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
@@ -169,6 +170,7 @@ function ShelfScan({
 
 function Inventory() {
   const bar = useBarStore()
+  useEffect(() => { track('canmake_view') }, [])
   const [query, setQuery] = useState('')
 
   useEffect(() => {

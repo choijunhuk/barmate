@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { track } from '../../lib/analytics'
 import { Link, useSearchParams } from 'react-router-dom'
 import { findPairingsForFood, listFoodCategories, listFoodNames } from '../../lib/pairing'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
@@ -9,6 +10,7 @@ import { useWineStore } from '../../stores/useWineStore'
 export const QUICK_FOODS = ['치킨', '피자', '족발', '마라탕'] as const
 
 export default function PairingPage() {
+  useEffect(() => { track('pairing_view') }, [])
   const { wines, pairings, loaded, load } = useWineStore()
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''

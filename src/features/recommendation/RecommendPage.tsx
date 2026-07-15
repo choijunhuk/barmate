@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { track } from '../../lib/analytics'
 import { Link } from 'react-router-dom'
 import { recommend, spinRoulette } from '../../lib/recommend'
 import { encodeProfile } from '../../lib/share'
@@ -28,6 +29,7 @@ function defaultTabIndex(budget: number): number {
 }
 
 export default function RecommendPage() {
+  useEffect(() => { track('recommend_view') }, [])
   const { profile, load: loadProfile } = useProfileStore()
   const { wines, loaded, load } = useWineStore()
   const [tab, setTab] = useState<number | null>(null)
