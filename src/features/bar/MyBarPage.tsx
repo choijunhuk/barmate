@@ -19,7 +19,7 @@ const AMOUNT_LABEL: Record<InventoryAmount, string> = {
 export default function MyBarPage() {
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">🧰 내 바</h1>
+      <h1 className="px-1 text-xl font-bold font-display">🧰 내 바</h1>
       <nav className="mt-3 flex gap-2">
         {[
           { to: '', label: '인벤토리', end: true },
@@ -31,7 +31,7 @@ export default function MyBarPage() {
             end={t.end}
             className={({ isActive }) =>
               `rounded-full px-4 py-1.5 text-sm font-medium ${
-                isActive ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+                isActive ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
               }`
             }
           >
@@ -112,7 +112,7 @@ function ShelfScan({
       {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
 
       {candidates && (
-        <div className="mt-2 rounded-2xl border border-wine-100 bg-white p-4">
+        <div className="mt-2 rounded-2xl border border-wine-100 bg-surface p-4">
           <p className="text-sm font-bold">인식된 병 {candidates.length}개 — 맞는 것만 체크하세요</p>
           <div className="mt-2 space-y-1.5">
             {candidates.map((c, i) => (
@@ -129,10 +129,10 @@ function ShelfScan({
                     setChecked(next)
                   }}
                 />
-                <span className={c.matched_ingredient_id ? '' : 'text-gray-400'}>
+                <span className={c.matched_ingredient_id ? '' : 'text-faint'}>
                   {c.detected_name}
                   {c.matched_name && c.matched_name !== c.detected_name && (
-                    <span className="text-xs text-gray-400"> → {c.matched_name}(으)로 등록</span>
+                    <span className="text-xs text-faint"> → {c.matched_name}(으)로 등록</span>
                   )}
                   {!c.matched_ingredient_id && (
                     <span className="text-[10px]"> — 재료 목록에 없음 (검색으로 직접 추가)</span>
@@ -148,7 +148,7 @@ function ShelfScan({
             <button
               type="button"
               onClick={() => setCandidates(null)}
-              className="rounded-xl border border-gray-200 py-2 text-sm text-gray-500"
+              className="rounded-xl border border-line py-2 text-sm text-muted"
             >
               취소
             </button>
@@ -212,7 +212,7 @@ function Inventory() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="보유 재료 추가 (예: 진, 토닉워터)"
-        className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-wine-400"
+        className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
       />
       {searchResults.map((i) => (
         <button
@@ -222,10 +222,10 @@ function Inventory() {
             void bar.addItem(i.id)
             setQuery('')
           }}
-          className="mt-1 flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-left text-sm shadow-sm"
+          className="mt-1 flex w-full items-center justify-between rounded-xl bg-surface px-4 py-2.5 text-left text-sm shadow-sm"
         >
           <span>
-            {i.name_ko} <span className="text-xs text-gray-400">{i.name_en}</span>
+            {i.name_ko} <span className="text-xs text-faint">{i.name_en}</span>
           </span>
           <span className="font-bold text-wine-600">+ 추가</span>
         </button>
@@ -264,7 +264,7 @@ function Inventory() {
       )}
 
       <section className="mt-4">
-        <h2 className="px-1 text-sm font-bold text-gray-700">
+        <h2 className="px-1 text-sm font-bold text-ink">
           보유 재료 {bar.inventory.length}개
         </h2>
         {bar.inventory.length === 0 ? (
@@ -278,13 +278,13 @@ function Inventory() {
             {bar.inventory.map((item) => {
               const ing = ingredientById.get(item.ingredient_id)
               return (
-                <div key={item.id} className="rounded-2xl bg-white p-3 shadow-sm">
+                <div key={item.id} className="rounded-2xl bg-surface p-3 shadow-sm">
                   <div className="flex items-center justify-between gap-2">
                     <p className="min-w-0 truncate text-sm font-semibold">{ing?.name_ko ?? item.ingredient_id}</p>
                     <button
                       type="button"
                       onClick={() => void bar.removeItem(item.id)}
-                      className="shrink-0 text-xs text-gray-300"
+                      className="shrink-0 text-xs text-faint"
                     >
                       삭제
                     </button>
@@ -298,14 +298,14 @@ function Inventory() {
                         className={`rounded-full px-2.5 py-0.5 text-[11px] ${
                           item.amount_left === a
                             ? 'bg-wine-600 font-bold text-white'
-                            : 'bg-gray-100 text-gray-400'
+                            : 'bg-surface-2 text-faint'
                         }`}
                       >
                         {AMOUNT_LABEL[a]}
                       </button>
                     ))}
                     {item.opened_at ? (
-                      <span className="ml-auto text-[11px] text-gray-400">
+                      <span className="ml-auto text-[11px] text-faint">
                         {item.opened_at} 오픈
                       </span>
                     ) : (
@@ -340,7 +340,7 @@ function Inventory() {
 
       {oneMore.length > 0 && (
         <section className="mt-5">
-          <h2 className="px-1 text-sm font-bold text-gray-600">🛒 1개만 더 사면</h2>
+          <h2 className="px-1 text-sm font-bold text-muted">🛒 1개만 더 사면</h2>
           <div className="mt-2 space-y-3">
             {oneMore.map((m) => (
               <CocktailCard key={m.cocktail.id} match={m} />

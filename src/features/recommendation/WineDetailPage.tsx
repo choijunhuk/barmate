@@ -20,13 +20,13 @@ const GLASS_LABEL: Record<Wine['glass_type'], string> = {
 function AttrBar({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-center gap-2 text-xs">
-      <span className="w-8 shrink-0 text-gray-400">
+      <span className="w-8 shrink-0 text-faint">
         <Term>{label}</Term>
       </span>
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
         <div className="h-full rounded-full bg-wine-400" style={{ width: `${value * 20}%` }} />
       </div>
-      <span className="w-6 text-right text-gray-500">{value}/5</span>
+      <span className="w-6 text-right text-muted">{value}/5</span>
     </div>
   )
 }
@@ -92,11 +92,11 @@ export default function WineDetailPage() {
           {TYPE_LABEL[wine.type]}
         </span>
         <h1 className="mt-2 text-xl font-bold">{wine.name_ko}</h1>
-        <p className="text-sm text-gray-400">{wine.name_en}</p>
-        <p className="mt-1 text-xs text-gray-500">
+        <p className="text-sm text-faint">{wine.name_en}</p>
+        <p className="mt-1 text-xs text-muted">
           {wine.country} {wine.region} · {wine.grape_varieties.join(', ')} · {wine.abv}%
         </p>
-        <p className="mt-3 text-sm text-gray-700">{wine.description_ko}</p>
+        <p className="mt-3 text-sm text-ink">{wine.description_ko}</p>
 
         <div className="mt-4 space-y-1.5">
           <AttrBar label="단맛" value={wine.sweetness} />
@@ -105,30 +105,30 @@ export default function WineDetailPage() {
           <AttrBar label="탄닌" value={wine.tannin} />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-gray-500">
-          <span className="rounded-full bg-white px-2.5 py-1 shadow-sm">
+        <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-muted">
+          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
             🌡️ {wine.serving_temp_min}~{wine.serving_temp_max}°C
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
             🥂 {GLASS_LABEL[wine.glass_type]}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-1 shadow-sm">
+          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
             ⏳ 오픈 후 {wine.open_shelf_life_days}일 이내
           </span>
         </div>
       </div>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-gray-700">💰 채널별 시세</h2>
+        <h2 className="px-1 text-sm font-bold text-ink">💰 채널별 시세</h2>
         {latest.length === 0 ? (
           <Empty title="아직 시세 정보가 없어요" />
         ) : (
-          <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white">
+          <div className="mt-2 overflow-hidden rounded-2xl border border-line bg-surface">
             {latest.map((r, i) => (
               <div
                 key={r.channel}
                 className={`flex items-center justify-between px-4 py-3 text-sm ${
-                  i === 0 ? 'bg-wine-50' : i > 0 ? 'border-t border-gray-50' : ''
+                  i === 0 ? 'bg-wine-50' : i > 0 ? 'border-t border-line' : ''
                 }`}
               >
                 <span className="flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export default function WineDetailPage() {
                     </span>
                   )}
                 </span>
-                <span className={i === 0 ? 'font-bold text-wine-700' : 'text-gray-600'}>
+                <span className={i === 0 ? 'font-bold text-wine-700' : 'text-muted'}>
                   {formatKrw(r.price_krw)}
                 </span>
               </div>
@@ -152,21 +152,21 @@ export default function WineDetailPage() {
           </div>
         )}
         <Sparkline points={history} />
-        <p className="mt-1 text-center text-[11px] text-gray-400">
+        <p className="mt-1 text-center text-[11px] text-faint">
           시세는 참고용이며 매장별로 다를 수 있어요
         </p>
         <button
           type="button"
           onClick={setAlert}
           disabled={alertSet}
-          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-gray-200 disabled:text-gray-400"
+          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-line disabled:text-faint"
         >
           {alertSet ? '✅ 가격 알림 설정됨' : '🔔 최저가 10% 하락 시 알림받기'}
         </button>
       </section>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-gray-700">🍽️ 어울리는 음식</h2>
+        <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 음식</h2>
         {foods.length === 0 ? (
           <Empty emoji="🤔" title="페어링 정보가 아직 없어요" />
         ) : (
@@ -175,7 +175,7 @@ export default function WineDetailPage() {
               <Link
                 key={p.id}
                 to={`/pairing?q=${encodeURIComponent(p.food_name_ko)}`}
-                className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-sm"
+                className="flex items-center justify-between rounded-2xl bg-surface p-4 shadow-sm"
               >
                 <div>
                   <p className="font-semibold">
@@ -184,9 +184,9 @@ export default function WineDetailPage() {
                       <span className="ml-1.5 text-[10px] font-bold text-wine-600">찰떡궁합</span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-xs text-gray-500">{p.reason_ko}</p>
+                  <p className="mt-0.5 text-xs text-muted">{p.reason_ko}</p>
                 </div>
-                <span className="text-xs text-gray-400">{'★'.repeat(p.match_score)}</span>
+                <span className="text-xs text-faint">{'★'.repeat(p.match_score)}</span>
               </Link>
             ))}
           </div>

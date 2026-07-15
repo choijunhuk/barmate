@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Spirit, SpiritCategory } from '../../types'
 import { formatKrw } from '../../components/ui/WineCard'
-import { Empty, Loading } from '../../components/ui/states'
+import { Empty, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 
 const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
@@ -31,7 +31,7 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
   return (
     <Link
       to={`/spirit/${spirit.id}`}
-      className="block rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition active:scale-[0.99]"
+      className="block rounded-2xl border border-line bg-surface p-4 shadow-sm transition active:scale-[0.99]"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -52,17 +52,17 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
             )}
           </div>
           <h3 className="mt-1.5 truncate font-semibold">{spirit.name_ko}</h3>
-          <p className="truncate text-xs text-gray-400">
+          <p className="truncate text-xs text-faint">
             {spirit.name_en} · {spirit.abv}%
           </p>
         </div>
         <div className="shrink-0 text-right">
           <p className="font-bold text-wine-700">{formatKrw(spirit.avg_price_krw)}</p>
-          <p className="text-[10px] text-gray-400">대략 시세</p>
+          <p className="text-[10px] text-faint">대략 시세</p>
         </div>
       </div>
-      <p className="mt-2 line-clamp-2 text-sm text-gray-600">{spirit.description_ko}</p>
-      <p className="mt-1.5 text-[11px] text-gray-400">{spirit.flavor_notes.join(' · ')}</p>
+      <p className="mt-2 line-clamp-2 text-sm text-muted">{spirit.description_ko}</p>
+      <p className="mt-1.5 text-[11px] text-faint">{spirit.flavor_notes.join(' · ')}</p>
     </Link>
   )
 }
@@ -80,11 +80,11 @@ export default function SpiritsPage() {
     return [...pool].sort((a, b) => a.avg_price_krw - b.avg_price_krw)
   }, [bar.spirits, tab])
 
-  if (!bar.loaded) return <Loading />
+  if (!bar.loaded) return <ListSkeleton />
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">🥃 스피릿</h1>
+      <h1 className="px-1 text-xl font-bold font-display">🥃 스피릿</h1>
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {CATEGORY_TABS.map((t) => (
           <button
@@ -92,7 +92,7 @@ export default function SpiritsPage() {
             type="button"
             onClick={() => setTab(t.value)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
-              tab === t.value ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              tab === t.value ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {t.label}
@@ -112,7 +112,7 @@ export default function SpiritsPage() {
           list.map((s) => <SpiritCard key={s.id} spirit={s} />)
         )}
       </div>
-      <p className="mt-6 text-center text-[11px] text-gray-400">
+      <p className="mt-6 text-center text-[11px] text-faint">
         시세는 참고용이며 매장별로 다를 수 있어요
       </p>
     </div>

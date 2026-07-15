@@ -47,8 +47,8 @@ export default function SharePage() {
         <div className="mx-auto mt-4 max-w-xs space-y-2 text-left">
           {bars.map((b) => (
             <div key={b.label} className="flex items-center gap-2 text-xs">
-              <span className="w-10 shrink-0 text-gray-400">{b.label}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100">
+              <span className="w-10 shrink-0 text-faint">{b.label}</span>
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
                 <div
                   className="h-full rounded-full bg-wine-400"
                   style={{ width: `${b.value * 20}%` }}
@@ -73,7 +73,7 @@ export default function SharePage() {
             </p>
           </div>
           <section className="mt-5">
-            <h2 className="px-1 text-sm font-bold text-gray-700">🤝 둘 다 좋아할 와인</h2>
+            <h2 className="px-1 text-sm font-bold text-ink">🤝 둘 다 좋아할 와인</h2>
             <div className="mt-2 space-y-3">
               {match.both.map((w) => (
                 <WineCard key={w.id} wine={w} />

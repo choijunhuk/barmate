@@ -70,12 +70,12 @@ function CellarList() {
   return (
     <div className="p-4">
       <div className="flex items-center justify-between px-1">
-        <h1 className="text-xl font-bold">셀러 다이어리</h1>
+        <h1 className="text-xl font-bold font-display">셀러 다이어리</h1>
         <Link to="/cellar/stats" className="text-sm font-medium text-wine-600">
           📊 통계
         </Link>
       </div>
-      <p className="mt-1 px-1 text-sm text-gray-500">마신 와인을 기록하면 추천이 똑똑해져요</p>
+      <p className="mt-1 px-1 text-sm text-muted">마신 와인을 기록하면 추천이 똑똑해져요</p>
 
       <button
         type="button"
@@ -130,7 +130,7 @@ function CellarList() {
             const dday = openDaysLeft(e, wine, new Date())
             const monthsLeft = spirit ? spiritMonthsLeft(e.opened_at, spirit, new Date()) : null
             return (
-              <div key={e.id} className="rounded-2xl bg-white p-4 shadow-sm">
+              <div key={e.id} className="rounded-2xl bg-surface p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   {e.photo_url && (
                     <img
@@ -144,21 +144,21 @@ function CellarList() {
                       <p className="font-semibold">
                         {displayName}
                         {typeLabel && (
-                          <span className="ml-1.5 text-[11px] font-normal text-gray-400">
+                          <span className="ml-1.5 text-[11px] font-normal text-faint">
                             {typeLabel}
                           </span>
                         )}
                       </p>
                       <span className="shrink-0 text-sm text-amber-500">
                         {'★'.repeat(e.rating)}
-                        <span className="text-gray-200">{'★'.repeat(5 - e.rating)}</span>
+                        <span className="text-faint">{'★'.repeat(5 - e.rating)}</span>
                       </span>
                     </div>
-                    {e.one_liner && <p className="mt-1 text-sm text-gray-600">{e.one_liner}</p>}
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-gray-400">
+                    {e.one_liner && <p className="mt-1 text-sm text-muted">{e.one_liner}</p>}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-faint">
                       <span>{e.drank_at}</span>
                       {e.tags.map((t) => (
-                        <span key={t} className="rounded-full bg-gray-100 px-2 py-0.5">
+                        <span key={t} className="rounded-full bg-surface-2 px-2 py-0.5">
                           #{t}
                         </span>
                       ))}
@@ -181,7 +181,7 @@ function CellarList() {
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         monthsLeft < 0
-                          ? 'bg-gray-100 text-gray-400'
+                          ? 'bg-surface-2 text-faint'
                           : monthsLeft <= 1
                             ? 'bg-amber-50 text-amber-600'
                             : 'bg-green-50 text-green-700'
@@ -197,7 +197,7 @@ function CellarList() {
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         dday < 0
-                          ? 'bg-gray-100 text-gray-400'
+                          ? 'bg-surface-2 text-faint'
                           : dday <= 1
                             ? 'bg-red-50 text-red-600'
                             : 'bg-green-50 text-green-700'
@@ -209,7 +209,7 @@ function CellarList() {
                   <button
                     type="button"
                     onClick={() => remove(e)}
-                    className="ml-auto text-xs text-gray-300"
+                    className="ml-auto text-xs text-faint"
                     aria-label="기록 삭제"
                   >
                     삭제
@@ -311,14 +311,14 @@ function EntryForm({
   return (
     <div className="mt-3 rounded-2xl border border-wine-100 bg-wine-50/50 p-4">
       {selection ? (
-        <div className="flex items-center justify-between rounded-xl bg-white p-3">
+        <div className="flex items-center justify-between rounded-xl bg-surface p-3">
           <span className="text-sm font-semibold">
             {selection.name}
-            <span className="ml-1.5 text-[11px] font-normal text-gray-400">
+            <span className="ml-1.5 text-[11px] font-normal text-faint">
               {selection.kind === 'wine' ? '와인' : selection.kind === 'spirit' ? '스피릿' : '칵테일'}
             </span>
           </span>
-          <button type="button" onClick={() => setSelection(null)} className="text-xs text-gray-400">
+          <button type="button" onClick={() => setSelection(null)} className="text-xs text-faint">
             변경
           </button>
         </div>
@@ -328,7 +328,7 @@ function EntryForm({
             value={wineQuery}
             onChange={(e) => setWineQuery(e.target.value)}
             placeholder="와인·위스키·칵테일 검색 (예: 몬테스, 하이볼)"
-            className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm"
           />
           {matches.map((m) => (
             <button
@@ -338,10 +338,10 @@ function EntryForm({
                 setSelection(m)
                 setWineQuery('')
               }}
-              className="mt-1 flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left text-sm"
+              className="mt-1 flex w-full items-center justify-between rounded-lg bg-surface px-3 py-2 text-left text-sm"
             >
               <span>{m.name}</span>
-              <span className="text-[10px] text-gray-400">
+              <span className="text-[10px] text-faint">
                 {m.kind === 'wine' ? '🍷 와인' : m.kind === 'spirit' ? '🥃 스피릿' : '🍸 칵테일'}
               </span>
             </button>
@@ -350,7 +350,7 @@ function EntryForm({
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
             placeholder="목록에 없으면 직접 입력"
-            className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+            className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm"
           />
         </>
       )}
@@ -361,7 +361,7 @@ function EntryForm({
             key={n}
             type="button"
             onClick={() => setRating(n)}
-            className={`text-2xl ${n <= rating ? 'text-amber-400' : 'text-gray-200'}`}
+            className={`text-2xl transition active:scale-125 ${n <= rating ? 'text-amber-400' : 'text-faint'}`}
             aria-label={`${n}점`}
           >
             ★
@@ -373,15 +373,15 @@ function EntryForm({
         value={oneLiner}
         onChange={(e) => setOneLiner(e.target.value)}
         placeholder="한줄평 (예: 삼겹살이랑 최고)"
-        className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+        className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm"
       />
       <input
         value={tags}
         onChange={(e) => setTags(e.target.value)}
         placeholder="태그 (쉼표 구분: 데일리, 선물용)"
-        className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm"
+        className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm"
       />
-      <label className="mt-2 block text-xs text-gray-500">
+      <label className="mt-2 block text-xs text-muted">
         📷 사진 (5MB 이하)
         <input
           type="file"
@@ -397,7 +397,7 @@ function EntryForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-xl border border-gray-200 bg-white py-2.5 text-sm text-gray-500"
+          className="rounded-xl border border-line bg-surface py-2.5 text-sm text-muted"
         >
           취소
         </button>

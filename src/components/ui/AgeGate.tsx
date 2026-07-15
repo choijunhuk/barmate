@@ -19,16 +19,16 @@ export default function AgeGate() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6">
-      <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center">
+      <div className="w-full max-w-sm rounded-3xl bg-surface p-6 text-center">
         <span className="text-4xl">🔞</span>
         <h2 className="mt-3 text-lg font-bold">만 19세 이상인가요?</h2>
-        <p className="mt-2 text-sm leading-relaxed text-gray-500">
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           WineMate는 주류 정보를 제공하는 서비스로
           <br />
           성인만 이용할 수 있어요.
         </p>
         {denied ? (
-          <p className="mt-4 rounded-xl bg-gray-100 p-4 text-sm text-gray-600">
+          <p className="mt-4 rounded-xl bg-surface-2 p-4 text-sm text-muted">
             성인 인증 후 이용해 주세요. 🙏
           </p>
         ) : (
@@ -36,7 +36,7 @@ export default function AgeGate() {
             <button
               type="button"
               onClick={() => setDenied(true)}
-              className="rounded-2xl border border-gray-200 py-3 text-sm font-medium text-gray-500"
+              className="rounded-2xl border border-line py-3 text-sm font-medium text-muted"
             >
               아니요
             </button>
@@ -52,7 +52,7 @@ export default function AgeGate() {
             </button>
           </div>
         )}
-        <p className="mt-4 text-[11px] text-gray-400">
+        <p className="mt-4 text-[11px] text-faint">
           주류는 온라인 결제 후 매장 픽업만 가능합니다
         </p>
       </div>

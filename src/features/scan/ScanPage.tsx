@@ -11,8 +11,8 @@ export default function ScanPage() {
   if (!aiAvailable()) {
     return (
       <div className="p-6">
-        <h1 className="text-xl font-bold">📷 라벨 스캔</h1>
-        <div className="mt-4 rounded-2xl bg-gray-50 p-5 text-sm leading-relaxed text-gray-600">
+        <h1 className="text-xl font-bold font-display">📷 라벨 스캔</h1>
+        <div className="mt-4 rounded-2xl bg-surface-2 p-5 text-sm leading-relaxed text-muted">
           라벨 스캔은 <b>Supabase 백엔드 연결 시</b> 사용할 수 있어요.
           <br />
           <code className="text-xs">.env</code>에 <code className="text-xs">VITE_SUPABASE_URL</code>을
@@ -42,8 +42,8 @@ export default function ScanPage() {
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">📷 라벨 스캔</h1>
-      <p className="mt-1 px-1 text-sm text-gray-500">
+      <h1 className="px-1 text-xl font-bold font-display">📷 라벨 스캔</h1>
+      <p className="mt-1 px-1 text-sm text-muted">
         와인 라벨을 찍으면 어떤 와인인지 알려드려요 (하루 5회)
       </p>
 
@@ -76,15 +76,15 @@ export default function ScanPage() {
       )}
 
       {result?.found && (
-        <div className="mt-4 rounded-2xl bg-white p-5 shadow-sm">
+        <div className="mt-4 rounded-2xl bg-surface p-5 shadow-sm">
           <p className="text-xs font-bold text-wine-600">
             판독 결과 {result.confidence === 'high' ? '(확실!)' : '(추정)'}
           </p>
           <h2 className="mt-1 text-lg font-bold">{result.name_ko ?? result.name_en}</h2>
           {result.name_ko && result.name_en && (
-            <p className="text-sm text-gray-400">{result.name_en}</p>
+            <p className="text-sm text-faint">{result.name_en}</p>
           )}
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted">
             {[
               result.kind === 'spirit' ? result.category : result.grape,
               result.country,
@@ -109,7 +109,7 @@ export default function ScanPage() {
             </Link>
           ) : (
             <>
-              <p className="mt-3 rounded-xl bg-gray-50 p-3 text-xs text-gray-500">
+              <p className="mt-3 rounded-xl bg-surface-2 p-3 text-xs text-muted">
                 아직 DB에 없는 와인이에요. 다이어리에 직접 기록해두면 취향 학습에 반영돼요!
               </p>
               <Link

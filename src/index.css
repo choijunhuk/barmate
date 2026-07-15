@@ -1,24 +1,169 @@
 @import "tailwindcss";
 
+/* 다크모드는 항상 명시적: theme store가 <html data-theme>를 세팅(시스템 초기값 + 수동 토글) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  --color-wine-50: #fdf2f4;
-  --color-wine-100: #fbe5e9;
-  --color-wine-200: #f5cdd6;
-  --color-wine-300: #eda6b5;
-  --color-wine-400: #e2748d;
-  --color-wine-500: #d24a68;
-  --color-wine-600: #b52f50;
-  --color-wine-700: #922343;
-  --color-wine-800: #7a203c;
-  --color-wine-900: #5f1d33;
-  --color-wine-950: #400c1d;
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* ── 버건디(프라이머리) — #6B1F2E(700)를 앵커로 한 웜 딥레드 스케일 ── */
+  --color-wine-50: #fbf3f3;
+  --color-wine-100: #f6e3e4;
+  --color-wine-200: #eec9cc;
+  --color-wine-300: #e0a1a7;
+  --color-wine-400: #cd6f78;
+  --color-wine-500: #b8434f;
+  --color-wine-600: #9e2f3b;
+  --color-wine-700: #6b1f2e;
+  --color-wine-800: #591a26;
+  --color-wine-900: #4a1721;
+  --color-wine-950: #290b10;
+
+  /* ── 앰버/코퍼(세컨더리 — 위스키) ── */
+  --color-copper-50: #fdf7ec;
+  --color-copper-100: #f8e9cc;
+  --color-copper-200: #f0d095;
+  --color-copper-300: #e6b25c;
+  --color-copper-400: #d9962f;
+  --color-copper-500: #c07d1e;
+  --color-copper-600: #a3651a;
+  --color-copper-700: #814c19;
+  --color-copper-800: #6a3d19;
+  --color-copper-900: #593418;
+  --color-copper-950: #331b0a;
+
+  /* ── 시맨틱 서피스 (런타임에 다크로 플립) ── */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-glow: var(--glow);
+
+  /* ── 카테고리 스펙트럼 (바의 색 스펙트럼) ── */
+  --color-cat-red: #9e2f3b;
+  --color-cat-white: #c99a3a;
+  --color-cat-sparkling: #cbb26a;
+  --color-cat-dessert: #8a4436;
+  --color-cat-rose: #d07f8b;
+  --color-cat-whisky: #b3781a;
+  --color-cat-cocktail: #1f9e87;
+
+  /* ── 타이포 ── */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", Georgia, serif;
+
+  /* ── 모션 ── */
+  --ease-pour: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 라이트: 오크·종이 톤의 웜 뉴트럴 */
+:root {
+  --canvas: #f6f2ec;
+  --surface: #ffffff;
+  --surface-2: #faf6f0;
+  --ink: #23190f;
+  --muted: #5b4d3e; /* AA: ~6:1 on surface */
+  --faint: #6d6052; /* AA: ~4.6:1 — 소형 캡션까지 커버 */
+  --line: #e9e0d4;
+  --glow: rgba(192, 125, 30, 0.14);
+}
+
+/* 다크: 조도 낮춘 밤의 바. 순흑 대신 웜 다크, 버건디는 로즈로 보정 */
+:root[data-theme="dark"] {
+  --canvas: #14100d;
+  --surface: #1d1712;
+  --surface-2: #251d17;
+  --ink: #f3e9dd;
+  --muted: #c1af9b; /* AA on dark surface */
+  --faint: #9a8b78; /* AA ~4.6:1 on dark surface */
+  --line: #342a22;
+  --glow: rgba(217, 150, 47, 0.16);
+  color-scheme: dark;
 }
 
 html {
   word-break: keep-all;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 헤드라인은 세리프 — 에디토리얼 와인리스트 톤 */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* 가격·수치는 tabular-nums 정렬 */
+.nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 와인잔 채우기 스피너 */
+@keyframes pour {
+  0% {
+    transform: translateY(100%);
+  }
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+/* 다크모드: 라이트 틴트 칩/배너를 반투명 액센트로 보정 (AA 유지 — 밝은 액센트 텍스트) */
+@layer utilities {
+  :root[data-theme="dark"] {
+    /* 버건디 */
+    & .bg-wine-50 { background-color: color-mix(in srgb, var(--color-wine-500) 18%, transparent); }
+    & .text-wine-800, & .text-wine-700 { color: var(--color-wine-300); }
+    /* 앰버(경고/행사) */
+    & .bg-amber-50 { background-color: color-mix(in srgb, var(--color-copper-400) 18%, transparent); }
+    & .text-amber-800, & .text-amber-700, & .text-amber-600 { color: var(--color-copper-300); }
+    /* 그린(재고 있음) */
+    & .bg-green-50 { background-color: color-mix(in srgb, #34a853 20%, transparent); }
+    & .text-green-700 { color: #7bd99a; }
+    /* 레드(임박/경고) */
+    & .bg-red-50 { background-color: color-mix(in srgb, #e5484d 20%, transparent); }
+    & .text-red-700, & .text-red-600, & .text-red-500 { color: #f2888c; }
+    /* 스카이/블루(스마트오더·스파클링·웰컴) */
+    & .bg-sky-50 { background-color: color-mix(in srgb, #3aa0d9 20%, transparent); }
+    & .text-sky-900, & .text-sky-800, & .text-sky-700 { color: #86c7ec; }
+    & .bg-blue-50 { background-color: color-mix(in srgb, #3a6fd9 20%, transparent); }
+    & .text-blue-700 { color: #8fb0f2; }
+    /* 오렌지(디저트) */
+    & .bg-orange-50 { background-color: color-mix(in srgb, #e07a2f 20%, transparent); }
+    & .text-orange-700, & .text-orange-600 { color: #f0a877; }
+    /* 핑크(로제) */
+    & .bg-pink-50 { background-color: color-mix(in srgb, var(--color-cat-rose) 22%, transparent); }
+    & .text-pink-700 { color: var(--color-cat-rose); }
+  }
 }

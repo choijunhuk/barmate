@@ -41,8 +41,8 @@ export default function GiftPage() {
 
   return (
     <div className="p-4">
-      <h1 className="px-1 text-xl font-bold">🎁 선물 고르기</h1>
-      <p className="mt-1 px-1 text-sm text-gray-500">받는 분과 예산만 고르면 실패 없는 추천</p>
+      <h1 className="px-1 text-xl font-bold font-display">🎁 선물 고르기</h1>
+      <p className="mt-1 px-1 text-sm text-muted">받는 분과 예산만 고르면 실패 없는 추천</p>
 
       <div className="mt-3 grid grid-cols-2 gap-1.5">
         {(
@@ -56,7 +56,7 @@ export default function GiftPage() {
             type="button"
             onClick={() => setKind(k.v)}
             className={`rounded-xl py-2.5 text-sm font-bold ${
-              kind === k.v ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              kind === k.v ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {k.label}
@@ -71,7 +71,7 @@ export default function GiftPage() {
             type="button"
             onClick={() => setRecipient(r)}
             className={`flex flex-col items-center gap-1 rounded-2xl border-2 py-3 ${
-              recipient === r ? 'border-wine-500 bg-wine-50' : 'border-gray-100 bg-white'
+              recipient === r ? 'border-wine-500 bg-wine-50' : 'border-line bg-surface'
             }`}
           >
             <span className="text-2xl">{RECIPIENT_EMOJI[r]}</span>
@@ -87,7 +87,7 @@ export default function GiftPage() {
             type="button"
             onClick={() => setBudget(b)}
             className={`rounded-xl py-2 text-xs font-medium ${
-              budget === b ? 'bg-wine-600 text-white' : 'bg-gray-100 text-gray-500'
+              budget === b ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >
             {b / 10000}만원
