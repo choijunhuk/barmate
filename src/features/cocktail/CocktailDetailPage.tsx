@@ -89,7 +89,7 @@ export default function CocktailDetailPage() {
 
   return (
     <div className="p-4">
-      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-white p-5">
+      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
             {TECHNIQUE_ICON[cocktail.technique]} {TECHNIQUE_LABEL[cocktail.technique]}

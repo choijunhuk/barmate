@@ -41,7 +41,7 @@ export default function SharePage() {
 
   return (
     <div className="p-4">
-      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-white p-5 text-center">
+      <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5 text-center">
         <span className="text-3xl">🍷</span>
         <h1 className="mt-2 text-lg font-bold">친구의 와인 취향</h1>
         <div className="mx-auto mt-4 max-w-xs space-y-2 text-left">

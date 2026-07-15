@@ -191,6 +191,10 @@ export const localProvider: DataProvider = {
   async listRestockAlerts() {
     return load<RestockAlert[]>(KEYS.restock, [])
   },
+
+  async listBeverageImages() {
+    return [] as import("../../types").BeverageImage[] // 로컬 모드: 절차적 아트만 사용
+  },
   async addRestockAlert(spiritId, channel) {
     const alerts = load<RestockAlert[]>(KEYS.restock, [])
     const created: RestockAlert = {
