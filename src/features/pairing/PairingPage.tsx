@@ -7,7 +7,7 @@ import WineCard from '../../components/ui/WineCard'
 import { Empty, Loading } from '../../components/ui/states'
 import { useWineStore } from '../../stores/useWineStore'
 
-export const QUICK_FOODS = ['치킨', '피자', '족발', '마라탕'] as const
+export { QUICK_FOODS } from './constants'
 
 export default function PairingPage() {
   useEffect(() => { track('pairing_view') }, [])

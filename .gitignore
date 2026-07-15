@@ -25,3 +25,7 @@ dist-ssr
 
 # OMC 세션 상태 (로컬 전용)
 .omc/
+
+# Playwright
+test-results/
+playwright-report/

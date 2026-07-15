@@ -11,7 +11,7 @@ import { useBarStore } from '../../stores/useBarStore'
 import { matchAll } from '../../lib/canMake'
 import { beverageUrl, searchBeverages } from '../../lib/search'
 import type { ActiveDeal } from '../../lib/data/types'
-import { QUICK_FOODS } from '../pairing/PairingPage'
+import { QUICK_FOODS } from '../pairing/constants'
 
 const QUICK_EMOJI: Record<string, string> = {
   치킨: '🍗',
