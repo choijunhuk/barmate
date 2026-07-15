@@ -62,9 +62,34 @@ async function searchCommons(query: string): Promise<CommonsImage | null> {
   return null
 }
 
+// 호출자 검증: cron 서비스 토큰(CRON_SECRET) 또는 admin_users 멤버만 허용
+async function isAuthorized(req: Request): Promise<boolean> {
+  const cronSecret = Deno.env.get('CRON_SECRET')
+  if (cronSecret && req.headers.get('x-cron-secret') === cronSecret) return true
+  const auth = req.headers.get('Authorization')
+  if (!auth) return false
+  const anon = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_ANON_KEY')!,
+    { global: { headers: { Authorization: auth } } },
+  )
+  const { data: user } = await anon.auth.getUser()
+  if (!user.user) return false
+  const { data: admin } = await supabase
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', user.user.id)
+    .maybeSingle()
+  return Boolean(admin)
+}
+
 Deno.serve(async (req) => {
-  // 어드민 또는 cron 전용 — anon 호출 차단은 verify_jwt + 아래 role 체크
-  const limit = Number(new URL(req.url).searchParams.get('limit') ?? '10')
+  // 어드민(admin_users) 또는 cron 전용 — 쓰기 전 명시적 인가 확인
+  if (!(await isAuthorized(req))) {
+    return Response.json({ error: 'forbidden' }, { status: 403 })
+  }
+  const parsed = Number(new URL(req.url).searchParams.get('limit'))
+  const limit = Math.min(50, Math.max(1, Number.isFinite(parsed) && parsed > 0 ? parsed : 10))
 
   // 이미지 없는 와인/스피릿부터
   const { data: wines } = await supabase

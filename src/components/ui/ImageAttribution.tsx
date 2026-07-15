@@ -26,22 +26,36 @@ export function useBeverageImage(ref: BeverageRef | null): BeverageImage | null 
   return img
 }
 
+// http(s) URL만 허용 — javascript:/data: 등 스킴 주입(저장형 XSS) 차단
+function safeHttpUrl(url: string | null): string | null {
+  if (!url) return null
+  try {
+    const u = new URL(url)
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null
+  } catch {
+    return null
+  }
+}
+
 // 오픈 라이선스 이미지 출처 표기 — 법적 의무. 이미지가 있을 때만 렌더.
 export default function ImageAttribution({ image }: { image: BeverageImage | null }) {
   if (!image || image.source === 'illustration') return null
+  const author = image.author ?? 'Unknown'
+  const sourceUrl = safeHttpUrl(image.source_page_url)
+  const licenseUrl = safeHttpUrl(image.license_url)
   return (
     <p className="mt-1 text-[10px] text-faint">
       사진:{' '}
-      {image.source_page_url ? (
-        <a href={image.source_page_url} target="_blank" rel="noreferrer" className="underline">
-          {image.author ?? 'Unknown'}
+      {sourceUrl ? (
+        <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline">
+          {author}
         </a>
       ) : (
-        (image.author ?? 'Unknown')
+        author
       )}{' '}
       ·{' '}
-      {image.license_url ? (
-        <a href={image.license_url} target="_blank" rel="noreferrer" className="underline">
+      {licenseUrl ? (
+        <a href={licenseUrl} target="_blank" rel="noreferrer" className="underline">
           {image.license}
         </a>
       ) : (
