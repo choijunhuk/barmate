@@ -11,7 +11,13 @@ const supabase = createClient(
 )
 
 // 재사용 허용 CC 라이선스만 통과 (NonCommercial/NoDerivatives 등은 제외)
+// 주의: 접두 정규식만으론 "CC BY-NC 4.0"이 "cc by" 접두에 걸려 통과함 → NC/ND 명시 차단 병행
 const ALLOWED_LICENSE = /^(cc0|cc[- ]by([- ]sa)?|public domain)/i
+const FORBIDDEN_LICENSE = /\b(nc|nd)\b|noncommercial|non-commercial|noderiv/i
+
+function isAllowedLicense(license: string): boolean {
+  return ALLOWED_LICENSE.test(license) && !FORBIDDEN_LICENSE.test(license)
+}
 
 interface CommonsImage {
   url: string
@@ -49,7 +55,7 @@ async function searchCommons(query: string): Promise<CommonsImage | null> {
     if (!info) continue
     const meta = info.extmetadata as Record<string, { value: string }> | undefined
     const license = meta?.LicenseShortName?.value ?? meta?.License?.value ?? ''
-    if (!ALLOWED_LICENSE.test(license)) continue // 허용 라이선스만
+    if (!isAllowedLicense(license)) continue // 허용 라이선스만
     return {
       url: info.url as string,
       thumb: (info.thumburl as string) ?? (info.url as string),
@@ -119,7 +125,7 @@ async function searchWikidataP18(query: string): Promise<CommonsImage | null> {
       if (!info) continue
       const meta = info.extmetadata as Record<string, { value: string }> | undefined
       const license = meta?.LicenseShortName?.value ?? meta?.License?.value ?? ''
-      if (!ALLOWED_LICENSE.test(license)) continue
+      if (!isAllowedLicense(license)) continue
       return {
         url: info.url as string,
         thumb: (info.thumburl as string) ?? (info.url as string),
