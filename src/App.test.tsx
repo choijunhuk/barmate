@@ -28,4 +28,13 @@ describe('route shell', () => {
     expect(screen.getAllByText('홈').length).toBeGreaterThan(0)
     unmount()
   })
+
+  it('알 수 없는 URL은 404 안내 (빈 화면 금지)', async () => {
+    render(
+      <MemoryRouter initialEntries={['/no-such-page']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByText('페이지를 찾을 수 없어요')).toBeInTheDocument()
+  })
 })

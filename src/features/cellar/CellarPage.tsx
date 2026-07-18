@@ -5,7 +5,7 @@ import { data } from '../../lib/data'
 import { compressImage, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
 import { spiritMonthsLeft } from '../../lib/spirit'
 import { useBarStore } from '../../stores/useBarStore'
-import { Empty, Loading } from '../../components/ui/states'
+import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useWineStore } from '../../stores/useWineStore'
 import { useProfileStore } from '../../stores/useProfileStore'
@@ -27,6 +27,7 @@ export default function CellarPage() {
 
 function CellarList() {
   const [entries, setEntries] = useState<CellarEntry[] | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [params, setParams] = useSearchParams()
   const addWineId = params.get('add')
   const [showForm, setShowForm] = useState(Boolean(addWineId))
@@ -34,7 +35,14 @@ function CellarList() {
   const { spirits, cocktails, load: loadBar } = useBarStore()
   const { profile, save: saveProfile, load: loadProfile } = useProfileStore()
 
-  const refresh = useCallback(() => data.listCellarEntries().then(setEntries), [])
+  const refresh = useCallback(
+    () =>
+      data
+        .listCellarEntries()
+        .then(setEntries)
+        .catch((e) => setLoadError(e instanceof Error ? e.message : '기록을 불러오지 못했어요')),
+    [],
+  )
 
   useEffect(() => {
     void loadWines()
@@ -65,6 +73,16 @@ function CellarList() {
     await refresh()
   }
 
+  if (!entries && loadError)
+    return (
+      <ErrorState
+        message={loadError}
+        onRetry={() => {
+          setLoadError(null)
+          void refresh()
+        }}
+      />
+    )
   if (!entries) return <Loading />
 
   return (

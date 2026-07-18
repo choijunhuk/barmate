@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import type { RecipeUnit } from '../../types'
 import { buildShoppingList, matchCocktail, scaleAmount } from '../../lib/canMake'
 import { formatKrw } from '../../components/ui/WineCard'
-import { ErrorState, Loading } from '../../components/ui/states'
+import { DetailSkeleton, ErrorState } from '../../components/ui/states'
+import { DetailHeader } from '../../components/ui/DetailHeader'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { TECHNIQUE_ICON, TECHNIQUE_LABEL } from './CocktailCard'
@@ -84,11 +85,12 @@ export default function CocktailDetailPage() {
     [pairings, id],
   )
 
-  if (!bar.loaded) return <Loading />
+  if (!bar.loaded) return <DetailSkeleton />
   if (!cocktail) return <ErrorState message="칵테일을 찾을 수 없어요" />
 
   return (
     <div className="p-4">
+      <DetailHeader fallback="/cocktails" />
       <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
@@ -104,7 +106,7 @@ export default function CocktailDetailPage() {
             난이도 {'★'.repeat(cocktail.difficulty)}
           </span>
         </div>
-        <h1 className="mt-2 text-xl font-bold">{cocktail.name_ko}</h1>
+        <h1 className="font-display mt-2 text-xl font-semibold">{cocktail.name_ko}</h1>
         <p className="text-sm text-faint">{cocktail.name_en}</p>
         <p className="mt-2 text-sm text-ink">{cocktail.description_ko}</p>
         {cocktail.story_ko && (
@@ -116,7 +118,7 @@ export default function CocktailDetailPage() {
 
       <section className="mt-5">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-sm font-bold text-ink">🧾 재료</h2>
+          <h2 className="text-base font-bold text-ink">🧾 재료</h2>
           <div className="flex items-center gap-1.5">
             {[1, 2, 4].map((n) => (
               <button
@@ -190,7 +192,7 @@ export default function CocktailDetailPage() {
       </section>
 
       <section className="mt-4 rounded-2xl bg-surface-2 p-4">
-        <h2 className="text-sm font-bold text-ink">
+        <h2 className="text-base font-bold text-ink">
           {TECHNIQUE_ICON[cocktail.technique]} 만드는 법
         </h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
@@ -248,7 +250,7 @@ export default function CocktailDetailPage() {
 
       {foods.length > 0 && (
         <section className="mt-4">
-          <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 안주</h2>
+          <h2 className="px-1 text-base font-bold text-ink">🍽️ 어울리는 안주</h2>
           <div className="mt-2 space-y-2">
             {foods.map((p) => (
               <div key={p.id} className="rounded-2xl bg-surface p-4 shadow-sm">

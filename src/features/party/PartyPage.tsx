@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import { planParty, planWelcomeCocktail } from '../../lib/party'
 import { listFoodNames } from '../../lib/pairing'
 import WineCard, { formatKrw } from '../../components/ui/WineCard'
-import { Loading } from '../../components/ui/states'
+import { ErrorState, ListSkeleton } from '../../components/ui/states'
+import { Button } from '../../components/ui/primitives'
 import { useWineStore } from '../../stores/useWineStore'
 import { useBarStore } from '../../stores/useBarStore'
 
 const BUDGETS = [50000, 100000, 150000, 300000]
 
 export default function PartyPage() {
-  const { wines, pairings, loaded, load } = useWineStore()
+  const { wines, pairings, loaded, load, retry, error } = useWineStore()
   const bar = useBarStore()
   const [people, setPeople] = useState(4)
   const [menus, setMenus] = useState<string[]>([])
@@ -36,7 +37,8 @@ export default function PartyPage() {
     [submitted, withWelcome, bar.cocktails, bar.recipes, bar.ingredients, people],
   )
 
-  if (!loaded) return <Loading />
+  if (!loaded && error) return <ErrorState message={error} onRetry={() => void retry()} />
+  if (!loaded) return <ListSkeleton />
 
   function toggleMenu(m: string) {
     setSubmitted(false)
@@ -49,7 +51,7 @@ export default function PartyPage() {
       <p className="mt-1 px-1 text-sm text-muted">인원·메뉴·예산으로 와인 코스를 짜드려요</p>
 
       <section className="mt-4 rounded-2xl bg-surface p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-ink">몇 명이서 마셔요?</h2>
+        <h2 className="text-base font-bold text-ink">몇 명이서 마셔요?</h2>
         <div className="mt-2 flex items-center gap-4">
           <button
             type="button"
@@ -78,7 +80,7 @@ export default function PartyPage() {
       </section>
 
       <section className="mt-3 rounded-2xl bg-surface p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-ink">메뉴 (복수 선택)</h2>
+        <h2 className="text-base font-bold text-ink">메뉴 (복수 선택)</h2>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {foodOptions.map((f) => (
             <button
@@ -96,7 +98,7 @@ export default function PartyPage() {
       </section>
 
       <section className="mt-3 rounded-2xl bg-surface p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-ink">총 예산</h2>
+        <h2 className="text-base font-bold text-ink">총 예산</h2>
         <div className="mt-2 grid grid-cols-4 gap-1.5">
           {BUDGETS.map((b) => (
             <button
@@ -127,14 +129,9 @@ export default function PartyPage() {
         🍸 웰컴 칵테일 포함 (도착하자마자 한 잔씩)
       </label>
 
-      <button
-        type="button"
-        onClick={() => setSubmitted(true)}
-        disabled={menus.length === 0}
-        className="mt-4 w-full rounded-2xl bg-wine-600 py-3.5 font-bold text-white disabled:opacity-40"
-      >
+      <Button size="lg" full className="mt-4" onClick={() => setSubmitted(true)} disabled={menus.length === 0}>
         {menus.length === 0 ? '메뉴를 골라주세요' : '코스 추천받기'}
-      </button>
+      </Button>
 
       {plan && !plan.ok && (
         <div className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">

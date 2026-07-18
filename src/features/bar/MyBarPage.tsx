@@ -6,7 +6,7 @@ import { cocktailsUsingIngredient, expiringItems } from '../../lib/bar'
 import { aiAvailable, scanShelf, type ShelfCandidate } from '../../lib/ai'
 import { track } from '../../lib/analytics'
 import { compressImage } from '../../lib/cellar'
-import { Empty, Loading } from '../../components/ui/states'
+import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import CellarPage from '../cellar/CellarPage'
 import CocktailCard from '../cocktail/CocktailCard'
@@ -157,7 +157,7 @@ function ShelfScan({
               type="button"
               onClick={() => void saveChecked()}
               disabled={checked.size === 0}
-              className="rounded-xl bg-wine-600 py-2 text-sm font-bold text-white disabled:opacity-40"
+              className="min-h-11 rounded-xl bg-wine-700 py-2 text-sm font-bold text-white disabled:opacity-40"
             >
               {checked.size}개 등록
             </button>
@@ -206,6 +206,7 @@ function Inventory() {
     [bar.ingredients],
   )
 
+  if (!bar.loaded && bar.error) return <ErrorState message={bar.error} onRetry={() => void bar.retry()} />
   if (!bar.loaded) return <Loading />
 
   return (
@@ -266,7 +267,7 @@ function Inventory() {
       )}
 
       <section className="mt-4">
-        <h2 className="px-1 text-sm font-bold text-ink">
+        <h2 className="px-1 text-base font-bold text-ink">
           보유 재료 {bar.inventory.length}개
         </h2>
         {bar.inventory.length === 0 ? (
@@ -297,7 +298,7 @@ function Inventory() {
                         key={a}
                         type="button"
                         onClick={() => void bar.updateItem(item.id, { amount_left: a })}
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] ${
+                        className={`min-h-8 rounded-full px-3 py-1 text-[11px] ${
                           item.amount_left === a
                             ? 'bg-wine-600 font-bold text-white'
                             : 'bg-surface-2 text-faint'

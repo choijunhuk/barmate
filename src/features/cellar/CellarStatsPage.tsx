@@ -83,7 +83,7 @@ export default function CellarStatsPage() {
           </div>
 
           <section className="mt-5 rounded-2xl bg-surface p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-ink">타입 분포</h2>
+            <h2 className="text-base font-bold text-ink">타입 분포</h2>
             <div className="mt-3 space-y-2">
               {Object.entries(stats.byType).map(([type, count]) => (
                 <div key={type} className="flex items-center gap-2 text-sm">
@@ -105,7 +105,7 @@ export default function CellarStatsPage() {
 
           {weekly.length > 0 && (
             <section className="mt-4 rounded-2xl bg-surface p-4 shadow-sm">
-              <h2 className="text-sm font-bold text-ink">주간 알코올 (추정)</h2>
+              <h2 className="text-base font-bold text-ink">주간 알코올 (추정)</h2>
               <p className="mt-0.5 text-[11px] text-faint">
                 기록 1건 = 1잔 가정 · 순수 알코올 환산 · 저위험 기준 주 {WEEKLY_LOW_RISK_GRAMS}g
               </p>
@@ -136,7 +136,7 @@ export default function CellarStatsPage() {
           )}
 
           <section className="mt-4 rounded-2xl bg-surface p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-ink">월별 기록</h2>
+            <h2 className="text-base font-bold text-ink">월별 기록</h2>
             <div className="mt-3 flex items-end gap-1.5" style={{ height: 80 }}>
               {stats.byMonth.slice(-8).map((m) => (
                 <div key={m.month} className="flex flex-1 flex-col items-center gap-1">

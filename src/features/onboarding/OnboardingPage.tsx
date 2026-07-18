@@ -8,6 +8,7 @@ export default function OnboardingPage() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Partial<Answers>>({})
   const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const save = useProfileStore((s) => s.save)
   const navigate = useNavigate()
 
@@ -21,10 +22,14 @@ export default function OnboardingPage() {
       return
     }
     setSaving(true)
+    setSaveError(null)
     try {
       await save(buildProfile(next as Answers))
       track('onboarding_complete')
       navigate('/recommend')
+    } catch {
+      // 저장 실패 시 마지막 질문에 머무름 — 같은 옵션 다시 누르면 재시도
+      setSaveError('저장에 실패했어요. 네트워크 확인 후 다시 선택해 주세요.')
     } finally {
       setSaving(false)
     }
@@ -78,6 +83,11 @@ export default function OnboardingPage() {
       </div>
 
       {saving && <p className="mt-6 text-center text-sm text-faint">저장 중…</p>}
+      {saveError && (
+        <p className="mt-6 text-center text-sm font-medium text-wine-600" role="alert">
+          {saveError}
+        </p>
+      )}
     </div>
   )
 }

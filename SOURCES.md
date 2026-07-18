@@ -10,6 +10,7 @@ BarMate는 **저작권·이용약관 위반 소지가 있는 크롤링을 하지
 | 소스 | 라이선스 | 근거 | 표기 의무 |
 |---|---|---|---|
 | **Wikimedia Commons** | CC0 / CC BY / CC BY-SA / Public Domain | [Commons 재사용 지침](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia). 공개 MediaWiki API 사용. NonCommercial/NoDerivatives 라이선스는 코드에서 필터로 제외. | 저작자 + 라이선스 + 원본 페이지 링크 (`beverage_images` 테이블 + 상세 페이지 출처 컴포넌트) |
+| **Wikidata P18 폴백** | 메타데이터 CC0, 이미지는 Commons 개별 라이선스 | Commons 직접 검색 실패 시 [Wikidata 공개 API](https://www.wikidata.org/w/api.php)로 엔티티→P18 파일명만 조회. 실제 파일·라이선스 검증은 Commons 경로와 동일(`ALLOWED_LICENSE` 게이트). 저장 시 source='wikimedia'. | 동일 |
 | **Open Food Facts** (스텁) | 데이터 ODbL, 이미지 CC BY-SA | [OFF 재사용](https://world.openfoodfacts.org/terms-of-use). 어댑터 스텁만 두고 라이선스 검증 로직 확정 후 활성화 예정 | 동일 |
 
 **수집 규칙(코드로 강제):**
@@ -42,6 +43,7 @@ BarMate는 **저작권·이용약관 위반 소지가 있는 크롤링을 하지
 |---|---|---|
 | **manual-curation** | ✅ 활성 | 어드민이 매장 방문·공식 앱에서 확인해 직접 입력(`price_quote_queue`). 자동 수집 아님 → 저작권/약관 이슈 없음. **초기 유일한 활성 소스.** |
 | **dailyshot** | ⛔ 비활성 스텁 | 국내 주류 커머스는 공개 시세 API가 없고, 상품 페이지 스크래핑은 이용약관·저작권 위반 소지. 공식 제휴 API 확보 전까지 `enabled=false`, 실행 시 예외. |
+| **kcpi-chamgagyeok** | 🔶 준비 스텁 | 한국소비자원 참가격 [공공데이터포털 오픈 API](https://www.data.go.kr/data/3043385/openapi.do) — 무료·합법, 출처표기 의무. 서비스키(`KCPI_SERVICE_KEY`)와 주류 품목 매핑(`kcpi_item_map`) 확보 후 활성화. |
 
 **안전장치(코드로 강제):**
 - 반영 전 `isSane()` 검증(1,000~5,000,000원, 참조·채널 필수). 실패분은 반영하지 않음.

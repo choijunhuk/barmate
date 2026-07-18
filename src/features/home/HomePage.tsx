@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import type { CellarEntry } from '../../types'
 import { data } from '../../lib/data'
 import { openDaysLeft } from '../../lib/cellar'
@@ -49,10 +49,13 @@ export default function HomePage() {
       </header>
 
       <GlobalSearch />
+      {/* 풀폭 배너는 긴급(오픈타이머)·특가 2개까지 — 나머지는 2열로 강등해 첫 화면 위계 유지 */}
       <DealBanner />
       <OpenTimerBanner />
-      <MoodBanner />
-      <CanMakeWidget />
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <MoodBanner />
+        <CanMakeWidget />
+      </div>
 
       {!profile?.onboarding_completed && (
         <Link
@@ -67,7 +70,9 @@ export default function HomePage() {
       )}
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-ink">🛵 배달음식엔 이 와인</h2>
+        <h2 className="px-1 text-base font-bold text-ink">
+          <span aria-hidden="true">🛵</span> 배달음식엔 이 와인
+        </h2>
         <div className="mt-2 grid grid-cols-4 gap-2">
           {QUICK_FOODS.map((f) => (
             <Link
@@ -75,7 +80,7 @@ export default function HomePage() {
               to={`/pairing?q=${encodeURIComponent(f)}`}
               className="flex flex-col items-center gap-1 rounded-2xl bg-surface py-3 shadow-sm"
             >
-              <span className="text-2xl">{QUICK_EMOJI[f]}</span>
+              <span aria-hidden="true" className="text-2xl">{QUICK_EMOJI[f]}</span>
               <span className="text-xs font-medium">{f}</span>
             </Link>
           ))}
@@ -84,22 +89,22 @@ export default function HomePage() {
 
       <section className="mt-5 grid grid-cols-2 gap-3">
         <Link to="/recommend" className="rounded-2xl bg-surface p-4 shadow-sm">
-          <span className="text-2xl">🍷</span>
+          <span aria-hidden="true" className="text-2xl">🍷</span>
           <p className="mt-1 font-semibold">맞춤 추천</p>
           <p className="text-xs text-faint">예산별 가성비 와인</p>
         </Link>
         <Link to="/party" className="rounded-2xl bg-surface p-4 shadow-sm">
-          <span className="text-2xl">🎉</span>
+          <span aria-hidden="true" className="text-2xl">🎉</span>
           <p className="mt-1 font-semibold">홈파티 모드</p>
           <p className="text-xs text-faint">인원·메뉴·예산으로 코스</p>
         </Link>
         <Link to="/gift" className="rounded-2xl bg-surface p-4 shadow-sm">
-          <span className="text-2xl">🎁</span>
+          <span aria-hidden="true" className="text-2xl">🎁</span>
           <p className="mt-1 font-semibold">선물 고르기</p>
           <p className="text-xs text-faint">실패 없는 안전 추천</p>
         </Link>
         <Link to="/guide" className="rounded-2xl bg-surface p-4 shadow-sm">
-          <span className="text-2xl">📖</span>
+          <span aria-hidden="true" className="text-2xl">📖</span>
           <p className="mt-1 font-semibold">와인 입문</p>
           <p className="text-xs text-faint">용어사전 · 로드맵</p>
         </Link>
@@ -107,11 +112,11 @@ export default function HomePage() {
 
       <section className="mt-5 grid grid-cols-2 gap-3">
         <Link to="/scan" className="rounded-2xl border border-dashed border-wine-300 p-4">
-          <span className="text-2xl">📷</span>
+          <span aria-hidden="true" className="text-2xl">📷</span>
           <p className="mt-1 text-sm font-semibold">라벨 스캔</p>
         </Link>
         <Link to="/chat" className="rounded-2xl border border-dashed border-wine-300 p-4">
-          <span className="text-2xl">💬</span>
+          <span aria-hidden="true" className="text-2xl">💬</span>
           <p className="mt-1 text-sm font-semibold">AI 소믈리에</p>
         </Link>
       </section>
@@ -125,11 +130,13 @@ export default function HomePage() {
   )
 }
 
-// 통합 검색 — 와인·스피릿·칵테일
+// 통합 검색 — 와인·스피릿·칵테일. 키보드 ↑↓/Enter 이동, 클리어, 결과 없음 상태
 function GlobalSearch() {
   const { wines, load } = useWineStore()
   const bar = useBarStore()
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const [cursor, setCursor] = useState(-1)
 
   useEffect(() => {
     void load()
@@ -141,27 +148,73 @@ function GlobalSearch() {
     [q, wines, bar.spirits, bar.cocktails],
   )
 
+  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (hits.length === 0) return
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setCursor((c) => (c + 1) % hits.length)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setCursor((c) => (c <= 0 ? hits.length - 1 : c - 1))
+    } else if (e.key === 'Enter' && cursor >= 0) {
+      e.preventDefault()
+      navigate(beverageUrl(hits[cursor]))
+    } else if (e.key === 'Escape') {
+      setQ('')
+      setCursor(-1)
+    }
+  }
+
   return (
     <div className="mt-4">
-      <input
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="🔍 와인·위스키·칵테일 통합 검색"
-        className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
-      />
+      <div className="relative">
+        <input
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value)
+            setCursor(-1)
+          }}
+          onKeyDown={onKeyDown}
+          role="combobox"
+          aria-expanded={hits.length > 0}
+          aria-label="와인·위스키·칵테일 통합 검색"
+          placeholder="🔍 와인·위스키·칵테일 통합 검색"
+          className="w-full rounded-2xl border border-line bg-surface px-4 py-3 pr-10 text-sm outline-none focus:border-wine-400"
+        />
+        {q && (
+          <button
+            type="button"
+            aria-label="검색어 지우기"
+            onClick={() => {
+              setQ('')
+              setCursor(-1)
+            }}
+            className="absolute top-1/2 right-1 grid h-11 w-11 -translate-y-1/2 place-items-center text-faint hover:text-ink"
+          >
+            ✕
+          </button>
+        )}
+      </div>
       {hits.length > 0 && (
         <div className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
-          {hits.map((h) => (
+          {hits.map((h, i) => (
             <Link
               key={`${h.kind}-${h.id}`}
               to={beverageUrl(h)}
-              className="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50"
+              className={`flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50 ${
+                i === cursor ? 'bg-wine-50' : ''
+              }`}
             >
               <span className="min-w-0 truncate">{h.name_ko}</span>
               <span className="shrink-0 text-[10px] text-faint">{h.sub}</span>
             </Link>
           ))}
         </div>
+      )}
+      {q.trim() !== '' && hits.length === 0 && (
+        <p className="mt-1 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
+          "{q}" 검색 결과가 없어요 — 라벨 스캔으로 찾아보세요 📷
+        </p>
       )}
     </div>
   )
@@ -205,7 +258,11 @@ function OpenTimerBanner() {
 
   useEffect(() => {
     void load()
-    void data.listCellarEntries().then(setEntries)
+    // 배너는 부가 기능 — 로드 실패 시 조용히 미표시 (unhandled rejection 방지)
+    void data
+      .listCellarEntries()
+      .then(setEntries)
+      .catch(() => {})
   }, [load])
 
   const urgent = useMemo(() => {
@@ -236,15 +293,11 @@ function OpenTimerBanner() {
 function MoodBanner() {
   const mood = getMoodRecommendation(new Date())
   return (
-    <Link
-      to="/recommend"
-      className="mt-4 block rounded-2xl border border-wine-100 bg-wine-50 p-4"
-    >
+    <Link to="/recommend" className="block h-full rounded-2xl border border-wine-100 bg-wine-50 p-4">
       <p className="text-sm font-bold text-wine-800">
-        {mood.emoji} {mood.title}
+        <span aria-hidden="true">{mood.emoji}</span> {mood.title}
       </p>
       <p className="mt-0.5 text-xs text-wine-600">{mood.subtitle}</p>
-      <p className="mt-0.5 text-xs text-amber-700">🥃 {mood.barNote}</p>
     </Link>
   )
 }
@@ -267,22 +320,21 @@ function CanMakeWidget() {
   if (readyCount === null) return null
 
   return (
-    <Link to="/bar" className="mt-4 block rounded-2xl bg-gray-900 p-4 text-white">
+    <Link to="/bar" className="block h-full rounded-2xl bg-wine-950 p-4 text-white">
       {bar.inventory.length === 0 ? (
         <>
-          <p className="text-sm font-bold">🍸 홈바 시작하기</p>
-          <p className="mt-0.5 text-xs text-faint">
-            갖고 있는 술·믹서 2개만 등록하면 만들 수 있는 칵테일을 알려드려요
+          <p className="text-sm font-bold">
+            <span aria-hidden="true">🍸</span> 홈바 시작하기
           </p>
+          <p className="mt-0.5 text-xs text-wine-200">재료 2개만 등록해 보세요</p>
         </>
       ) : (
         <>
           <p className="text-sm font-bold">
-            🍸 지금 만들 수 있는 칵테일 <span className="text-amber-300">{readyCount}개</span>
+            <span aria-hidden="true">🍸</span> 만들 수 있는 칵테일{' '}
+            <span className="text-copper-300">{readyCount}개</span>
           </p>
-          <p className="mt-0.5 text-xs text-faint">
-            보유 재료 {bar.inventory.length}개 기준 · 내 바에서 확인 →
-          </p>
+          <p className="mt-0.5 text-xs text-wine-200">재료 {bar.inventory.length}개 기준 →</p>
         </>
       )}
     </Link>

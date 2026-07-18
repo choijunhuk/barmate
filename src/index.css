@@ -167,3 +167,9 @@ body {
     & .text-pink-700 { color: var(--color-cat-rose); }
   }
 }
+
+/* 키보드 포커스 링 — 마우스 클릭엔 안 뜨고 키보드 탐색에만 표시 (전역 접근성) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-wine-500);
+  outline-offset: 2px;
+}

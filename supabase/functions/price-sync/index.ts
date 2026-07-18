@@ -6,13 +6,14 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import type { PriceAdapter, PriceQuote } from './adapters/types.ts'
 import { manualAdapter } from './adapters/manual.ts'
 import { dailyshotAdapter } from './adapters/dailyshot.ts'
+import { kcpiAdapter } from './adapters/kcpi.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
   Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
 )
 
-const ADAPTERS: PriceAdapter[] = [manualAdapter, dailyshotAdapter]
+const ADAPTERS: PriceAdapter[] = [manualAdapter, dailyshotAdapter, kcpiAdapter]
 
 // 시세 정합성 검증 — 음수/0/비현실적 값은 파싱 오류로 간주해 거부
 function isSane(q: PriceQuote): boolean {
