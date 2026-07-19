@@ -73,7 +73,7 @@ export default function SharePage() {
             </p>
           </div>
           <section className="mt-5">
-            <h2 className="px-1 text-sm font-bold text-ink">🤝 둘 다 좋아할 와인</h2>
+            <h2 className="px-1 text-base font-bold text-ink">🤝 둘 다 좋아할 와인</h2>
             <div className="mt-2 space-y-3">
               {match.both.map((w) => (
                 <WineCard key={w.id} wine={w} />

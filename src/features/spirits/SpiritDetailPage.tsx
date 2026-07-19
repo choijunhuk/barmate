@@ -6,7 +6,9 @@ import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
 import { buyIndicator, highballRecipes, serveSuggestions, SERVE_LABEL } from '../../lib/spirit'
 import { latestFreshness } from '../../lib/freshness'
 import { formatKrw } from '../../components/ui/WineCard'
-import { Empty, ErrorState, Loading } from '../../components/ui/states'
+import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
+import { DetailHeader } from '../../components/ui/DetailHeader'
+import { Button } from '../../components/ui/primitives'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { SPIRIT_CATEGORY_LABEL } from './SpiritsPage'
@@ -28,7 +30,7 @@ function Sparkline({ points }: { points: { date: string; price: number }[] }) {
     .join(' ')
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-20 w-full" role="img" aria-label="6개월 가격 추이">
-      <path d={path} fill="none" stroke="#b52f50" strokeWidth="2" strokeLinecap="round" />
+      <path d={path} fill="none" stroke="var(--color-wine-500)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }
@@ -57,7 +59,7 @@ export default function SpiritDetailPage() {
   const foods = useMemo(() => pairings.filter((p) => p.spirit_id === id).slice(0, 5), [pairings, id])
   const soldOutSomewhere = inventory.some((iv) => !iv.in_stock)
 
-  if (!bar.loaded) return <Loading />
+  if (!bar.loaded) return <DetailSkeleton />
   if (!spirit) return <ErrorState message="스피릿을 찾을 수 없어요" />
 
   async function setRestockAlert() {
@@ -68,12 +70,13 @@ export default function SpiritDetailPage() {
 
   return (
     <div className="p-4">
+      <DetailHeader fallback="/spirits" />
       <div className="rounded-3xl bg-gradient-to-b from-amber-50 to-surface p-5">
         <span className="rounded-full bg-surface px-2.5 py-1 text-[11px] shadow-sm">
           {SPIRIT_CATEGORY_LABEL[spirit.category]}
           {spirit.subcategory && ` · ${spirit.subcategory.replace('_', ' ')}`}
         </span>
-        <h1 className="mt-2 text-xl font-bold">{spirit.name_ko}</h1>
+        <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
         <p className="text-sm text-faint">{spirit.name_en}</p>
         <p className="mt-1 text-xs text-muted">
           {spirit.country} {spirit.region} · {spirit.abv}% · 오픈 후 {spirit.open_shelf_life_months}개월 이내 권장
@@ -107,7 +110,7 @@ export default function SpiritDetailPage() {
       </div>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-ink">🥃 이 병 어떻게 마실까</h2>
+        <h2 className="px-1 text-base font-bold text-ink">🥃 이 병 어떻게 마실까</h2>
         <div className="mt-2 space-y-2">
           {serveSuggestions(spirit).map(({ style, reason }) => (
             <div key={style} className="rounded-2xl bg-surface p-4 shadow-sm">
@@ -132,7 +135,7 @@ export default function SpiritDetailPage() {
 
       <section className="mt-5">
         <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-bold text-ink">💰 시세 & 살 때 지표</h2>
+          <h2 className="text-base font-bold text-ink">💰 시세 & 살 때 지표</h2>
         </div>
         {indicator && (
           <div
@@ -193,23 +196,18 @@ export default function SpiritDetailPage() {
         )}
         <p className="mt-1 text-center text-[11px] text-faint">시세는 참고용이며 매장별로 다를 수 있어요</p>
 
-        <button
-          type="button"
-          onClick={setRestockAlert}
-          disabled={alertSet}
-          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-line disabled:text-faint"
-        >
+        <Button variant="secondary" full className="mt-2" onClick={setRestockAlert} disabled={alertSet}>
           {alertSet
             ? '✅ 입고 알림 설정됨'
             : soldOutSomewhere
               ? '🔔 품절 매장 입고되면 알림받기'
               : '🔔 재입고·입고 알림받기'}
-        </button>
+        </Button>
       </section>
 
       {foods.length > 0 && (
         <section className="mt-5">
-          <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 안주</h2>
+          <h2 className="px-1 text-base font-bold text-ink">🍽️ 어울리는 안주</h2>
           <div className="mt-2 space-y-2">
             {foods.map((p) => (
               <div key={p.id} className="rounded-2xl bg-surface p-4 shadow-sm">

@@ -82,6 +82,27 @@ export function ListSkeleton({ count = 4 }: { count?: number }) {
   )
 }
 
+// 상세 페이지 히어로 스켈레톤 — 중앙 스피너 대신 레이아웃 모양 유지(점프 제거)
+export function DetailSkeleton() {
+  return (
+    <div className="p-4">
+      <div className="rounded-3xl bg-surface-2 p-5">
+        <div className="flex gap-4">
+          <Skeleton className="h-24 w-24 shrink-0 rounded-2xl" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Skeleton className="h-5 w-16" />
+            <Skeleton className="h-6 w-2/3" />
+            <Skeleton className="h-4 w-1/3" />
+          </div>
+        </div>
+        <Skeleton className="mt-4 h-3 w-full" />
+        <Skeleton className="mt-2 h-3 w-5/6" />
+      </div>
+      <ListSkeleton count={2} />
+    </div>
+  )
+}
+
 // 통일된 병 실루엣 라인워크 (빈/에러 공용)
 function BottleMark({ tone = 'var(--color-faint)' }: { tone?: string }) {
   return (

@@ -11,7 +11,13 @@ const supabase = createClient(
 )
 
 // 재사용 허용 CC 라이선스만 통과 (NonCommercial/NoDerivatives 등은 제외)
+// 주의: 접두 정규식만으론 "CC BY-NC 4.0"이 "cc by" 접두에 걸려 통과함 → NC/ND 명시 차단 병행
 const ALLOWED_LICENSE = /^(cc0|cc[- ]by([- ]sa)?|public domain)/i
+const FORBIDDEN_LICENSE = /\b(nc|nd)\b|noncommercial|non-commercial|noderiv/i
+
+function isAllowedLicense(license: string): boolean {
+  return ALLOWED_LICENSE.test(license) && !FORBIDDEN_LICENSE.test(license)
+}
 
 interface CommonsImage {
   url: string
@@ -49,7 +55,7 @@ async function searchCommons(query: string): Promise<CommonsImage | null> {
     if (!info) continue
     const meta = info.extmetadata as Record<string, { value: string }> | undefined
     const license = meta?.LicenseShortName?.value ?? meta?.License?.value ?? ''
-    if (!ALLOWED_LICENSE.test(license)) continue // 허용 라이선스만
+    if (!isAllowedLicense(license)) continue // 허용 라이선스만
     return {
       url: info.url as string,
       thumb: (info.thumburl as string) ?? (info.url as string),
@@ -57,6 +63,77 @@ async function searchCommons(query: string): Promise<CommonsImage | null> {
       licenseUrl: meta?.LicenseUrl?.value ?? '',
       author: (meta?.Artist?.value ?? '').replace(/<[^>]+>/g, '').trim() || 'Unknown',
       pageUrl: (info.descriptionurl as string) ?? '',
+    }
+  }
+  return null
+}
+
+// Wikidata P18 폴백 — Commons 직접 검색 실패 시 엔티티 검색 → P18(이미지) 파일명 →
+// Commons 파일 메타로 라이선스 검증(동일 ALLOWED_LICENSE 게이트). Wikidata 자체는 CC0.
+async function searchWikidataP18(query: string): Promise<CommonsImage | null> {
+  const entityUrl =
+    'https://www.wikidata.org/w/api.php?' +
+    new URLSearchParams({
+      action: 'wbsearchentities',
+      search: query,
+      language: 'en',
+      type: 'item',
+      limit: '3',
+      format: 'json',
+      origin: '*',
+    })
+  const res = await fetch(entityUrl, { headers: { 'User-Agent': 'BarMate/1.0 (image-sync)' } })
+  if (!res.ok) return null
+  const json = await res.json()
+  const ids: string[] = (json.search ?? []).map((s: { id: string }) => s.id)
+
+  for (const id of ids) {
+    const claimRes = await fetch(
+      `https://www.wikidata.org/w/api.php?` +
+        new URLSearchParams({
+          action: 'wbgetclaims',
+          entity: id,
+          property: 'P18',
+          format: 'json',
+          origin: '*',
+        }),
+      { headers: { 'User-Agent': 'BarMate/1.0 (image-sync)' } },
+    )
+    if (!claimRes.ok) continue
+    const claims = await claimRes.json()
+    const file = claims.claims?.P18?.[0]?.mainsnak?.datavalue?.value as string | undefined
+    if (!file) continue
+    // Commons 파일 메타에서 라이선스 확인 — 허용 라이선스만 통과 (Commons 경로와 동일 기준)
+    const infoUrl =
+      'https://commons.wikimedia.org/w/api.php?' +
+      new URLSearchParams({
+        action: 'query',
+        titles: `File:${file}`,
+        prop: 'imageinfo',
+        iiprop: 'url|extmetadata',
+        iiurlwidth: '400',
+        format: 'json',
+        origin: '*',
+      })
+    const infoRes = await fetch(infoUrl, { headers: { 'User-Agent': 'BarMate/1.0 (image-sync)' } })
+    if (!infoRes.ok) continue
+    const infoJson = await infoRes.json()
+    const pages = infoJson.query?.pages
+    if (!pages) continue
+    for (const page of Object.values(pages) as Record<string, unknown>[]) {
+      const info = (page.imageinfo as Record<string, unknown>[] | undefined)?.[0]
+      if (!info) continue
+      const meta = info.extmetadata as Record<string, { value: string }> | undefined
+      const license = meta?.LicenseShortName?.value ?? meta?.License?.value ?? ''
+      if (!isAllowedLicense(license)) continue
+      return {
+        url: info.url as string,
+        thumb: (info.thumburl as string) ?? (info.url as string),
+        license,
+        licenseUrl: meta?.LicenseUrl?.value ?? '',
+        author: (meta?.Artist?.value ?? '').replace(/<[^>]+>/g, '').trim() || 'Unknown',
+        pageUrl: (info.descriptionurl as string) ?? '',
+      }
     }
   }
   return null
@@ -114,7 +191,9 @@ Deno.serve(async (req) => {
     if (existing && existing.length > 0) continue
 
     try {
-      const img = await searchCommons(t.q)
+      // 1차 Commons 검색 → 실패 시 Wikidata P18로 파일 발견 (동일 라이선스 게이트).
+      // 폴백이어도 실제 파일·라이선스는 Commons 것이므로 source enum은 'wikimedia' 유지.
+      const img = (await searchCommons(t.q)) ?? (await searchWikidataP18(t.q))
       if (!img) {
         skipped.push(t.id)
         continue

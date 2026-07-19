@@ -6,7 +6,9 @@ import { findFoodsForWine } from '../../lib/pairing'
 import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
 import { latestFreshness } from '../../lib/freshness'
 import { TYPE_LABEL, TYPE_COLOR, formatKrw } from '../../components/ui/WineCard'
-import { Empty, ErrorState, Loading } from '../../components/ui/states'
+import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
+import { DetailHeader } from '../../components/ui/DetailHeader'
+import { Button } from '../../components/ui/primitives'
 import Term from '../../components/ui/Term'
 import BeverageImage from '../../components/ui/BeverageImage'
 import ImageAttribution, { useBeverageImage } from '../../components/ui/ImageAttribution'
@@ -51,7 +53,7 @@ function Sparkline({ points }: { points: { date: string; price: number }[] }) {
     .join(' ')
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-16 w-full" role="img" aria-label="가격 추이">
-      <path d={path} fill="none" stroke="#b52f50" strokeWidth="2" strokeLinecap="round" />
+      <path d={path} fill="none" stroke="var(--color-wine-500)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   )
 }
@@ -86,12 +88,13 @@ export default function WineDetailPage() {
     setAlertSet(true)
   }
 
-  if (wine === undefined) return <Loading />
+  if (wine === undefined) return <DetailSkeleton />
   if (wine === null)
     return <ErrorState message="와인을 찾을 수 없어요" />
 
   return (
     <div className="p-4">
+      <DetailHeader fallback="/recommend" />
       <div className="rounded-3xl bg-gradient-to-b from-wine-50 to-surface p-5">
         <div className="flex gap-4">
           <BeverageImage
@@ -138,7 +141,7 @@ export default function WineDetailPage() {
       </div>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-ink">💰 채널별 시세</h2>
+        <h2 className="px-1 text-base font-bold text-ink">💰 채널별 시세</h2>
         {latest.length === 0 ? (
           <Empty title="아직 시세 정보가 없어요" />
         ) : (
@@ -180,18 +183,13 @@ export default function WineDetailPage() {
         <p className="mt-1 text-center text-[11px] text-faint">
           시세는 참고용이며 매장별로 다를 수 있어요
         </p>
-        <button
-          type="button"
-          onClick={setAlert}
-          disabled={alertSet}
-          className="mt-2 w-full rounded-2xl border border-wine-300 py-3 text-sm font-medium text-wine-700 disabled:border-line disabled:text-faint"
-        >
+        <Button variant="secondary" full className="mt-2" onClick={setAlert} disabled={alertSet}>
           {alertSet ? '✅ 가격 알림 설정됨' : '🔔 최저가 10% 하락 시 알림받기'}
-        </button>
+        </Button>
       </section>
 
       <section className="mt-5">
-        <h2 className="px-1 text-sm font-bold text-ink">🍽️ 어울리는 음식</h2>
+        <h2 className="px-1 text-base font-bold text-ink">🍽️ 어울리는 음식</h2>
         {foods.length === 0 ? (
           <Empty emoji="🤔" title="페어링 정보가 아직 없어요" />
         ) : (

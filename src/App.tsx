@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/ui/Layout'
 import HomePage from './features/home/HomePage'
-import { Loading } from './components/ui/states'
+import { Empty, Loading } from './components/ui/states'
 
 // 라우트 코드 스플리팅 — 홈만 eager(초기 페인트), 나머지는 진입 시 로드
 const OnboardingPage = lazy(() => import('./features/onboarding/OnboardingPage'))
@@ -54,6 +54,17 @@ function App() {
                 <Route path="/spirit/:id" element={<SpiritDetailPage />} />
                 <Route path="/design" element={<DesignPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                {/* 알 수 없는 URL — 빈 화면 대신 404. 하단 탭은 Layout이 유지 */}
+                <Route
+                  path="*"
+                  element={
+                    <Empty
+                      title="페이지를 찾을 수 없어요"
+                      hint="주소를 확인하거나 아래 탭에서 이동해 주세요"
+                      emoji="🧭"
+                    />
+                  }
+                />
               </Routes>
             </Suspense>
           }
