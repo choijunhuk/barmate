@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
 import type { CellarEntry, Cocktail, Spirit, Wine } from '../../types'
 import { data } from '../../lib/data'
-import { compressImage, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
+import { compressImage, entryDisplayName, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
 import { spiritMonthsLeft } from '../../lib/spirit'
 import { useBarStore } from '../../stores/useBarStore'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
@@ -135,8 +135,7 @@ function CellarList() {
             const wine = e.wine_id ? (wineById.get(e.wine_id) ?? null) : null
             const spirit = e.spirit_id ? (spiritById.get(e.spirit_id) ?? null) : null
             const cocktail = e.cocktail_id ? (cocktailById.get(e.cocktail_id) ?? null) : null
-            const displayName =
-              wine?.name_ko ?? spirit?.name_ko ?? cocktail?.name_ko ?? e.custom_wine_name
+            const displayName = entryDisplayName(e, wineById, spiritById, cocktailById)
             const typeLabel = wine
               ? TYPE_LABEL[wine.type]
               : spirit

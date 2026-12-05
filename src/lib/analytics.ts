@@ -12,6 +12,8 @@ export type AnalyticsEvent =
   | 'canmake_view'
   | 'scan_use'
   | 'chat_use'
+  | 'bars_view'
+  | 'bars_record_visit'
 
 interface QueuedEvent {
   event: AnalyticsEvent
