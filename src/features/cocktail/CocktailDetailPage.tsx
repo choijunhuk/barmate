@@ -252,7 +252,7 @@ export default function CocktailDetailPage() {
         to="/bars?kind=cocktail"
         className="mt-4 block rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
       >
-        🍸 바에서 마시기
+        <span aria-hidden="true">🍸</span> 바에서 마시기
       </Link>
 
       {foods.length > 0 && (

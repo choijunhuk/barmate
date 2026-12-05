@@ -24,6 +24,7 @@ type Status = 'loading' | 'ready' | 'error'
 
 const DEFAULT_RADIUS_M = 2000
 const WIDE_RADIUS_M = 5000
+const POSITION_WATCHDOG_MS = 8000
 const TABS: BarTab[] = ['recommend', ...BAR_KINDS]
 const tabLabel = (t: BarTab) => (t === 'recommend' ? '추천' : BAR_KIND_LABEL[t])
 
@@ -53,11 +54,24 @@ export default function NearbyBarsPage() {
     void loadWines()
     void loadBar()
     void data.listCellarEntries().then(setEntries, () => setEntries([]))
+  }, [loadWines, loadBar])
+
+  // 위치 프롬프트에 끝내 답이 없어도 스켈레톤에 갇히지 않게, 기본 지역으로 검색을 시작한다.
+  // 늦게라도 위치가 오면 pos를 채워 그 위치로 다시 검색한다.
+  useEffect(() => {
+    let active = true
+    const watchdog = setTimeout(() => setPosResolved(true), POSITION_WATCHDOG_MS)
     void getCurrentPosition().then((p) => {
-      setPos(p)
+      if (!active) return
+      clearTimeout(watchdog)
+      setPos((prev) => p ?? prev)
       setPosResolved(true)
     })
-  }, [loadWines, loadBar])
+    return () => {
+      active = false
+      clearTimeout(watchdog)
+    }
+  }, [])
 
   // 위치 확인 전에는 검색하지 않는다. 늦게 도착한 응답은 cleanup 플래그로 버린다.
   useEffect(() => {
@@ -142,7 +156,7 @@ export default function NearbyBarsPage() {
           지도 키가 설정되면 주변 바를 찾을 수 있어요
         </p>
         {visited.length === 0 ? (
-          <Empty title="가본 바가 아직 없어요" />
+          <Empty title={tab === 'recommend' ? '가본 바가 아직 없어요' : `가본 ${BAR_KIND_LABEL[tab]}가 아직 없어요`} />
         ) : (
           visited.map((item) => renderCard(item, true))
         )}

@@ -233,7 +233,7 @@ export default function WineDetailPage() {
           to="/bars?kind=wine"
           className="col-span-2 rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
         >
-          🍷 바에서 마시기
+          <span aria-hidden="true">🍷</span> 바에서 마시기
         </Link>
       </div>
     </div>

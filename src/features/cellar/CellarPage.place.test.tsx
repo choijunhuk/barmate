@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import CellarPage from './CellarPage'
 import { data } from '../../lib/data'
 import { searchBarsByKeyword } from '../../lib/places'
@@ -55,6 +55,10 @@ function renderPage(state?: unknown) {
   )
 }
 
+function StateProbe() {
+  return <pre data-testid="state">{JSON.stringify(useLocation().state)}</pre>
+}
+
 const CHIP = '📍 테스트 바'
 const stored = () => JSON.parse(localStorage.getItem('winemate.cellar') ?? '[]') as CellarEntry[]
 
@@ -76,6 +80,45 @@ describe('CellarPage place', () => {
     renderPage({ addPlace })
     expect(await screen.findByText(CHIP)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '기록하기' })).toBeInTheDocument()
+  })
+
+  it('does not re-apply the place after cancel and reopen', async () => {
+    const user = userEvent.setup()
+    renderPage({ addPlace })
+    expect(await screen.findByText(CHIP)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '취소' }))
+    expect(screen.queryByText(CHIP)).toBeNull()
+    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    expect(await screen.findByRole('button', { name: '기록하기' })).toBeInTheDocument()
+    expect(screen.queryByText(/📍/)).toBeNull()
+  })
+
+  it('does not re-apply the place after saving and reopening', async () => {
+    const user = userEvent.setup()
+    renderPage({ addPlace })
+    await user.type(await screen.findByPlaceholderText('목록에 없으면 직접 입력'), '하이볼')
+    await user.click(screen.getByRole('button', { name: '기록하기' }))
+    await waitFor(() => expect(stored()).toHaveLength(1))
+    await waitFor(() => expect(screen.queryByRole('button', { name: '기록하기' })).toBeNull())
+    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    await screen.findByRole('button', { name: '기록하기' })
+    // 목록의 저장된 기록 하나만 남고, 새 폼에는 칩이 없다
+    expect(screen.getAllByText(CHIP)).toHaveLength(1)
+    expect(screen.queryByRole('button', { name: '장소 지우기' })).toBeNull()
+  })
+
+  it('clears location.state once after consuming addPlace', async () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/cellar', state: { addPlace } }]}>
+        <StateProbe />
+        <Routes>
+          <Route path="/cellar/*" element={<CellarPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(await screen.findByText(CHIP)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByTestId('state').textContent).toBe('null'))
+    expect(screen.getByText(CHIP)).toBeInTheDocument() // 폼은 그대로 유지
   })
 
   it('ignores a malformed addPlace state', async () => {
@@ -148,6 +191,37 @@ describe('CellarPage place', () => {
     search.mockRejectedValueOnce(new Error('x'))
     await user.click(screen.getByRole('button', { name: '검색' }))
     expect(await screen.findByText('바를 찾지 못했어요. 다시 시도해 주세요')).toBeInTheDocument()
+  })
+
+  it('disables 검색 for a blank query and ignores an empty Enter submit', async () => {
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'test')
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    await user.click(screen.getByRole('button', { name: '바 찾기' }))
+    const submit = screen.getByRole('button', { name: '검색' })
+    expect(submit).toBeDisabled()
+    await user.type(screen.getByLabelText('바 이름 검색'), '   {Enter}')
+    expect(submit).toBeDisabled()
+    expect(search).not.toHaveBeenCalled()
+    await user.type(screen.getByLabelText('바 이름 검색'), '와인')
+    expect(submit).toBeEnabled()
+  })
+
+  it('ignores re-submits while a search is loading', async () => {
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'test')
+    let resolve!: (v: NearbyBar[]) => void
+    search.mockImplementation(() => new Promise<NearbyBar[]>((r) => (resolve = r)))
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    await user.click(screen.getByRole('button', { name: '바 찾기' }))
+    await user.type(screen.getByLabelText('바 이름 검색'), '와인{Enter}{Enter}')
+    await waitFor(() => expect(search).toHaveBeenCalledTimes(1))
+    await user.type(screen.getByLabelText('바 이름 검색'), '{Enter}')
+    expect(search).toHaveBeenCalledTimes(1)
+    resolve([found])
+    expect(await screen.findByRole('button', { name: /검색된 와인바/ })).toBeInTheDocument()
   })
 
   it('hides 바 찾기 without a Kakao key', async () => {

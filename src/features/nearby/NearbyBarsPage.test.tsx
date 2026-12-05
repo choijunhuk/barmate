@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, within, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor, within, fireEvent, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import NearbyBarsPage from './NearbyBarsPage'
 import { searchNearbyBars, toBarPlace } from '../../lib/places'
 import type { NearbyBar } from '../../lib/places'
@@ -60,11 +60,32 @@ function StateProbe() {
   return <pre data-testid="state">{JSON.stringify(useLocation().state)}</pre>
 }
 
+function LocationProbe() {
+  const loc = useLocation()
+  const navigate = useNavigate()
+  return (
+    <>
+      <pre data-testid="loc">{loc.pathname + loc.search}</pre>
+      <button type="button" onClick={() => navigate(-1)}>
+        probe-back
+      </button>
+    </>
+  )
+}
+
 function renderPage(url = '/bars') {
   return render(
     <MemoryRouter initialEntries={[url]}>
       <Routes>
-        <Route path="/bars" element={<NearbyBarsPage />} />
+        <Route
+          path="/bars"
+          element={
+            <>
+              <NearbyBarsPage />
+              <LocationProbe />
+            </>
+          }
+        />
         <Route path="/cellar" element={<StateProbe />} />
       </Routes>
     </MemoryRouter>,
@@ -149,6 +170,19 @@ describe('NearbyBarsPage', () => {
     expect(screen.queryByText('위스키바 B')).toBeNull()
   })
 
+  it('switching tabs replaces the history entry and keeps kind in the url', async () => {
+    renderPage()
+    await screen.findByText('와인바 A')
+    expect(screen.getByTestId('loc').textContent).toBe('/bars')
+    await userEvent.click(screen.getByRole('tab', { name: '위스키바' }))
+    expect(screen.getByTestId('loc').textContent).toBe('/bars?kind=whisky')
+    await userEvent.click(screen.getByRole('tab', { name: '추천' }))
+    expect(screen.getByTestId('loc').textContent).toBe('/bars')
+    // push였다면 뒤로 가기로 ?kind=whisky가 돌아온다. replace면 /bars 이전 항목이 없어 그대로다.
+    await userEvent.click(screen.getByRole('button', { name: 'probe-back' }))
+    expect(screen.getByTestId('loc').textContent).toBe('/bars')
+  })
+
   it('zero results offers 5km and searches with 5000', async () => {
     search.mockResolvedValueOnce([])
     renderPage()
@@ -225,6 +259,57 @@ describe('NearbyBarsPage', () => {
     expect(await screen.findByTestId('map')).toHaveAttribute('data-count', '3')
   })
 
+  describe('location watchdog', () => {
+    afterEach(() => vi.useRealTimers())
+
+    it('searches the default region after 8s without an answer, and still re-centers on a late position', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      let onSuccess!: (p: { coords: { latitude: number; longitude: number } }) => void
+      vi.stubGlobal('navigator', {
+        ...navigator,
+        geolocation: { getCurrentPosition: (ok: typeof onSuccess) => (onSuccess = ok) },
+      })
+      renderPage()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(7_999)
+      })
+      expect(search).not.toHaveBeenCalled()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2)
+      })
+      expect(search).toHaveBeenCalledTimes(1)
+      expect(search).toHaveBeenLastCalledWith(SEOUL_REGIONS[0], 2000)
+      await act(async () => {
+        onSuccess({ coords: { latitude: 37.1, longitude: 127.1 } })
+      })
+      expect(search).toHaveBeenCalledTimes(2)
+      expect(search).toHaveBeenLastCalledWith({ lat: 37.1, lng: 127.1 }, 2000)
+    })
+
+    it('clears the watchdog once the position resolves and on unmount', async () => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      vi.stubGlobal('navigator', {
+        ...navigator,
+        geolocation: {
+          getCurrentPosition: (ok: (p: { coords: { latitude: number; longitude: number } }) => void) =>
+            ok({ coords: { latitude: 37.2, longitude: 127.2 } }),
+        },
+      })
+      const view = renderPage()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0)
+      })
+      expect(search).toHaveBeenCalledTimes(1)
+      expect(search).toHaveBeenLastCalledWith({ lat: 37.2, lng: 127.2 }, 2000)
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(9_000)
+      })
+      expect(search).toHaveBeenCalledTimes(1)
+      view.unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    })
+  })
+
   it('clicking 여기서 마셨어요 does not track bars_record_visit', async () => {
     renderPage()
     const card = (await screen.findByText('와인바 A')).closest('[id^="bar-"]') as HTMLElement
@@ -246,6 +331,20 @@ describe('NearbyBarsPage', () => {
       renderPage('/bars?kind=cocktail')
       expect(await screen.findByRole('tab', { name: '칵테일바' })).toHaveAttribute('aria-selected', 'true')
       expect(track).not.toHaveBeenCalled()
+    })
+
+    it('kind tab with no visited bars of that kind names the kind in the empty copy', async () => {
+      renderPage('/bars?kind=whisky')
+      expect(await screen.findByText('가본 위스키바가 아직 없어요')).toBeInTheDocument()
+      expect(screen.queryByText('가본 바가 아직 없어요')).toBeNull()
+      await userEvent.click(screen.getByRole('tab', { name: '와인바' }))
+      expect(screen.getByText('가본 와인바')).toBeInTheDocument()
+    })
+
+    it('recommend tab with no visits keeps the generic empty copy', async () => {
+      setCellar([])
+      renderPage()
+      expect(await screen.findByText('가본 바가 아직 없어요')).toBeInTheDocument()
     })
 
     it('kind tab shows only that kind; recommend shows all', async () => {

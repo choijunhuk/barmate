@@ -20,11 +20,15 @@ export default function PlaceField({
   const [results, setResults] = useState<NearbyBar[]>([])
   const [status, setStatus] = useState<Status>('idle')
   const requestId = useRef(0)
+  const inFlight = useRef(false)
+  const blank = query.trim() === ''
 
   if (!value && !getKakaoKey()) return null
 
   async function search() {
+    if (blank || inFlight.current) return
     const id = ++requestId.current
+    inFlight.current = true
     setStatus('loading')
     try {
       const found = await searchBarsByKeyword(query, await getPositionIfGranted())
@@ -35,11 +39,14 @@ export default function PlaceField({
       if (id !== requestId.current) return
       setResults([])
       setStatus('error')
+    } finally {
+      if (id === requestId.current) inFlight.current = false
     }
   }
 
   function close() {
     requestId.current++
+    inFlight.current = false
     setOpen(false)
     setQuery('')
     setResults([])
@@ -90,7 +97,7 @@ export default function PlaceField({
             <button
               type="button"
               onClick={() => void search()}
-              disabled={status === 'loading'}
+              disabled={blank || status === 'loading'}
               className="rounded-xl bg-wine-600 px-3 text-sm font-bold text-white disabled:opacity-50"
             >
               검색

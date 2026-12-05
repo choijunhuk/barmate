@@ -36,7 +36,7 @@ function CellarList() {
   const location = useLocation()
   const navigate = useNavigate()
   // /bars의 '여기서 마셨어요'가 넘긴 장소. 형식이 맞을 때만 쓴다.
-  const [initialPlace] = useState<BarPlace | null>(() => {
+  const [initialPlace, setInitialPlace] = useState<BarPlace | null>(() => {
     const candidate = (location.state as { addPlace?: unknown } | null)?.addPlace
     return isBarPlace(candidate) ? candidate : null
   })
@@ -131,6 +131,7 @@ function CellarList() {
           initialPlace={initialPlace}
           onDone={async () => {
             setShowForm(false)
+            setInitialPlace(null)
             setParams({})
             const updated = await data.listCellarEntries()
             setEntries(updated)
@@ -138,6 +139,7 @@ function CellarList() {
           }}
           onCancel={() => {
             setShowForm(false)
+            setInitialPlace(null)
             setParams({})
           }}
         />

@@ -2,7 +2,7 @@
 
 ## 자동 검증 (CI + 스크립트)
 
-- [x] `npm run test` — 단위/통합 363 통과
+- [x] `npm run test` — 단위/통합 394 통과
 - [x] `npm run e2e` — Playwright 12 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1 · 주변 바 4: 키 없음 안내 / 셀러 📍 / 매장→바 / 칵테일 상세→바)
 - [x] `npm run verify:seed` — 시드 분포/FK 게이트
 - [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 107.4KB)
@@ -48,6 +48,7 @@ mock 기반 테스트로는 제공사의 실제 응답·CORS·과금 동작을 �
   - [ ] `/bars` 결과의 실제 `category_name` 문자열이 `places.test.ts` 픽스처와 맞는지 — 다르면 픽스처와 분류 규칙을 고친다
   - [ ] services 요청에 CSP 위반이 없는지 (콘솔·네트워크 확인)
   - [ ] 셀러 폼의 `바 찾기`가 동작하는지
+  - [ ] Sentry breadcrumb에 `dapi.kakao.com` 쿼리 스트링(`x`/`y` 좌표)이 없는지 (DSN 설정 시)
 
 ## 배포 아님(로컬/기본 동작)
 
