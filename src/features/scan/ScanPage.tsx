@@ -1,27 +1,28 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { aiAvailable, scanLabel, type ScanResult } from '../../lib/ai'
+import { aiAvailable, aiErrorView, scanLabel, type ScanResult } from '../../lib/ai'
+import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { compressImage } from '../../lib/cellar'
 
 export default function ScanPage() {
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<ScanResult | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<{ message: string; showSettingsLink: boolean } | null>(null)
 
   if (!aiAvailable()) {
     return (
       <div className="p-6">
         <h1 className="text-xl font-bold font-display">📷 라벨 스캔</h1>
-        <div className="mt-4 rounded-2xl bg-surface-2 p-5 text-sm leading-relaxed text-muted">
-          라벨 스캔은 <b>Supabase 백엔드 연결 시</b> 사용할 수 있어요.
-          <br />
-          <code className="text-xs">.env</code>에 <code className="text-xs">VITE_SUPABASE_URL</code>을
-          설정하고 Edge Function(<code className="text-xs">label-scan</code>)을 배포하면 활성화됩니다.
-          <br />
-          <br />
-          지금은 <Link to="/cellar" className="font-medium text-wine-600 underline">셀러 다이어리</Link>에서
-          직접 입력으로 기록할 수 있어요.
+        <div className="mt-4">
+          <AiKeyRequired
+            title="라벨 스캔"
+            description="AI 키를 등록하면 와인 라벨을 찍어 어떤 와인인지 알아볼 수 있어요"
+          />
         </div>
+        <p className="mt-4 px-1 text-sm text-muted">
+          키 없이도 <Link to="/cellar" className="font-medium text-wine-600 underline">셀러 다이어리</Link>에서
+          직접 입력으로 기록할 수 있어요.
+        </p>
       </div>
     )
   }
@@ -34,7 +35,7 @@ export default function ScanPage() {
       const compressed = await compressImage(file)
       setResult(await scanLabel(compressed))
     } catch (e) {
-      setError(e instanceof Error ? e.message : '스캔에 실패했어요')
+      setError(aiErrorView(e, '라벨을 읽지 못했어요. 라벨이 잘 보이게 다시 찍어주세요 📷'))
     } finally {
       setBusy(false)
     }
@@ -44,7 +45,7 @@ export default function ScanPage() {
     <div className="p-4">
       <h1 className="px-1 text-xl font-bold font-display">📷 라벨 스캔</h1>
       <p className="mt-1 px-1 text-sm text-muted">
-        와인 라벨을 찍으면 어떤 와인인지 알려드려요 (하루 5회)
+        와인 라벨을 찍으면 어떤 와인인지 알려드려요
       </p>
 
       <label className="mt-4 flex h-44 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-wine-300 bg-wine-50/50">
@@ -66,7 +67,14 @@ export default function ScanPage() {
       </label>
 
       {error && (
-        <div className="mt-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600">{error}</div>
+        <div className="mt-4 rounded-2xl bg-red-50 p-4 text-sm text-red-600">
+          {error.message}
+          {error.showSettingsLink && (
+            <Link to="/settings/ai" className="mt-2 block font-medium underline">
+              AI 키 설정 열기
+            </Link>
+          )}
+        </div>
       )}
 
       {result && !result.found && (

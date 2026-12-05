@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { aiAvailable, chatWine } from '../../lib/ai'
+import { aiAvailable, aiErrorView, chatWine } from '../../lib/ai'
+import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import WineCard from '../../components/ui/WineCard'
 import CocktailCard from '../cocktail/CocktailCard'
 import { useWineStore } from '../../stores/useWineStore'
@@ -10,6 +11,7 @@ interface Message {
   role: 'user' | 'assistant'
   text: string
   wineIds?: { wine_id?: string; cocktail_id?: string; reason: string }[]
+  settingsLink?: boolean
 }
 
 const EXAMPLES = [
@@ -19,12 +21,13 @@ const EXAMPLES = [
 ]
 
 export default function ChatPage() {
-  const { wines, load } = useWineStore()
+  const { wines, load, loaded } = useWineStore()
   const bar = useBarStore()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const dataReady = loaded && bar.loaded
 
   useEffect(() => {
     void load()
@@ -41,22 +44,23 @@ export default function ChatPage() {
     return (
       <div className="p-6">
         <h1 className="text-xl font-bold font-display">💬 AI 소믈리에</h1>
-        <div className="mt-4 rounded-2xl bg-surface-2 p-5 text-sm leading-relaxed text-muted">
-          AI 소믈리에는 <b>Supabase 백엔드 연결 시</b> 사용할 수 있어요.
-          <br />
-          Edge Function(<code className="text-xs">wine-chat</code>) 배포 후 활성화됩니다.
-          <br />
-          <br />
-          지금은 <Link to="/recommend" className="font-medium text-wine-600 underline">취향 추천</Link>과{' '}
-          <Link to="/pairing" className="font-medium text-wine-600 underline">페어링 검색</Link>을 이용해보세요.
+        <div className="mt-4">
+          <AiKeyRequired
+            title="AI 소믈리에"
+            description="AI 키를 등록하면 상황에 맞는 와인·칵테일을 추천받을 수 있어요"
+          />
         </div>
+        <p className="mt-4 px-1 text-sm text-muted">
+          키 없이도 <Link to="/recommend" className="font-medium text-wine-600 underline">취향 추천</Link>과{' '}
+          <Link to="/pairing" className="font-medium text-wine-600 underline">페어링 검색</Link>을 이용해보세요.
+        </p>
       </div>
     )
   }
 
   async function send(text: string) {
     const message = text.trim()
-    if (!message || busy) return
+    if (!message || busy || !dataReady) return
     setInput('')
     setMessages((m) => [...m, { role: 'user', text: message }])
     setBusy(true)
@@ -67,9 +71,10 @@ export default function ChatPage() {
         { role: 'assistant', text: r.reply, wineIds: r.recommendations },
       ])
     } catch (e) {
+      const view = aiErrorView(e, '답변 생성에 실패했어요. 다시 물어봐 주세요 🙏')
       setMessages((m) => [
         ...m,
-        { role: 'assistant', text: e instanceof Error ? e.message : '답변에 실패했어요 🙏' },
+        { role: 'assistant', text: view.message, settingsLink: view.showSettingsLink },
       ])
     } finally {
       setBusy(false)
@@ -80,7 +85,7 @@ export default function ChatPage() {
     <div className="flex min-h-[calc(100svh-5rem)] flex-col p-4">
       <h1 className="px-1 text-xl font-bold font-display">💬 AI 소믈리에</h1>
       <p className="mt-1 px-1 text-xs text-faint">
-        등록된 와인 중에서만 추천해요 · 하루 10회
+        등록된 와인·칵테일 중에서만 추천해요
       </p>
 
       <div className="mt-4 flex-1 space-y-3">
@@ -91,7 +96,8 @@ export default function ChatPage() {
                 key={ex}
                 type="button"
                 onClick={() => send(ex)}
-                className="block w-full rounded-2xl bg-wine-50 px-4 py-3 text-left text-sm text-wine-800"
+                disabled={!dataReady}
+                className="block w-full rounded-2xl bg-wine-50 px-4 py-3 text-left text-sm text-wine-800 disabled:opacity-40"
               >
                 "{ex}"
               </button>
@@ -109,6 +115,11 @@ export default function ChatPage() {
               }`}
             >
               {m.text}
+              {m.settingsLink && (
+                <Link to="/settings/ai" className="mt-2 block font-medium text-wine-600 underline">
+                  AI 키 설정 열기
+                </Link>
+              )}
             </div>
             {m.wineIds && m.wineIds.length > 0 && (
               <div className="mt-2 space-y-2">
@@ -146,7 +157,7 @@ export default function ChatPage() {
         />
         <button
           type="submit"
-          disabled={busy || !input.trim()}
+          disabled={busy || !dataReady || !input.trim()}
           className="rounded-2xl bg-wine-600 px-4 font-bold text-white disabled:opacity-40"
         >
           ↑
