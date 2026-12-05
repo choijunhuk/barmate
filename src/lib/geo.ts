@@ -13,16 +13,35 @@ export function formatDistance(km: number): string {
   return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`
 }
 
+type Position = { lat: number; lng: number }
+
+// 마지막으로 얻은 좌표. 모듈 메모리에만 두고 어떤 저장소에도 쓰지 않는다.
+let lastPosition: Position | null = null
+
 // 위치 권한 요청. 거부/실패 시 null (폴백: 지역 선택)
-export function getCurrentPosition(): Promise<{ lat: number; lng: number } | null> {
+export function getCurrentPosition(): Promise<Position | null> {
   return new Promise((resolve) => {
     if (!navigator.geolocation) return resolve(null)
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (pos) => {
+        lastPosition = { lat: pos.coords.latitude, lng: pos.coords.longitude }
+        resolve(lastPosition)
+      },
       () => resolve(null),
       { timeout: 5000 },
     )
   })
+}
+
+// 이미 허용된 경우에만 현재 위치를 조회한다. 권한 프롬프트를 새로 띄우지 않는다.
+export async function getPositionIfGranted(): Promise<Position | null> {
+  try {
+    const status = await navigator.permissions?.query({ name: 'geolocation' })
+    if (status?.state === 'granted') return (await getCurrentPosition()) ?? lastPosition
+  } catch {
+    // 조회 실패: 기억한 위치로 폴백
+  }
+  return lastPosition
 }
 
 // 서울 주요 지역 폴백 좌표 (위치 권한 거부 시 드롭다운)

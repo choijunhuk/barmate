@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
-import type { CellarEntry, Cocktail, Spirit, Wine } from '../../types'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import type { BarPlace, CellarEntry, Cocktail, Spirit, Wine } from '../../types'
 import { data } from '../../lib/data'
 import { compressImage, entryDisplayName, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
 import { spiritMonthsLeft } from '../../lib/spirit'
+import { isBarPlace, isKakaoPlaceUrl } from '../../lib/barPlace'
+import { track } from '../../lib/analytics'
 import { useBarStore } from '../../stores/useBarStore'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
 import { useWineStore } from '../../stores/useWineStore'
 import { useProfileStore } from '../../stores/useProfileStore'
 import CellarStatsPage from './CellarStatsPage'
+import PlaceField from './PlaceField'
 
 function todayStr(): string {
   const d = new Date()
@@ -30,7 +33,15 @@ function CellarList() {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [params, setParams] = useSearchParams()
   const addWineId = params.get('add')
-  const [showForm, setShowForm] = useState(Boolean(addWineId))
+  const location = useLocation()
+  const navigate = useNavigate()
+  // /bars의 '여기서 마셨어요'가 넘긴 장소. 형식이 맞을 때만 쓴다.
+  const [initialPlace] = useState<BarPlace | null>(() => {
+    const candidate = (location.state as { addPlace?: unknown } | null)?.addPlace
+    return isBarPlace(candidate) ? candidate : null
+  })
+  const hadPlaceState = useRef((location.state as { addPlace?: unknown } | null)?.addPlace !== undefined)
+  const [showForm, setShowForm] = useState(Boolean(addWineId) || Boolean(initialPlace))
   const { wines, load: loadWines } = useWineStore()
   const { spirits, cocktails, load: loadBar } = useBarStore()
   const { profile, save: saveProfile, load: loadProfile } = useProfileStore()
@@ -43,6 +54,14 @@ function CellarList() {
         .catch((e) => setLoadError(e instanceof Error ? e.message : '기록을 불러오지 못했어요')),
     [],
   )
+
+  // 새로고침·뒤로가기에서 미리 채운 폼이 다시 열리지 않도록 state를 한 번 비운다
+  useEffect(() => {
+    if (hadPlaceState.current) {
+      navigate(location.pathname + location.search, { replace: true, state: null })
+    }
+    // 마운트 시 한 번만 실행
+  }, [])
 
   useEffect(() => {
     void loadWines()
@@ -109,6 +128,7 @@ function CellarList() {
           spirits={spirits}
           cocktails={cocktails}
           initialWineId={addWineId}
+          initialPlace={initialPlace}
           onDone={async () => {
             setShowForm(false)
             setParams({})
@@ -172,6 +192,22 @@ function CellarList() {
                       </span>
                     </div>
                     {e.one_liner && <p className="mt-1 text-sm text-muted">{e.one_liner}</p>}
+                    {typeof e.place?.name === 'string' && e.place.name !== '' && (
+                      <p className="mt-1 text-xs text-muted">
+                        {isKakaoPlaceUrl(e.place.place_url) ? (
+                          <a
+                            href={e.place.place_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="underline"
+                          >
+                            📍 {e.place.name}
+                          </a>
+                        ) : (
+                          <span>📍 {e.place.name}</span>
+                        )}
+                      </p>
+                    )}
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-faint">
                       <span>{e.drank_at}</span>
                       {e.tags.map((t) => (
@@ -251,6 +287,7 @@ function EntryForm({
   spirits,
   cocktails,
   initialWineId,
+  initialPlace,
   onDone,
   onCancel,
 }: {
@@ -258,6 +295,7 @@ function EntryForm({
   spirits: Spirit[]
   cocktails: Cocktail[]
   initialWineId: string | null
+  initialPlace: BarPlace | null
   onDone: () => Promise<void>
   onCancel: () => void
 }) {
@@ -271,6 +309,7 @@ function EntryForm({
   const [oneLiner, setOneLiner] = useState('')
   const [tags, setTags] = useState('')
   const [photo, setPhoto] = useState<File | null>(null)
+  const [place, setPlace] = useState<BarPlace | null>(initialPlace)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
@@ -316,7 +355,9 @@ function EntryForm({
           .split(/[,\s]+/)
           .map((t) => t.replace(/^#/, '').trim())
           .filter(Boolean),
+        ...(place ? { place } : {}),
       })
+      if (place) track('bars_record_visit', { kind: place.kind })
       await onDone()
     } catch (e) {
       setError(e instanceof Error ? e.message : '저장에 실패했어요')
@@ -407,6 +448,8 @@ function EntryForm({
           className="mt-1 block w-full text-xs"
         />
       </label>
+
+      <PlaceField value={place} onChange={setPlace} />
 
       {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
 
