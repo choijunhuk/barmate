@@ -10,6 +10,9 @@ interface ClaudeResponse {
   content?: ClaudeBlock[]
 }
 
+// thinking 토큰도 max_tokens에 포함되므로 출력 몫을 따로 확보한다 (gemini.ts의 GEMINI_THINKING_HEADROOM과 같은 역할)
+export const CLAUDE_THINKING_HEADROOM = 2048
+
 export async function callClaude(apiKey: string, model: string, req: GenerateRequest): Promise<string> {
   const content: unknown[] = []
   if (req.image) {
@@ -25,7 +28,14 @@ export async function callClaude(apiKey: string, model: string, req: GenerateReq
       'anthropic-dangerous-direct-browser-access': 'true',
       'content-type': 'application/json',
     },
-    { model, max_tokens: req.maxTokens ?? 1024, system: req.system, messages: [{ role: 'user', content }] },
+    {
+      model,
+      max_tokens: (req.maxTokens ?? 1024) + CLAUDE_THINKING_HEADROOM,
+      // thinking 필드는 보내지 않는다 — disabled는 Opus/Sonnet 5.5에서 400
+      output_config: { effort: 'low' },
+      system: req.system,
+      messages: [{ role: 'user', content }],
+    },
   )) as ClaudeResponse | null
 
   const block = data?.content?.find((b) => b.type === 'text')

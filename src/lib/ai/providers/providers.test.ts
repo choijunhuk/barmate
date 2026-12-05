@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { classifyHttpError, generate } from './index'
 import { GEMINI_THINKING_HEADROOM } from './gemini'
+import { CLAUDE_THINKING_HEADROOM } from './claude'
 
 const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 })
 afterEach(() => vi.unstubAllGlobals())
@@ -58,8 +59,24 @@ describe('providers', () => {
     expect(init.headers['anthropic-dangerous-direct-browser-access']).toBe('true')
     const body = JSON.parse(init.body)
     expect(body.system).toBe('S')
-    expect(body.max_tokens).toBe(1024)
+    expect(body.max_tokens).toBe(1024 + CLAUDE_THINKING_HEADROOM)
     expect(body.messages[0].content[0]).toEqual({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AAA' } })
+  })
+
+  it('claude: effort low + max_tokens에 헤드룸 가산, thinking 필드 없음', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok({ content: [{ type: 'text', text: 'x' }] }))
+    vi.stubGlobal('fetch', fetchMock)
+    await generate({ provider: 'claude', apiKey: 'k' }, { system: 'S', text: 'T' })
+    await generate({ provider: 'claude', apiKey: 'k' }, { system: 'S', text: 'T', maxTokens: 20 })
+    expect(CLAUDE_THINKING_HEADROOM).toBe(2048)
+    const first = JSON.parse(fetchMock.mock.calls[0][1].body)
+    const second = JSON.parse(fetchMock.mock.calls[1][1].body)
+    expect(first.output_config).toEqual({ effort: 'low' })
+    expect(first.max_tokens).toBe(1024 + 2048)
+    expect(second.output_config).toEqual({ effort: 'low' })
+    expect(second.max_tokens).toBe(20 + 2048)
+    expect('thinking' in first).toBe(false)
+    expect('thinking' in second).toBe(false)
   })
 
   it('claude: 첫 text 블록을 사용, 없으면 bad_response', async () => {

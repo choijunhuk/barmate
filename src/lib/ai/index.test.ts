@@ -145,13 +145,15 @@ describe('AI 공개 API', () => {
     expect((err as AiError).message).toBe('선반을 읽지 못했어요. 병 라벨이 보이게 다시 찍어주세요 📷')
   })
 
-  it('testAiKey: 응답이 JSON이면 resolve, 아니면 기본 문구로 실패', async () => {
-    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+  it('testAiKey: JSON이 아니어도 텍스트가 오면 resolve', async () => {
+    vi.mocked(generate).mockResolvedValue('ok')
+    await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).resolves.toBeUndefined()
     vi.mocked(generate).mockResolvedValue('{"ok": true}')
     await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).resolves.toBeUndefined()
-    vi.mocked(generate).mockResolvedValue('not json')
-    await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).rejects.toThrow(
-      '연결에 실패했어요. 잠시 후 다시 시도해주세요',
-    )
+  })
+
+  it('testAiKey: 제공사 에러는 사용자 문구로 reject', async () => {
+    vi.mocked(generate).mockRejectedValue(new AiError('bad_response'))
+    await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).rejects.toBeInstanceOf(AiError)
   })
 })

@@ -74,12 +74,8 @@ async function toBase64(file: Blob): Promise<string> {
 
 export async function testAiKey(key: AiKey): Promise<void> {
   await guarded(FALLBACK.test, async () => {
-    const text = await generate(key, {
-      system: 'JSON만 출력한다. 형식: {"ok": true}',
-      text: 'ping',
-      maxTokens: 20,
-    })
-    extractJson(text)
+    // 키가 유효한지만 본다 — 응답 형식은 검사하지 않는다 (텍스트가 없으면 generate가 bad_response)
+    await generate(key, { system: '짧게 답한다.', text: 'ping', maxTokens: 20 })
   })
 }
 
