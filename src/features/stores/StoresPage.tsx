@@ -5,7 +5,8 @@ import { data } from '../../lib/data'
 import { SEOUL_REGIONS, distanceKm, formatDistance, getCurrentPosition } from '../../lib/geo'
 import { CHANNEL_LABEL } from '../../lib/price'
 import { Empty, Loading } from '../../components/ui/states'
-import KakaoMap from './KakaoMap'
+import KakaoMap from '../../components/KakaoMap'
+import { getKakaoKey } from '../../lib/kakao'
 import { useWineStore } from '../../stores/useWineStore'
 
 type Position = { lat: number; lng: number }
@@ -48,9 +49,13 @@ export default function StoresPage() {
   }, [stores, wineId, stockByStore, center])
 
   // 새 배열 참조로 KakaoMap effect가 매 렌더 재실행돼 지도를 재생성하지 않도록 메모이즈
-  const sortedStores = useMemo(() => sorted.map((s) => s.store), [sorted])
+  const markers = useMemo(
+    () =>
+      sorted.map(({ store }) => ({ id: store.id, lat: store.lat, lng: store.lng, title: store.name })),
+    [sorted],
+  )
 
-  const hasMapKey = Boolean(import.meta.env.VITE_KAKAO_MAP_KEY)
+  const hasMapKey = getKakaoKey() !== null
 
   if (!stores) return <Loading />
 
@@ -90,7 +95,7 @@ export default function StoresPage() {
 
       {hasMapKey ? (
         <div className="mt-3">
-          <KakaoMap stores={sortedStores} center={center} />
+          <KakaoMap markers={markers} center={center} />
         </div>
       ) : (
         <p className="mt-3 rounded-2xl bg-surface-2 p-3 text-center text-xs text-faint">
