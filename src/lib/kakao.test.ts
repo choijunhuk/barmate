@@ -14,6 +14,7 @@ function fakeMaps() {
 }
 
 afterEach(() => {
+  vi.useRealTimers()
   document.head.querySelectorAll('script').forEach((s) => s.remove())
   delete window.kakao
   vi.unstubAllEnvs()
@@ -61,11 +62,69 @@ describe('kakao loader', () => {
     scripts()[0].onerror?.(new Event('error'))
     await expect(first).rejects.toThrow()
     const second = loadKakao()
-    expect(scripts().length).toBe(2)
-    expect(scripts()[1].src).toBe(kakaoSdkUrl('k'))
+    expect(scripts().length).toBe(1)
+    expect(scripts()[0].src).toBe(kakaoSdkUrl('k'))
     const maps = fakeMaps()
     window.kakao = { maps }
-    scripts()[1].onload?.(new Event('load'))
+    scripts()[0].onload?.(new Event('load'))
     expect(await second).toBe(maps)
+  })
+
+  it('loadKakao rejects when onload fires but window.kakao is missing, and removes the script', async () => {
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'k')
+    const { loadKakao } = await fresh()
+    const p = loadKakao()
+    scripts()[0].onload?.(new Event('load'))
+    await expect(p).rejects.toThrow()
+    expect(scripts().length).toBe(0)
+  })
+
+  it('loadKakao removes a failed script tag so retries do not stack', async () => {
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'k')
+    const { loadKakao } = await fresh()
+    const first = loadKakao()
+    scripts()[0].onerror?.(new Event('error'))
+    await expect(first).rejects.toThrow()
+    expect(scripts().length).toBe(0)
+    void loadKakao()
+    expect(scripts().length).toBe(1)
+  })
+
+  it('loadKakao rejects after 12s when maps.load never calls back, then retries fresh', async () => {
+    vi.useFakeTimers()
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'k')
+    const { loadKakao } = await fresh()
+    const first = loadKakao()
+    const settled = first.then(
+      () => 'resolved',
+      (e: Error) => e.message,
+    )
+    window.kakao = { maps: { load: () => {} } as never }
+    scripts()[0].onload?.(new Event('load'))
+    await vi.advanceTimersByTimeAsync(11_999)
+    expect(scripts().length).toBe(1)
+    await vi.advanceTimersByTimeAsync(2)
+    expect(await settled).not.toBe('resolved')
+    expect(scripts().length).toBe(0) // 시간 초과한 script 제거
+
+    const second = loadKakao()
+    expect(scripts().length).toBe(1) // 새 시도
+    const maps = fakeMaps()
+    window.kakao = { maps }
+    scripts()[0].onload?.(new Event('load'))
+    expect(await second).toBe(maps)
+  })
+
+  it('loadKakao clears the timeout on success', async () => {
+    vi.useFakeTimers()
+    vi.stubEnv('VITE_KAKAO_MAP_KEY', 'k')
+    const { loadKakao } = await fresh()
+    const p = loadKakao()
+    const maps = fakeMaps()
+    window.kakao = { maps }
+    scripts()[0].onload?.(new Event('load'))
+    expect(await p).toBe(maps)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(scripts().length).toBe(1)
   })
 })

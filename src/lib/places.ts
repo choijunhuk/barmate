@@ -1,5 +1,5 @@
 // Kakao 장소 검색: 술집만 골라 BarPlace로 변환한다. 좌표는 요청 옵션에만 쓰고 기록하지 않는다.
-import { BAR_KINDS } from './barPlace'
+import { BAR_KINDS, isBarPlace } from './barPlace'
 import { distanceKm } from './geo'
 import { loadKakao } from './kakao'
 import type { KakaoMaps, KakaoPlaceDoc, KakaoSearchOptions } from './kakao'
@@ -65,6 +65,14 @@ export function toNearbyBar(doc: KakaoPlaceDoc, fallbackKind: BarKind, center: C
   }
 }
 
+// 저장 가능한 형태(isBarPlace)가 아니면 버린다. Number('')는 0이라 빈 좌표를 따로 거른다.
+function toValidBar(doc: KakaoPlaceDoc, fallbackKind: BarKind, center: Center | null): NearbyBar | null {
+  if (!isBarCategory(doc.category_name)) return null
+  if (doc.x.trim() === '' || doc.y.trim() === '') return null
+  const bar = toNearbyBar(doc, fallbackKind, center)
+  return isBarPlace(toBarPlace(bar)) ? bar : null
+}
+
 export function mergeKeywordResults(
   groups: { kind: BarKind; docs: KakaoPlaceDoc[] }[],
   center: Center,
@@ -74,11 +82,11 @@ export function mergeKeywordResults(
   const merged: NearbyBar[] = []
   for (const group of ordered) {
     for (const doc of group.docs) {
-      if (!isBarCategory(doc.category_name)) continue
-      if (!Number.isFinite(Number(doc.x)) || !Number.isFinite(Number(doc.y))) continue
       if (seen.has(doc.id)) continue
+      const bar = toValidBar(doc, group.kind, center)
+      if (!bar) continue
       seen.add(doc.id)
-      merged.push(toNearbyBar(doc, group.kind, center))
+      merged.push(bar)
     }
   }
   return merged.sort((a, b) => (a.distanceM ?? Infinity) - (b.distanceM ?? Infinity))
@@ -144,5 +152,5 @@ export async function searchBarsByKeyword(query: string, center: Center | null):
     : {}
   const docs = await keywordSearch(maps, keyword, opts)
   const kind = kindFromQuery(keyword)
-  return docs.filter((d) => isBarCategory(d.category_name)).map((d) => toNearbyBar(d, kind, center))
+  return docs.flatMap((d) => toValidBar(d, kind, center) ?? [])
 }

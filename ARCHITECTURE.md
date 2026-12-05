@@ -71,7 +71,7 @@ docs/             # 데이터 수급 전략 등
 
 - `src/features/nearby/`: `/bars` 화면 — 추천·와인바·칵테일바·위스키바 탭(`?kind=wine|cocktail|whisky`로 초기 탭), 취향 순 목록, 다녀온 바, 지도. lazy 라우트라 Kakao SDK·`places.ts`는 홈/Layout 번들에 들어가지 않는다
 - 진입점: 홈 카드, `/stores` 링크, 와인·칵테일·스피릿 상세의 "바에서 마시기"
-- 개인정보: 현재 좌표는 Kakao 검색에만 쓰고 메모리에만 둔다(저장·URL·analytics 제외). 셀러 기록의 `place`는 사용자의 위치가 아니라 **바의 위치**다
+- 개인정보: 현재 좌표는 Kakao 검색에만 쓰고 메모리에만 둔다(저장·URL·analytics 제외). Sentry breadcrumb에서는 Kakao 요청 URL의 쿼리를 지운다(`beforeBreadcrumb`, 좌표 `x`/`y` 제거). 셀러 기록의 `place`는 사용자의 위치가 아니라 **바의 위치**다
 - 키가 없으면 탭·운전 경고·다녀온 바만 보여준다
 
 ## 원칙

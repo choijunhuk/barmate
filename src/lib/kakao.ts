@@ -56,6 +56,8 @@ export function kakaoSdkUrl(appKey: string): string {
   return `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(appKey)}&autoload=false&libraries=services`
 }
 
+const LOAD_TIMEOUT_MS = 12_000
+
 let sdkPromise: Promise<KakaoMaps> | null = null
 
 export function loadKakao(): Promise<KakaoMaps> {
@@ -65,16 +67,26 @@ export function loadKakao(): Promise<KakaoMaps> {
 
   const promise = new Promise<KakaoMaps>((resolve, reject) => {
     const script = document.createElement('script')
+    const fail = (message: string) => {
+      clearTimeout(timer)
+      script.remove() // 죽은 태그가 재시도마다 쌓이지 않게 한다
+      reject(new Error(message))
+    }
+    // services 후속 스크립트가 실패하면 maps.load 콜백이 영영 오지 않는다
+    const timer = setTimeout(() => fail('Kakao Maps SDK 로드 시간 초과'), LOAD_TIMEOUT_MS)
     script.src = kakaoSdkUrl(key)
     script.onload = () => {
       const maps = window.kakao?.maps
       if (!maps) {
-        reject(new Error('Kakao Maps SDK 초기화 실패'))
+        fail('Kakao Maps SDK 초기화 실패')
         return
       }
-      maps.load(() => resolve(maps))
+      maps.load(() => {
+        clearTimeout(timer)
+        resolve(maps)
+      })
     }
-    script.onerror = () => reject(new Error('Kakao Maps SDK 로드 실패'))
+    script.onerror = () => fail('Kakao Maps SDK 로드 실패')
     document.head.appendChild(script)
   })
   sdkPromise = promise

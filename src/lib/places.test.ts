@@ -281,3 +281,33 @@ describe('searchBarsByKeyword', () => {
     await expect(searchBarsByKeyword('x', null)).rejects.toBeInstanceOf(PlacesError)
   })
 })
+
+describe('stored-place validation', () => {
+  const bad: [string, Partial<KakaoPlaceDoc>][] = [
+    ['blank x', { x: '' }],
+    ['whitespace y', { y: '  ' }],
+    ['non-numeric y', { y: 'abc' }],
+    ['non-kakao place_url', { place_url: 'https://example.com/1' }],
+  ]
+
+  it.each(bad)('searchNearbyBars drops a document with %s', async (_label, over) => {
+    const { maps } = fakeMaps({
+      와인바: {
+        docs: [doc({ id: 'bad', category_name: WINE, ...over }), doc({ id: 'ok', category_name: WINE })],
+        status: 'OK',
+      },
+    })
+    mockLoad.mockResolvedValue(maps as never)
+    const out = await searchNearbyBars(center, 2000)
+    expect(out.map((b) => b.kakao_id)).toEqual(['ok'])
+  })
+
+  it.each(bad)('searchBarsByKeyword drops a document with %s', async (_label, over) => {
+    const { maps } = fakeMaps({
+      을지로: { docs: [doc({ id: 'bad', ...over }), doc({ id: 'ok' })], status: 'OK' },
+    })
+    mockLoad.mockResolvedValue(maps as never)
+    const out = await searchBarsByKeyword('을지로', center)
+    expect(out.map((b) => b.kakao_id)).toEqual(['ok'])
+  })
+})
