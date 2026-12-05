@@ -158,6 +158,7 @@ export default function ChatPage() {
         <button
           type="submit"
           disabled={busy || !dataReady || !input.trim()}
+          aria-label="보내기"
           className="rounded-2xl bg-wine-600 px-4 font-bold text-white disabled:opacity-40"
         >
           ↑

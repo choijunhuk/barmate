@@ -1,11 +1,5 @@
-import { test, expect, type Page } from '@playwright/test'
-
-// 각 테스트는 깨끗한 컨텍스트 → 만 19세 게이트부터 통과
-async function passAgeGate(page: Page) {
-  await page.goto('/')
-  const yes = page.getByRole('button', { name: '네, 성인이에요' })
-  if (await yes.isVisible().catch(() => false)) await yes.click()
-}
+import { test, expect } from '@playwright/test'
+import { passAgeGate } from './helpers'
 
 test('1. 만 19세 게이트 → 홈 진입', async ({ page }) => {
   await page.goto('/')
