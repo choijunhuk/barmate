@@ -2,8 +2,8 @@
 
 ## 자동 검증 (CI + 스크립트)
 
-- [x] `npm run test` — 단위/통합 107 통과
-- [x] `npm run e2e` — Playwright 스모크 5 (게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드)
+- [x] `npm run test` — 단위/통합 230 통과
+- [x] `npm run e2e` — Playwright 8 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1)
 - [x] `npm run verify:seed` — 시드 분포/FK 게이트
 - [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 107KB)
 - [x] `npm run coverage:images` — 이미지 출처 표기 누락 0
@@ -29,9 +29,20 @@
   - [ ] `supabase functions delete label-scan`
   - [ ] `supabase functions delete shelf-scan`
   - [ ] `supabase functions delete wine-chat`
+  - [ ] `_shared`(AI 공용 모듈)는 배포 대상이 아닌 소스 디렉터리 — repo에서 이미 제거됨, 서버에서 따로 지울 것 없음
 - [ ] `supabase secrets unset ANTHROPIC_API_KEY` (운영자 실행, 자격 증명 필요)
-- [ ] 배포 후 `/stores` 지도 수동 확인 — CSP 적용 상태의 Kakao 지도는 Kakao 키가 없어 미확인
+- [ ] 배포 후 `/stores` 지도 수동 확인 — CSP 적용 상태의 Kakao 지도는 Kakao 키가 없어 미확인. **https(프로덕션 또는 Vercel preview)에서 확인할 것** — `vite preview`(http)로는 안 됨: 스크립트 출처는 https만 허용하는데 Kakao SDK가 프로토콜 상대 URL(`//`)로 로드함
 - [ ] WebKit(iOS Safari) E2E는 CI 결과로만 확인됨 — 로컬 미실행
+
+## 실제 키 스모크 (배포 전 · Vercel preview https에서)
+
+mock 기반 테스트로는 제공사의 실제 응답·CORS·과금 동작을 검증할 수 없다. 아래를 실제 키로 확인한다.
+
+- [ ] **Gemini 무료 키**: 연결 테스트 → 라벨 스캔 → 선반 스캔 → 소믈리에 채팅, 네 가지 모두 성공
+- [ ] **Gemini 잘못된 키**: "키가 올바르지 않아요" 안내와 "AI 키 설정 열기" 링크가 보임. 네트워크 오류 문구가 나오면 제공사가 4xx 응답에 CORS 헤더를 주지 않는 것 — 원인 확인 필요
+- [ ] **Claude 키**: 같은 네 가지 흐름 모두 성공
+- [ ] **크레딧 없는 Claude 계정**: 결제(크레딧) 안내 문구가 보임
+- [ ] 모델 ID(`gemini-3.8-flash`, `claude-haiku-5-5`), Gemini `thinkingConfig.thinkingLevel: 'low'`, Claude `output_config.effort: 'low'`는 이 스모크로만 검증할 수 있다 (단위 테스트는 요청 모양만 확인)
 
 ## 배포 아님(로컬/기본 동작)
 
