@@ -9,7 +9,7 @@
 - 예산별 가성비 추천 + 채널별 시세 비교 (이마트/코스트코/데일리샷/편의점…)
 - 픽업 매장 찾기 (주류 온라인 판매 불가 → 스마트오더 픽업 컨셉)
 - 한식 중심 음식↔와인 양방향 페어링 (치킨 → 카바 브뤼!)
-- 셀러 다이어리 + 오픈 타이머, 홈파티/선물 모드, AI 라벨 스캔·소믈리에 챗
+- 셀러 다이어리 + 오픈 타이머, 홈파티/선물 모드, AI 라벨 스캔·소믈리에 챗 (내 AI 키(Gemini/Claude)로 동작)
 - PWA — 홈 화면에 설치 가능
 
 ## 빠른 시작 (백엔드 없이)
@@ -20,7 +20,7 @@ npm run dev
 ```
 
 **그대로 동작합니다.** 환경변수가 없으면 자동으로 **로컬 모드**로 실행돼요
-(카탈로그는 시드 JSON, 프로필/다이어리는 localStorage). AI 기능만 백엔드가 필요합니다.
+(카탈로그는 시드 JSON, 프로필/다이어리는 localStorage). AI 기능은 앱의 ⚙️ AI 키 설정에서 본인 키를 등록하면 쓸 수 있어요 (백엔드 불필요).
 
 ## 검증
 
@@ -47,13 +47,14 @@ npm run build        # 타입체크 + 프로덕션 빌드
    VITE_SUPABASE_ANON_KEY=<anon key>
    VITE_KAKAO_MAP_KEY=<kakao javascript key>   # 없으면 매장 리스트뷰 폴백
    ```
-4. AI 기능 (Edge Functions):
+4. AI 기능: 앱의 ⚙️ AI 키 설정(`/settings/ai`)에서 키 등록 — 서버 설정 불필요.
+   키는 사용자 기기에만 저장되고 AI 제공사(Gemini/Claude)로 직접 전송됩니다.
+5. 알림 Edge Functions:
    ```bash
-   supabase secrets set ANTHROPIC_API_KEY=<key>
-   supabase functions deploy label-scan shelf-scan wine-chat price-alert-check restock-check
+   supabase functions deploy price-alert-check restock-check
    ```
    가격 알림 웹 푸시는 VAPID 키 추가 후 `supabase/migrations/0002`의 pg_cron 주석 참고.
-5. 타입 재생성: `npm run gen:types`
+6. 타입 재생성: `npm run gen:types`
 
 ## 배포 (Vercel)
 

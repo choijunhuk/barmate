@@ -21,11 +21,18 @@
 ## 배포 시 (크레덴셜 필요 — 별도)
 
 - [ ] Vercel 프로덕션 배포 (`VERCEL_*` 시크릿)
-- [ ] Supabase: `db push`(0001–0010) + 시드 + Edge Functions 배포 + 시크릿(ANTHROPIC/VAPID/CRON_SECRET)
+- [ ] Supabase: `db push`(0001–0010) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
 - [ ] Kakao Maps 키, Sentry DSN(선택)
 - [ ] 모바일 실기기 스모크 — iOS Safari / Android Chrome (E2E는 webkit 모바일 뷰포트로 대체 검증)
 - [ ] Supabase 일일 백업 on 확인 (`docs/security-audit.md`)
+- [ ] 새 클라이언트 배포 후 서버 AI 함수 내리기 (운영자 실행, Supabase 자격 증명 필요):
+  - [ ] `supabase functions delete label-scan`
+  - [ ] `supabase functions delete shelf-scan`
+  - [ ] `supabase functions delete wine-chat`
+- [ ] `supabase secrets unset ANTHROPIC_API_KEY` (운영자 실행, 자격 증명 필요)
+- [ ] 배포 후 `/stores` 지도 수동 확인 — CSP 적용 상태의 Kakao 지도는 Kakao 키가 없어 미확인
+- [ ] WebKit(iOS Safari) E2E는 CI 결과로만 확인됨 — 로컬 미실행
 
 ## 배포 아님(로컬/기본 동작)
 
-크레덴셜 없이 `npm run dev`로 전 기능(AI 제외) 동작 — 로컬 모드(시드 JSON + localStorage).
+크레덴셜 없이 `npm run dev`로 전 기능 동작(AI는 사용자 키 등록 시) — 로컬 모드(시드 JSON + localStorage).

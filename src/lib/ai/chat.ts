@@ -1,4 +1,4 @@
-// 자연어 추천 챗의 순수 로직 (wine-chat Edge Function에서 이전)
+// 자연어 추천 챗의 순수 로직 (서버 Edge Function에서 이전)
 import { matchAll, type CanMakeContext } from '../canMake'
 import type { Cocktail, Wine, WineType } from '../../types'
 import { AiError, type ChatResult } from './types'

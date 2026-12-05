@@ -26,7 +26,7 @@ user_bar_inventory: 홈바 보유 재료 (unique(user_id, ingredient_id))
 
 ## 스택
 
-React 18 + TypeScript + Vite / Zustand / Tailwind CSS v4 / React Router v6 / Supabase / Kakao Maps / Anthropic API (Edge Function 경유) / Vitest + RTL / Vercel + PWA
+React 18 + TypeScript + Vite / Zustand / Tailwind CSS v4 / React Router v6 / Supabase / Kakao Maps / 사용자 AI 키(Gemini/Claude) 브라우저 직접 호출 / Vitest + RTL / Vercel + PWA
 
 ## 데이터 계층 — 이중 모드 (핵심 설계)
 
@@ -57,7 +57,7 @@ src/
   data/seed/      # 시드 JSON (와인/페어링/매장/시세)
 supabase/
   migrations/     # 스키마 + RLS SQL
-  functions/      # Edge Functions (label-scan, wine-chat, price-alert-check)
+  functions/      # Edge Functions (price-alert-check, restock-check, price-sync, image-sync)
 docs/             # 데이터 수급 전략 등
 ```
 
@@ -71,7 +71,7 @@ docs/             # 데이터 수급 전략 등
 
 - 데이터 주도: 와인/페어링/매장 데이터는 로직과 분리 (시드 JSON ↔ Supabase 테이블 1:1)
 - 추천/페어링 로직은 React 무관 순수 함수 (`lib/`) — 단위 테스트 대상
-- Anthropic API 키는 Edge Function 뒤에만 존재. 클라이언트 노출 금지
+- AI 키는 사용자 기기에만 저장, 요청은 제공사로 직행(서버 경유 없음). CSP `connect-src` 허용 목록으로 전송처 제한
 - 비로그인으로 추천/페어링/매장 전부 열람 가능. 셀러만 계정(로컬 모드는 기기 저장)
 - 주류 온라인 판매 불가 → 픽업 컨셉. 모든 가격에 "참고용" 문구, 만 19세 게이트
 
@@ -93,12 +93,21 @@ docs/             # 데이터 수급 전략 등
 | `search.ts` | 통합 검색 (beverages 뷰의 로컬 동등 구현) |
 | `alcohol.ts` | 도수 트래커 — 주간 순수 알코올 g 환산, 절주 톤 (조장 문구 금지) |
 
-## AI (Edge Functions — 키는 서버에만)
+## AI (사용자 키 — 브라우저 직접 호출)
 
-- `label-scan`: Claude 비전 JSON 강제 응답 → DB 매칭. 입력 캡 4MB + MIME 허용목록
-- `wine-chat`: DB 후보 20개 컨텍스트, DB 외 와인 금지 프롬프트 + 서버측 id 필터로 이중 방어
+서버 AI 호출은 없다. 사용자가 등록한 Gemini/Claude 키로 브라우저가 제공사 API를 직접 호출한다. 설계: [`docs/superpowers/specs/2026-12-05-byok-ai-design.md`](docs/superpowers/specs/2026-12-05-byok-ai-design.md)
+
+- `src/lib/ai/keyStore.ts`: 키 저장 — "기억하기" on이면 localStorage, off면 sessionStorage (키 `winemate.aiKey`)
+- `src/lib/ai/providers/`: Gemini·Claude 어댑터. 키는 요청 헤더로만 전송 (URL·로그·analytics·Sentry 제외)
+- `src/lib/ai/label.ts` · `shelf.ts` · `chat.ts`: 서버 함수에서 이전한 프롬프트·DB 매칭·후보 생성
+- `src/lib/ai/index.ts`: 공개 API (`scanLabel` / `scanShelf` / `chatWine` / `testAiKey`). lazy 라우트에서만 import
+- 설정 화면: `/settings/ai` (키 등록·연결 테스트·삭제)
+- DB 외 와인 추천 방지는 이중 방어 유지: 프롬프트 규칙 + 클라이언트 측 id 필터(`filterRecommendations`)
+- CSP: 빌드 시 `<meta>`로 주입(`src/lib/csp.ts` + `vite.config.ts` 플러그인). `connect-src`는 정확한 origin 허용 목록이지만 `img-src`는 열려 있어 **부분 방어**
+- 쿼터·과금은 제공사 측. 기존 `ai_usage` 테이블·`consume_ai_quota`는 레거시(마이그레이션 이력으로만 유지)
 - `price-alert-check`: pg_cron 일일 실행 → 목표가 도달 시 웹 푸시
-- 일일 한도: 스캔 5 / 챗 10 — DB 함수 `consume_ai_quota`로 원자적 소비 (동시요청 우회 불가)
+
+알려진 한계: CSP 적용 상태의 Kakao 지도는 이 환경에 Kakao 키가 없어 수동 확인하지 못했다(배포 전 `/stores` 직접 확인 필요). WebKit E2E는 CI에서만 돈다.
 
 ## Phase 진행 상태 — 전체 완료
 
