@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { aiAvailable, aiErrorView, chatWine } from '../../lib/ai'
 import AiKeyRequired from '../../components/ui/AiKeyRequired'
+import { ErrorState } from '../../components/ui/states'
 import WineCard from '../../components/ui/WineCard'
 import CocktailCard from '../cocktail/CocktailCard'
 import { useWineStore } from '../../stores/useWineStore'
@@ -21,13 +22,15 @@ const EXAMPLES = [
 ]
 
 export default function ChatPage() {
-  const { wines, load, loaded } = useWineStore()
+  const { wines, load, loaded, error, retry } = useWineStore()
   const bar = useBarStore()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
-  const dataReady = loaded && bar.loaded
+  // 홈바 로드 실패는 챗을 막지 않는다 — 칵테일 후보만 빠진다 (빈 홈바 → 만들 수 있는 칵테일 0개)
+  const barFailed = !bar.loaded && !!bar.error
+  const dataReady = loaded && (bar.loaded || barFailed)
 
   useEffect(() => {
     void load()
@@ -57,6 +60,8 @@ export default function ChatPage() {
       </div>
     )
   }
+
+  if (!loaded && error) return <ErrorState message={error} onRetry={() => void retry()} />
 
   async function send(text: string) {
     const message = text.trim()
@@ -142,8 +147,22 @@ export default function ChatPage() {
         <div ref={bottomRef} />
       </div>
 
+      {!dataReady && <p className="mt-4 px-1 text-xs text-faint">불러오는 중…</p>}
+      {barFailed && loaded && (
+        <p className="mt-4 flex items-center gap-2 px-1 text-xs text-muted">
+          홈바 정보를 불러오지 못해 칵테일 추천은 빠져요
+          <button
+            type="button"
+            onClick={() => void bar.retry()}
+            className="rounded-full border border-line px-2.5 py-1 font-medium text-wine-700"
+          >
+            홈바 다시 불러오기
+          </button>
+        </p>
+      )}
+
       <form
-        className="sticky bottom-20 mt-4 flex gap-2"
+        className="sticky bottom-20 mt-2 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault()
           void send(input)
