@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
 import {
   AI_KEY_STORAGE,
   clearAiKey,
@@ -13,6 +13,7 @@ describe('keyStore', () => {
     localStorage.clear()
     sessionStorage.clear()
   })
+  afterEach(() => vi.restoreAllMocks())
 
   it('remember=true면 localStorage에 trim해서 저장', () => {
     saveAiKey({ provider: 'gemini', apiKey: '  AIza-test-1234  ' }, true)
@@ -41,6 +42,15 @@ describe('keyStore', () => {
     expect(loadAiKey()).toBeNull()
     localStorage.setItem(AI_KEY_STORAGE, JSON.stringify({ provider: 'gemini', apiKey: '' }))
     expect(loadAiKey()).toBeNull()
+  })
+
+  it('저장 성공은 true, 저장소가 throw하면 false', () => {
+    expect(saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)).toBe(true)
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota')
+    })
+    expect(saveAiKey({ provider: 'gemini', apiKey: 'k2' }, true)).toBe(false)
+    expect(saveAiKey({ provider: 'gemini', apiKey: 'k2' }, false)).toBe(false)
   })
 
   it('공백뿐인 키 저장은 거부', () => {

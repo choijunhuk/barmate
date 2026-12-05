@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { testAiKey, aiErrorView } from '../../lib/ai'
-import { loadAiKey, saveAiKey, clearAiKey, maskKey } from '../../lib/ai/keyStore'
+import { loadAiKey, saveAiKey, clearAiKey, isKeyRemembered, maskKey } from '../../lib/ai/keyStore'
 import { PROVIDER_LABEL, KEY_GUIDE_URL } from '../../lib/ai/providers'
 import type { AiKey, AiProvider } from '../../lib/ai/types'
 import { Button } from '../../components/ui/primitives'
@@ -25,6 +25,19 @@ const GUIDE_STEPS: Record<AiProvider, string[]> = {
 const GEMINI_NOTICE =
   '무료 Gemini 키로 보낸 사진·질문은 Google이 서비스 개선에 쓸 수 있고 사람이 검토할 수도 있어요. 민감한 정보는 보내지 마세요.'
 
+const BAD_CHARS_MESSAGE = '키에 공백이나 사용할 수 없는 문자가 있어요. 다시 복사해 붙여넣어 주세요'
+const WRONG_PROVIDER_MESSAGE = '선택한 AI 회사와 다른 회사의 키 같아요. 위에서 회사를 확인해주세요'
+const SAVE_FAILED_MESSAGE = '이 기기에 키를 저장하지 못했어요. 브라우저 저장공간 설정을 확인해주세요'
+const SESSION_ONLY_NOTICE = '기억하기가 꺼져 있어 이 탭을 닫으면 키가 지워져요'
+
+// 요청을 보내기 전에 걸러낸다 — 다른 회사로 키를 보내면 유출이고, 헤더에 못 쓰는 문자는 fetch가 TypeError를 낸다
+function keyFormatError(provider: AiProvider, key: string): string | null {
+  if (!/^[\x21-\x7E]+$/.test(key)) return BAD_CHARS_MESSAGE
+  if (provider === 'gemini' && key.startsWith('sk-ant-')) return WRONG_PROVIDER_MESSAGE
+  if (provider === 'claude' && key.startsWith('AIza')) return WRONG_PROVIDER_MESSAGE
+  return null
+}
+
 type TestState = { kind: 'idle' } | { kind: 'testing' } | { kind: 'ok' } | { kind: 'error'; message: string }
 
 export default function AiKeySettingsPage() {
@@ -33,6 +46,7 @@ export default function AiKeySettingsPage() {
   const [apiKey, setApiKey] = useState('')
   const [remember, setRemember] = useState(true)
   const [test, setTest] = useState<TestState>({ kind: 'idle' })
+  const [saveFailed, setSaveFailed] = useState(false)
 
   // 진행 중인 테스트 결과가 아직 유효한지(제공사·키 그대로인지) 확인용
   const latest = useRef({ provider, key: apiKey.trim() })
@@ -45,6 +59,11 @@ export default function AiKeySettingsPage() {
 
   async function runTest() {
     const tested = { provider, key: trimmed }
+    const formatError = keyFormatError(tested.provider, tested.key)
+    if (formatError) {
+      setTest({ kind: 'error', message: formatError })
+      return
+    }
     setTest({ kind: 'testing' })
     let next: TestState
     try {
@@ -62,7 +81,11 @@ export default function AiKeySettingsPage() {
   }
 
   function save() {
-    saveAiKey({ provider, apiKey: trimmed }, remember)
+    if (!saveAiKey({ provider, apiKey: trimmed }, remember)) {
+      setSaveFailed(true)
+      return
+    }
+    setSaveFailed(false)
     setSaved(loadAiKey())
     setApiKey('')
     setTest({ kind: 'idle' })
@@ -84,6 +107,7 @@ export default function AiKeySettingsPage() {
           <p className="text-sm text-muted">저장된 키</p>
           <p className="font-medium text-ink">{PROVIDER_LABEL[saved.provider]}</p>
           <p className="font-mono text-sm text-ink">{maskKey(saved.apiKey)}</p>
+          {!isKeyRemembered() && <p className="text-sm text-muted">{SESSION_ONLY_NOTICE}</p>}
           <Button variant="secondary" size="sm" onClick={remove}>
             키 삭제
           </Button>
@@ -100,6 +124,7 @@ export default function AiKeySettingsPage() {
               onChange={(e) => {
                 setProvider(e.target.value as AiProvider)
                 setTest({ kind: 'idle' })
+                setSaveFailed(false)
               }}
               className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink"
             >
@@ -124,6 +149,7 @@ export default function AiKeySettingsPage() {
               onChange={(e) => {
                 setApiKey(e.target.value)
                 setTest({ kind: 'idle' })
+                setSaveFailed(false)
               }}
               className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink"
             />
@@ -155,6 +181,7 @@ export default function AiKeySettingsPage() {
             {testing && <p className="text-muted">연결 확인 중…</p>}
             {test.kind === 'ok' && <p className="font-medium text-green-700">✅ 연결됨</p>}
             {test.kind === 'error' && <p className="text-wine-700">{test.message}</p>}
+            {saveFailed && <p className="text-wine-700">{SAVE_FAILED_MESSAGE}</p>}
           </div>
         </section>
       )}

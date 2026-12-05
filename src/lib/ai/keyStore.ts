@@ -49,15 +49,17 @@ export function loadAiKey(): AiKey | null {
   return null
 }
 
-export function saveAiKey(key: AiKey, remember: boolean): void {
+// 저장에 성공하면 true, 저장소가 막혀 있으면 false (호출자가 사용자에게 알린다)
+export function saveAiKey(key: AiKey, remember: boolean): boolean {
   const apiKey = key.apiKey.trim()
   if (!apiKey) throw new Error('API 키가 비어 있어요')
   clearAiKey()
   const value = JSON.stringify({ provider: key.provider, apiKey })
   try {
     ;(remember ? localStorage : sessionStorage).setItem(AI_KEY_STORAGE, value)
+    return true
   } catch {
-    // 저장 실패 — 이번 세션에선 키를 기억하지 못함
+    return false
   }
 }
 
