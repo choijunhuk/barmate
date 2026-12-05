@@ -61,7 +61,7 @@ export default function ChatPage() {
     setMessages((m) => [...m, { role: 'user', text: message }])
     setBusy(true)
     try {
-      const r = await chatWine(message)
+      const r = await chatWine(message, { wines, canMake: bar.canMakeContext() })
       setMessages((m) => [
         ...m,
         { role: 'assistant', text: r.reply, wineIds: r.recommendations },
