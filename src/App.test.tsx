@@ -16,6 +16,7 @@ const routes = [
   '/spirits',
   '/cocktail/gin-tonic',
   '/spirit/suntory-kakubin',
+  '/settings/ai',
 ]
 
 describe('route shell', () => {
