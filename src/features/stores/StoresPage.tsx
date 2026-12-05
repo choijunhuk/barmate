@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import type { Store, StoreInventory } from '../../types'
 import { data } from '../../lib/data'
 import { SEOUL_REGIONS, distanceKm, formatDistance, getCurrentPosition } from '../../lib/geo'
@@ -62,6 +62,9 @@ export default function StoresPage() {
   return (
     <div className="p-4">
       <h1 className="px-1 text-xl font-bold font-display">픽업 매장 찾기</h1>
+      <Link to="/bars" className="mt-1 block px-1 text-sm text-wine-700 underline">
+        마시러 갈 곳을 찾나요? → 주변 바
+      </Link>
       {wine && (
         <p className="mt-1 px-1 text-sm text-muted">
           <b className="text-wine-700">{wine.name_ko}</b> 재고가 있는 매장이에요

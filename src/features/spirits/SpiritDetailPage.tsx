@@ -9,6 +9,7 @@ import { formatKrw } from '../../components/ui/WineCard'
 import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
 import { DetailHeader } from '../../components/ui/DetailHeader'
 import { Button } from '../../components/ui/primitives'
+import { kindForSpiritCategory } from '../../lib/barPlace'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { SPIRIT_CATEGORY_LABEL } from './SpiritsPage'
@@ -236,6 +237,12 @@ export default function SpiritDetailPage() {
           className="rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
         >
           🧰 내 바에 추가
+        </Link>
+        <Link
+          to={`/bars?kind=${kindForSpiritCategory(spirit.category)}`}
+          className="col-span-2 rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+        >
+          🥃 바에서 마시기
         </Link>
       </div>
     </div>
