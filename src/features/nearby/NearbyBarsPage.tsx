@@ -110,10 +110,9 @@ export default function NearbyBarsPage() {
   }, [])
   const onRecordVisit = useCallback(
     (item: BarListItem) => {
-      track('bars_record_visit', { tab })
       navigate('/cellar', { state: { addPlace: item.place } })
     },
-    [navigate, tab],
+    [navigate],
   )
   const selectTab = (next: BarTab) => {
     const p = new URLSearchParams(params)
@@ -136,7 +135,7 @@ export default function NearbyBarsPage() {
   if (entries === null || (hasKey && status === 'loading')) {
     body = <ListSkeleton />
   } else if (!hasKey) {
-    const visited = visitedList(visits, center)
+    const visited = visitedList(visits, center).filter((i) => tab === 'recommend' || i.place.kind === tab)
     body = (
       <div className="mt-4 space-y-2">
         <p className="rounded-2xl bg-surface-2 p-3 text-center text-xs text-faint">
@@ -217,24 +216,22 @@ export default function NearbyBarsPage() {
         </div>
       )}
 
-      {hasKey && (
-        <div role="tablist" className="mt-3 flex gap-2">
-          {TABS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              role="tab"
-              aria-selected={t === tab}
-              onClick={() => selectTab(t)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                t === tab ? 'bg-wine-700 text-white' : 'bg-surface-2 text-muted'
-              }`}
-            >
-              {tabLabel(t)}
-            </button>
-          ))}
-        </div>
-      )}
+      <div role="tablist" className="mt-3 flex gap-2">
+        {TABS.map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            aria-selected={t === tab}
+            onClick={() => selectTab(t)}
+            className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+              t === tab ? 'bg-wine-700 text-white' : 'bg-surface-2 text-muted'
+            }`}
+          >
+            {tabLabel(t)}
+          </button>
+        ))}
+      </div>
 
       {body}
     </div>

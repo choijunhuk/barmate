@@ -224,4 +224,37 @@ describe('NearbyBarsPage', () => {
     renderPage()
     expect(await screen.findByTestId('map')).toHaveAttribute('data-count', '3')
   })
+
+  it('clicking 여기서 마셨어요 does not track bars_record_visit', async () => {
+    renderPage()
+    const card = (await screen.findByText('와인바 A')).closest('[id^="bar-"]') as HTMLElement
+    await userEvent.click(within(card).getByRole('button', { name: '여기서 마셨어요' }))
+    await screen.findByTestId('state')
+    expect(vi.mocked(track).mock.calls.some(([e]) => e === 'bars_record_visit')).toBe(false)
+  })
+
+  describe('without a Kakao key', () => {
+    beforeEach(() => {
+      vi.stubEnv('VITE_KAKAO_MAP_KEY', '')
+      setCellar([
+        entry('e1', { custom_wine_name: '하우스 와인', place: toBarPlace(bar('v1', '가본 와인바', 'wine', 0)) }),
+        entry('e2', { cocktail_id: 'c1', place: toBarPlace(bar('v2', '가본 칵테일바', 'cocktail', 0)) }),
+      ])
+    })
+
+    it('renders tabs and selects the kind from the url', async () => {
+      renderPage('/bars?kind=cocktail')
+      expect(await screen.findByRole('tab', { name: '칵테일바' })).toHaveAttribute('aria-selected', 'true')
+      expect(track).not.toHaveBeenCalled()
+    })
+
+    it('kind tab shows only that kind; recommend shows all', async () => {
+      renderPage('/bars?kind=cocktail')
+      expect(await screen.findByText('가본 칵테일바')).toBeInTheDocument()
+      expect(screen.queryByText('가본 와인바')).toBeNull()
+      await userEvent.click(screen.getByRole('tab', { name: '추천' }))
+      expect(await screen.findByText('가본 와인바')).toBeInTheDocument()
+      expect(screen.getByText('가본 칵테일바')).toBeInTheDocument()
+    })
+  })
 })
