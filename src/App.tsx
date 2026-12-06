@@ -14,6 +14,7 @@ const CellarPage = lazy(() => import('./features/cellar/CellarPage'))
 const PartyPage = lazy(() => import('./features/party/PartyPage'))
 const GiftPage = lazy(() => import('./features/gift/GiftPage'))
 const ScanPage = lazy(() => import('./features/scan/ScanPage'))
+const MenuScanPage = lazy(() => import('./features/menu/MenuScanPage'))
 const ChatPage = lazy(() => import('./features/chat/ChatPage'))
 const GuidePage = lazy(() => import('./features/guide/GuidePage'))
 const SharePage = lazy(() => import('./features/share/SharePage'))
@@ -46,6 +47,7 @@ function App() {
                 <Route path="/party" element={<PartyPage />} />
                 <Route path="/gift" element={<GiftPage />} />
                 <Route path="/scan" element={<ScanPage />} />
+                <Route path="/menu-scan" element={<MenuScanPage />} />
                 <Route path="/chat" element={<ChatPage />} />
                 <Route path="/guide/*" element={<GuidePage />} />
                 <Route path="/share/:code" element={<SharePage />} />
