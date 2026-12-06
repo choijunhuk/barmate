@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Outlet, NavLink, Link } from 'react-router-dom'
 import AgeGate from './AgeGate'
+import InstallButton from './InstallButton'
 import { useThemeStore } from '../../stores/useThemeStore'
 import { watchForUpdate } from '../../lib/pwa'
 
@@ -81,6 +82,7 @@ export default function Layout() {
           Bar<span className="text-copper-500">Mate</span>
         </Link>
         <div className="flex items-center">
+          <InstallButton />
           <Link
             to="/settings/ai"
             aria-label="AI 키 설정"
