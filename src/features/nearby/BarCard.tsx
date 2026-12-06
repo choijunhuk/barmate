@@ -61,7 +61,7 @@ export default function BarCard({ item, selected, showVisitDrinks, onRecordVisit
         <button
           type="button"
           onClick={() => onRecordVisit(item)}
-          className="rounded-full bg-wine-700 px-3 py-1.5 text-xs font-medium text-white"
+          className="rounded-full border border-transparent bg-wine-700 px-3 py-1.5 text-xs font-medium text-white"
         >
           여기서 마셨어요
         </button>

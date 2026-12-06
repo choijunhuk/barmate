@@ -93,6 +93,15 @@ describe('AI 공개 API', () => {
     expect(generate).not.toHaveBeenCalled()
   })
 
+  it('네트워크 실패는 기능별 문구가 아니라 공통 연결 안내', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockRejectedValue(new AiError('network'))
+    const NET = '인터넷 연결이 불안정해요. 연결을 확인하고 다시 시도해주세요'
+    await expect(chatWine('추천', { wines: [frontera], canMake: emptyCtx })).rejects.toThrow(NET)
+    const menu = await scanMenu(photo()).catch((e) => e)
+    expect(menu).toMatchObject({ kind: 'network', message: NET })
+  })
+
   it('제공사 에러는 사용자 문구로 바뀐다', async () => {
     saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
     vi.mocked(generate).mockRejectedValue(new AiError('rate_limited'))

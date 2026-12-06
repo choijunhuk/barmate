@@ -17,11 +17,12 @@ export class AiError extends Error {
   }
 }
 
-// network/bad_response는 기능별 문구를 쓰므로 여기에 없음
+// bad_response는 기능별 문구를 쓰므로 여기에 없음
 export const AI_ERROR_MESSAGE: Partial<Record<AiErrorKind, string>> = {
   invalid_key: '키가 올바르지 않아요. 설정에서 확인해주세요',
   rate_limited: 'AI 회사 사용 한도에 걸렸어요. 잠시 후 다시 시도해주세요',
   billing: 'AI 계정 잔액(크레딧)이 부족해요. 제공사 콘솔에서 확인해주세요',
+  network: '인터넷 연결이 불안정해요. 연결을 확인하고 다시 시도해주세요',
 }
 
 export interface AiImage {
