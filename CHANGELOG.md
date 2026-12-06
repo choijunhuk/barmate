@@ -2,6 +2,13 @@
 
 이 파일은 [release-please](https://github.com/googleapis/release-please)가 main 머지 시 커밋 메시지로 자동 갱신합니다.
 
+## [0.5.1](https://github.com/choijunhuk/barmate/compare/v0.5.0...v0.5.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **nearby:** 주변 바 분류를 실제 Kakao 분류에 맞춤 ([#21](https://github.com/choijunhuk/barmate/issues/21)) ([d3b9084](https://github.com/choijunhuk/barmate/commit/d3b90841d2464c042d8589862b18e33e809d3135))
+
 ## [0.5.0](https://github.com/choijunhuk/barmate/compare/v0.4.0...v0.5.0) (2026-12-06)
 
 
