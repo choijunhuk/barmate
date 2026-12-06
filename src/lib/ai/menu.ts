@@ -1,0 +1,143 @@
+import type { SpiritCategory } from '../../types'
+
+export type MenuKind = 'cocktail' | 'wine' | 'spirit' | 'beer' | 'non_alcoholic' | 'other'
+export type MenuStrength = 'light' | 'medium' | 'strong'
+
+export interface MenuItem {
+  name: string
+  name_ko: string | null
+  kind: MenuKind
+  base: SpiritCategory | null
+  sweetness: number | null
+  strength: MenuStrength | null
+  price_krw: number | null
+  desc: string | null
+}
+
+export type DrinkKind = 'wine' | 'spirit' | 'cocktail'
+
+export interface MenuMatch {
+  kind: DrinkKind
+  id: string
+  name_ko: string
+}
+
+type Named = { id: string; name_ko: string; name_en: string }
+
+export interface MenuDb {
+  wines: (Named & { sweetness: number })[]
+  spirits: (Named & { sweetness: number; category: SpiritCategory })[]
+  cocktails: (Named & { sweetness: number; base_spirit_category: SpiritCategory })[]
+}
+
+export const MENU_SYSTEM = `너는 바 메뉴판 판독기다. 사진에 적힌 술 메뉴를 모두 찾아 JSON만 출력한다.
+형식: {"items": [{"name": string, "name_ko": string|null, "kind": "cocktail"|"wine"|"spirit"|"beer"|"non_alcoholic"|"other", "base": "whisky"|"gin"|"rum"|"vodka"|"tequila"|"liqueur"|"brandy"|"soju_premium"|"other"|null, "sweetness": 1-5|null, "strength": "light"|"medium"|"strong"|null, "price_krw": number|null, "desc": string|null}]}
+- 술 항목만. 음식·안주·디저트는 제외
+- name은 메뉴판에 적힌 그대로. 한글 표기가 따로 있으면 name_ko, 없으면 null
+- sweetness(단맛 1–5)와 strength(도수감)는 설명이나 잘 알려진 레시피로 추정하고, 모르면 null
+- base는 칵테일·스피릿의 베이스 술 종류. 위 목록에 없거나 모르면 null
+- price_krw는 원 단위 정수. 가격이 천 원 단위로 보이면(예: 18) ×1000, 애매하면 null
+- desc는 메뉴판에 적힌 짧은 설명. 없으면 null
+- 최대 40개
+- 술 메뉴가 하나도 없으면 {"items": []}
+- JSON 외 텍스트 금지`
+
+export const MENU_USER_TEXT = '이 메뉴판의 술 메뉴를 모두 알려줘.'
+export const MENU_MAX_TOKENS = 3000
+export const MENU_PAGE_LIMIT = 40
+export const MENU_TOTAL_LIMIT = 80
+
+const TEXT_MAX = 60
+const KINDS: readonly MenuKind[] = ['cocktail', 'wine', 'spirit', 'beer', 'non_alcoholic', 'other']
+const BASES: readonly SpiritCategory[] = ['whisky', 'gin', 'rum', 'vodka', 'tequila', 'liqueur', 'brandy', 'soju_premium', 'other']
+const STRENGTHS: readonly MenuStrength[] = ['light', 'medium', 'strong']
+const MIN_MATCH_LEN = 3
+
+export function normalizeName(s: string): string {
+  return s.trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+// 모델 출력은 믿지 않는다 — 문자열은 trim·길이 제한, 숫자는 유한한 number만.
+const text = (v: unknown): string | null => {
+  if (typeof v !== 'string') return null
+  const t = v.trim().slice(0, TEXT_MAX).trim()
+  return t === '' ? null : t
+}
+
+const oneOf = <T extends string>(v: unknown, allowed: readonly T[]): T | null =>
+  typeof v === 'string' && (allowed as readonly string[]).includes(v) ? (v as T) : null
+
+const intInRange = (v: unknown, min: number, max: number): number | null => {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return null
+  const n = Math.round(v)
+  return n >= min && n <= max ? n : null
+}
+
+export function parseMenuItems(raw: unknown): MenuItem[] {
+  const list = (raw as { items?: unknown } | null)?.items
+  if (!Array.isArray(list)) return []
+  const out: MenuItem[] = []
+  const seen = new Set<string>()
+  for (const entry of list) {
+    if (out.length >= MENU_PAGE_LIMIT) break
+    if (typeof entry !== 'object' || entry === null) continue
+    const r = entry as Record<string, unknown>
+    const name = text(r.name)
+    if (!name) continue
+    const key = normalizeName(name)
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push({
+      name,
+      name_ko: text(r.name_ko),
+      kind: oneOf(r.kind, KINDS) ?? 'other',
+      base: oneOf(r.base, BASES),
+      sweetness: intInRange(r.sweetness, 1, 5),
+      strength: oneOf(r.strength, STRENGTHS),
+      price_krw: intInRange(r.price_krw, 1000, 1_000_000),
+      desc: text(r.desc),
+    })
+  }
+  return out
+}
+
+export function mergeMenuItems(prev: MenuItem[], next: MenuItem[]): MenuItem[] {
+  const merged = [...prev]
+  const seen = new Set(prev.map((i) => normalizeName(i.name)))
+  for (const i of next) {
+    if (merged.length >= MENU_TOTAL_LIMIT) break
+    const key = normalizeName(i.name)
+    if (seen.has(key)) continue
+    seen.add(key)
+    merged.push(i)
+  }
+  return merged
+}
+
+// 3글자 미만은 includes가 아무 이름에나 붙으므로 비교에서 뺀다.
+const usable = (names: (string | null | undefined)[]): string[] =>
+  names.map((n) => normalizeName(n ?? '')).filter((n) => n.length >= MIN_MATCH_LEN)
+
+export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
+  let kind: DrinkKind
+  let rows: Named[]
+  if (item.kind === 'cocktail') {
+    kind = 'cocktail'
+    rows = db.cocktails
+  } else if (item.kind === 'wine') {
+    kind = 'wine'
+    rows = db.wines
+  } else if (item.kind === 'spirit') {
+    kind = 'spirit'
+    rows = db.spirits
+  } else {
+    return null
+  }
+  const mine = usable([item.name, item.name_ko])
+  if (mine.length === 0) return null
+  const theirs = (r: Named) => usable([r.name_en, r.name_ko])
+  const hit =
+    rows.find((r) => theirs(r).some((t) => mine.includes(t))) ??
+    rows.find((r) => theirs(r).some((t) => mine.some((m) => m.includes(t) || t.includes(m))))
+  return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
+}

@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest'
+import { mergeMenuItems, matchMenuItem, parseMenuItems, type MenuDb, type MenuItem } from './menu'
+
+describe('parseMenuItems', () => {
+  it('items가 배열이 아니면 빈 배열', () => {
+    expect(parseMenuItems(null)).toEqual([])
+    expect(parseMenuItems({})).toEqual([])
+    expect(parseMenuItems({ items: 'x' })).toEqual([])
+    expect(parseMenuItems({ items: null })).toEqual([])
+  })
+  it('이름이 없거나 공백이면 버리고, 이름·설명은 trim 후 60자', () => {
+    const long = 'a'.repeat(70)
+    const r = parseMenuItems({ items: [{ name: '  ' }, { kind: 'wine' }, { name: ` ${long} `, desc: long }] })
+    expect(r).toHaveLength(1)
+    expect(r[0].name).toBe('a'.repeat(60))
+    expect(r[0].desc).toBe('a'.repeat(60))
+  })
+  it('허용 밖 kind는 other, base·strength는 null, name_ko 공백은 null', () => {
+    const [i] = parseMenuItems({ items: [{ name: 'A', name_ko: ' ', kind: 'shot', base: 'sake', strength: 'xx' }] })
+    expect(i).toEqual({ name: 'A', name_ko: null, kind: 'other', base: null, sweetness: null, strength: null, price_krw: null, desc: null })
+  })
+  it('sweetness는 숫자를 반올림해 1–5만', () => {
+    const s = (v: unknown) => parseMenuItems({ items: [{ name: 'A', sweetness: v }] })[0].sweetness
+    expect(s(3.6)).toBe(4)
+    expect(s(0)).toBeNull()
+    expect(s(6)).toBeNull()
+    expect(s('3')).toBeNull()
+  })
+  it('price_krw는 숫자를 반올림해 1,000–1,000,000만 (천 원 단위 "18"은 null)', () => {
+    const p = (v: unknown) => parseMenuItems({ items: [{ name: 'A', price_krw: v }] })[0].price_krw
+    expect(p(18000)).toBe(18000)
+    expect(p(18000.4)).toBe(18000)
+    expect(p(18)).toBeNull()
+    expect(p(2_000_000)).toBeNull()
+    expect(p('18000')).toBeNull()
+  })
+  it('정규화 이름이 같으면 처음 것만, 최대 40개', () => {
+    expect(parseMenuItems({ items: [{ name: 'Negroni' }, { name: ' negroni ' }] })).toHaveLength(1)
+    const many = Array.from({ length: 45 }, (_, n) => ({ name: `Drink ${n}` }))
+    expect(parseMenuItems({ items: many })).toHaveLength(40)
+  })
+})
+
+const item = (name: string, extra: Partial<MenuItem> = {}): MenuItem => ({
+  name,
+  name_ko: null,
+  kind: 'cocktail',
+  base: null,
+  sweetness: null,
+  strength: null,
+  price_krw: null,
+  desc: null,
+  ...extra,
+})
+
+describe('mergeMenuItems', () => {
+  it('기존 순서 유지, 새 이름만 뒤에, 합계 80개', () => {
+    const merged = mergeMenuItems([item('A'), item('B')], [item('b'), item('C')])
+    expect(merged.map((i) => i.name)).toEqual(['A', 'B', 'C'])
+
+    const prev = Array.from({ length: 70 }, (_, n) => item(`Old ${n}`))
+    const next = Array.from({ length: 20 }, (_, n) => item(`New ${n}`))
+    const all = mergeMenuItems(prev, next)
+    expect(all).toHaveLength(80)
+    expect(all[69].name).toBe('Old 69')
+    expect(all[79].name).toBe('New 9')
+  })
+})
+
+describe('matchMenuItem', () => {
+  const db: MenuDb = {
+    cocktails: [
+      { id: 'martini', name_en: 'Martini', name_ko: '마티니', sweetness: 1, base_spirit_category: 'gin' },
+      { id: 'espresso-martini', name_en: 'Espresso Martini', name_ko: '에스프레소 마티니', sweetness: 3, base_spirit_category: 'vodka' },
+      { id: 'negroni', name_en: 'Negroni', name_ko: '네그로니', sweetness: 2, base_spirit_category: 'gin' },
+    ],
+    spirits: [{ id: 'negroni-spirit', name_en: 'Negroni Bitter', name_ko: '네그로니 비터', sweetness: 2, category: 'liqueur' }],
+    wines: [{ id: 'frontera', name_en: 'Frontera Cabernet Sauvignon', name_ko: '프론테라 카베르네 소비뇽', sweetness: 1 }],
+  }
+  it('칵테일은 칵테일 목록에서만 찾는다', () => {
+    expect(matchMenuItem(item('Negroni', { kind: 'cocktail' }), db)).toEqual({ kind: 'cocktail', id: 'negroni', name_ko: '네그로니' })
+  })
+  it('정확히 같은 이름이 부분일치보다 먼저', () => {
+    expect(matchMenuItem(item('Espresso Martini'), db)?.id).toBe('espresso-martini')
+  })
+  it('부분일치는 양방향, 한글 이름으로도 찾는다', () => {
+    expect(matchMenuItem(item('House Negroni'), db)?.id).toBe('negroni')
+    expect(matchMenuItem(item('Signature', { name_ko: '네그로니' }), db)?.id).toBe('negroni')
+    expect(matchMenuItem(item('Frontera', { kind: 'wine' }), db)).toEqual({
+      kind: 'wine',
+      id: 'frontera',
+      name_ko: '프론테라 카베르네 소비뇽',
+    })
+  })
+  it('3글자 미만 이름은 매칭하지 않는다', () => {
+    expect(matchMenuItem(item('Ma', { name_ko: '마' }), db)).toBeNull()
+  })
+  it('beer·non_alcoholic·other는 null', () => {
+    for (const kind of ['beer', 'non_alcoholic', 'other'] as const) {
+      expect(matchMenuItem(item('Negroni', { kind }), db)).toBeNull()
+    }
+  })
+})
