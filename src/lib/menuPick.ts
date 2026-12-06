@@ -12,14 +12,20 @@ export const MENU_PICK_LIMIT = 3
 const KIND_LABEL: Record<DrinkKind, string> = { cocktail: '칵테일', wine: '와인', spirit: '스피릿' }
 const DRINK_KINDS: readonly DrinkKind[] = ['cocktail', 'wine', 'spirit']
 
+// 평점과 기록의 최신순 위치(0이 가장 최근). id와 이름 두 경로로 찾은 평점 중 더 최근 것을 고를 때 쓴다.
+export interface RatedRecord {
+  rating: number
+  rank: number
+}
+
 export interface MenuTaste {
   kind: Record<DrinkKind, number>
   base: Partial<Record<SpiritCategory, number>>
   sweetness: number | null
-  ratedById: Map<string, number> // `${kind}:${id}` → 가장 최근 평점
-  ratedByName: Map<string, number> // normalizeName(이름) → 가장 최근 평점
-  tonightById: Map<string, number> // 오늘 밤 기록한 술의 `${kind}:${id}` → 오늘 밤 가장 최근 평점
-  tonightByName: Map<string, number> // 오늘 밤 기록한 술의 normalizeName(이름) → 오늘 밤 가장 최근 평점
+  ratedById: Map<string, RatedRecord> // `${kind}:${id}` → 가장 최근 평점
+  ratedByName: Map<string, RatedRecord> // normalizeName(이름) → 가장 최근 평점
+  tonightById: Map<string, RatedRecord> // 오늘 밤 기록한 술의 `${kind}:${id}` → 오늘 밤 가장 최근 평점
+  tonightByName: Map<string, RatedRecord> // 오늘 밤 기록한 술의 normalizeName(이름) → 오늘 밤 가장 최근 평점
   hasSignal: boolean
 }
 
@@ -98,23 +104,24 @@ export function computeMenuTaste(
   const tonight = tonightDates(now)
 
   // 평가 기록: 창 제한 없이, 최신 기록이 이긴다 (최신순이라 먼저 들어간 값을 유지).
-  const ratedById = new Map<string, number>()
-  const ratedByName = new Map<string, number>()
-  const tonightById = new Map<string, number>()
-  const tonightByName = new Map<string, number>()
-  for (const e of sorted) {
+  const ratedById = new Map<string, RatedRecord>()
+  const ratedByName = new Map<string, RatedRecord>()
+  const tonightById = new Map<string, RatedRecord>()
+  const tonightByName = new Map<string, RatedRecord>()
+  for (const [rank, e] of sorted.entries()) {
     const idKey = entryIdKey(e)
     const isTonight = tonight.has(e.drank_at.slice(0, 10))
-    if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, e.rating)
-    if (idKey && isTonight && !tonightById.has(idKey)) tonightById.set(idKey, e.rating)
+    const rec: RatedRecord = { rating: e.rating, rank }
+    if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, rec)
+    if (idKey && isTonight && !tonightById.has(idKey)) tonightById.set(idKey, rec)
     const resolved = resolveEntry(e, db)
     // 한글·영문 이름 모두로 찾는다 (AI가 종류를 잘못 읽어 DB 매칭이 안 돼도 영문 메뉴 이름으로 평점을 찾도록)
     const names = resolved ? [resolved.name_ko, resolved.name_en] : idKey ? [] : [e.custom_wine_name ?? '']
     for (const n of names) {
       const name = normalizeName(n ?? '')
       if (!name) continue
-      if (!ratedByName.has(name)) ratedByName.set(name, e.rating)
-      if (isTonight && !tonightByName.has(name)) tonightByName.set(name, e.rating)
+      if (!ratedByName.has(name)) ratedByName.set(name, rec)
+      if (isTonight && !tonightByName.has(name)) tonightByName.set(name, rec)
     }
   }
 
@@ -146,23 +153,26 @@ export function computeMenuTaste(
   return { kind, base, sweetness, ratedById, ratedByName, tonightById, tonightByName, hasSignal }
 }
 
-// DB 매칭 id를 먼저, 없으면 메뉴 이름(영문·한글)으로 평점을 찾는다.
+// DB 매칭 id와 메뉴 이름(영문·한글)으로 찾은 평점 중 가장 최근 기록의 평점.
+// (DB에서 고른 기록 뒤에 같은 술을 이름으로 직접 입력했다면 그 나중 평점이 이긴다)
 function lookupRating(
   item: MenuItem,
   match: MenuMatch | null,
-  byId: Map<string, number>,
-  byName: Map<string, number>,
+  byId: Map<string, RatedRecord>,
+  byName: Map<string, RatedRecord>,
 ): number | null {
+  const hits: RatedRecord[] = []
   if (match) {
     const r = byId.get(`${match.kind}:${match.id}`)
-    if (r !== undefined) return r
+    if (r) hits.push(r)
   }
   for (const name of [item.name, item.name_ko]) {
     if (!name) continue
     const r = byName.get(normalizeName(name))
-    if (r !== undefined) return r
+    if (r) hits.push(r)
   }
-  return null
+  if (hits.length === 0) return null
+  return hits.reduce((newest, r) => (r.rank < newest.rank ? r : newest)).rating
 }
 
 function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): MenuRow {

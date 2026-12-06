@@ -110,7 +110,7 @@ docs/             # 데이터 수급 전략 등
 | `places.ts` | Kakao 장소 검색(`searchNearbyBars`·`searchBarsByKeyword`) → 술집만 골라 `BarPlace`로 변환, `category_name` 기반 바 종류 분류 |
 | `barTaste.ts` | 최근 셀러 기록 30건으로 바 종류(와인/칵테일/위스키) 취향 순서 계산 → `/bars` 추천 탭 정렬 |
 | `barVisits.ts` | 셀러 기록의 `place` 스냅샷을 바별 방문(횟수·평균 평점·마신 술)으로 집계, "다시 갈 만한 곳" 판정 |
-| `menuPick.ts` | 메뉴판 추천 — 셀러 최근 30건으로 취향(종류·베이스·단맛) 계산(`computeMenuTaste`)하고 메뉴 항목 점수·이유를 매김(`rankMenu`). 전부 기기 안에서 계산하며 제공사 코드는 import하지 않는다 |
+| `menuPick.ts` | 메뉴판 추천 — 셀러 최근 30건으로 취향(종류·베이스·단맛) 계산(`computeMenuTaste`)하고 메뉴 항목 점수·이유를 매김(`rankMenu`). 과거 평점은 DB id·이름 두 경로 중 가장 최근 기록 것을 쓴다. 전부 기기 안에서 계산하며 제공사 코드는 import하지 않는다 |
 | `alcohol.ts` | 도수 트래커 — 주간 순수 알코올 g 환산, 절주 톤 (조장 문구 금지) |
 
 ## AI (사용자 키 — 브라우저 직접 호출)
@@ -120,7 +120,7 @@ docs/             # 데이터 수급 전략 등
 - `src/lib/ai/keyStore.ts`: 키 저장 — "기억하기" on이면 localStorage, off면 sessionStorage (키 `winemate.aiKey`)
 - `src/lib/ai/providers/`: Gemini·Claude 어댑터. 키는 요청 헤더로만 전송 (URL·로그·analytics·Sentry 제외)
 - `src/lib/ai/label.ts` · `shelf.ts` · `chat.ts`: 서버 함수에서 이전한 프롬프트·DB 매칭·후보 생성
-- `src/lib/ai/menu.ts`: 메뉴판 스캔용 프롬프트(`MENU_SYSTEM`)·응답 정규화·DB 매칭
+- `src/lib/ai/menu.ts`: 메뉴판 스캔용 프롬프트(`MENU_SYSTEM`)·응답 정규화·DB 매칭(정확히 같은 이름 우선, 부분일치는 단어 단위로 가장 구체적인 이름 — `House Espresso Martini`는 Martini가 아니라 Espresso Martini)
 - `src/lib/ai/index.ts`: 공개 API (`scanLabel` / `scanShelf` / `scanMenu` / `chatWine` / `testAiKey`). lazy 라우트에서만 import
 - 설정 화면: `/settings/ai` (키 등록·연결 테스트·삭제)
 - DB 외 와인 추천 방지는 이중 방어 유지: 프롬프트 규칙 + 클라이언트 측 id 필터(`filterRecommendations`)

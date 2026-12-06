@@ -92,6 +92,12 @@ describe('matchMenuItem', () => {
       name_ko: '프론테라 카베르네 소비뇽',
     })
   })
+  it('부분일치 후보가 여럿이면 DB 순서가 아니라 더 구체적인 이름', () => {
+    // DB 순서로는 Martini가 먼저지만, 메뉴 줄에 Espresso Martini가 통째로 들어 있다
+    expect(matchMenuItem(item('House Espresso Martini'), db)?.id).toBe('espresso-martini')
+    expect(matchMenuItem(item('Signature', { name_ko: '시그니처 에스프레소 마티니' }), db)?.id).toBe('espresso-martini')
+    expect(matchMenuItem(item('House Martini'), db)?.id).toBe('martini')
+  })
   it('3글자 미만 이름은 매칭하지 않는다', () => {
     expect(matchMenuItem(item('Ma', { name_ko: '마' }), db)).toBeNull()
   })

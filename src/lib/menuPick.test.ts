@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { CellarEntry, UserProfile } from '../types'
 import type { MenuDb, MenuItem } from './ai/menu'
-import { computeMenuTaste, rankMenu, MENU_PICK_LIMIT, type MenuTaste } from './menuPick'
+import { computeMenuTaste, rankMenu, MENU_PICK_LIMIT, type MenuTaste, type RatedRecord } from './menuPick'
 
 const db: MenuDb = {
   wines: [
@@ -42,6 +42,10 @@ const profile = (o: Partial<UserProfile> = {}): UserProfile => ({
   onboarding_completed: true,
   ...o,
 })
+
+// 목록 순서가 최신순 (rank 0이 가장 최근)
+const ratings = (pairs: [string, number][]): Map<string, RatedRecord> =>
+  new Map(pairs.map(([key, rating], rank) => [key, { rating, rank }]))
 
 function taste(o: Partial<MenuTaste> = {}): MenuTaste {
   return {
@@ -127,10 +131,10 @@ describe('computeMenuTaste', () => {
       null,
       db,
     )
-    expect(t.ratedById.get('cocktail:negroni')).toBe(5)
-    expect(t.ratedByName.get('네그로니')).toBe(5)
-    expect(t.ratedByName.get('house red')).toBe(4)
-    expect(t.ratedById.get('wine:chablis')).toBe(5)
+    expect(t.ratedById.get('cocktail:negroni')?.rating).toBe(5)
+    expect(t.ratedByName.get('네그로니')?.rating).toBe(5)
+    expect(t.ratedByName.get('house red')?.rating).toBe(4)
+    expect(t.ratedById.get('wine:chablis')?.rating).toBe(5)
   })
 
   it('기록·프로필이 없으면 hasSignal false', () => {
@@ -142,7 +146,7 @@ describe('computeMenuTaste', () => {
 
 describe('rankMenu', () => {
   it('전에 ★5 준 술: +6, 이유 첫 조각 "전에 ★5 줬어요"', () => {
-    const t = taste({ ratedById: new Map([['cocktail:negroni', 5]]) })
+    const t = taste({ ratedById: ratings([['cocktail:negroni', 5]]) })
     const { rows } = rankMenu([item({ name: '네그로니', kind: 'cocktail' })], t, db)
     expect(rows[0].pastRating).toBe(5)
     expect(rows[0].score).toBe(6)
@@ -159,7 +163,7 @@ describe('rankMenu', () => {
   it('★2 이하는 추천에서 빠지고 pastRating은 남는다', () => {
     const t = taste({
       kind: { wine: 0, spirit: 0, cocktail: 4 },
-      ratedById: new Map([['cocktail:negroni', 2]]),
+      ratedById: ratings([['cocktail:negroni', 2]]),
     })
     const { rows, picks } = rankMenu([item({ name: '네그로니', kind: 'cocktail' })], t, db)
     expect(rows[0].pastRating).toBe(2)
@@ -167,21 +171,21 @@ describe('rankMenu', () => {
   })
 
   it('warn은 평점이 있고 ★2 이하일 때만', () => {
-    const t = taste({ ratedByName: new Map([['bad', 2], ['ok', 3]]) })
+    const t = taste({ ratedByName: ratings([['bad', 2], ['ok', 3]]) })
     const { rows } = rankMenu([item({ name: 'Bad' }), item({ name: 'Ok' }), item({ name: 'New one' })], t, db)
     expect(rows.map((r) => r.warn)).toEqual([true, false, false])
   })
 
   it('영문 이름(name_en)으로도 과거 평점을 찾는다 — AI가 종류를 잘못 읽어도', () => {
     const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5 })], null, db)
-    expect(t.ratedByName.get('negroni')).toBe(5)
+    expect(t.ratedByName.get('negroni')?.rating).toBe(5)
     const { rows } = rankMenu([item({ name: 'Negroni', kind: 'other' })], t, db)
     expect(rows[0].match).toBeNull()
     expect(rows[0].pastRating).toBe(5)
   })
 
   it('★3은 점수·이유 없이 제외도 안 한다', () => {
-    const t = taste({ ratedByName: new Map([['mystery', 3]]), sweetness: 3 })
+    const t = taste({ ratedByName: ratings([['mystery', 3]]), sweetness: 3 })
     const { rows, picks } = rankMenu([item({ name: 'Mystery', sweetness: 3 })], t, db)
     expect(rows[0].pastRating).toBe(3)
     expect(rows[0].score).toBe(1) // 단맛만
@@ -252,7 +256,7 @@ describe('rankMenu', () => {
       kind: { wine: 0, spirit: 0, cocktail: 3 },
       base: { gin: 2 },
       sweetness: 4,
-      ratedById: new Map([['cocktail:negroni', 5]]),
+      ratedById: ratings([['cocktail:negroni', 5]]),
     })
     const { rows } = rankMenu([item({ name: '네그로니', kind: 'cocktail', base: 'gin', sweetness: 4 })], t, db)
     expect(rows[0].reasons).toEqual(['전에 ★5 줬어요', '자주 즐기는 칵테일'])
@@ -263,7 +267,7 @@ describe('rankMenu', () => {
     expect(MENU_PICK_LIMIT).toBe(3)
     const t = taste({
       kind: { wine: 0, spirit: 0, cocktail: 3 },
-      ratedByName: new Map([
+      ratedByName: ratings([
         ['aaa', 4],
         ['bbb', 4],
         ['ccc', 4],
@@ -298,7 +302,7 @@ describe('rankMenu', () => {
   })
 
   it('hasSignal false면 추천은 빈 배열, rows는 전부', () => {
-    const t = taste({ hasSignal: false, ratedByName: new Map([['aaa', 5]]) })
+    const t = taste({ hasSignal: false, ratedByName: ratings([['aaa', 5]]) })
     const { rows, picks } = rankMenu([item({ name: 'AAA' }), item({ name: 'BBB' })], t, db)
     expect(rows).toHaveLength(2)
     expect(picks).toEqual([])
@@ -359,6 +363,36 @@ describe('오늘 마신 술', () => {
     const { rows } = rankMenu([NEGRONI], t, db, { includeTonight: true })
     expect(rows[0].warn).toBe(true)
     expect(rows[0].drankTonight).toBe(true)
+  })
+
+  it('DB 기록보다 나중에 직접 입력한 평점이 이긴다 (오늘 밤이 아니어도)', () => {
+    const LATER = new Date(2026, 11, 8, 21, 0)
+    const NEGRONI_KO = item({ name: 'Negroni', name_ko: '네그로니', kind: 'cocktail', base: 'gin' })
+    const newerByName = computeMenuTaste(
+      [
+        entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-05' }),
+        entry({ custom_wine_name: '네그로니', rating: 1, drank_at: '2026-12-06' }),
+      ],
+      null,
+      db,
+      LATER,
+    )
+    const r = rankMenu([NEGRONI_KO], newerByName, db).rows[0]
+    expect(r.pastRating).toBe(1)
+    expect(r.warn).toBe(true)
+    expect(r.reasons).not.toContain('전에 ★5 줬어요')
+
+    // 반대로 DB 기록이 더 최근이면 DB 평점
+    const newerById = computeMenuTaste(
+      [
+        entry({ custom_wine_name: '네그로니', rating: 1, drank_at: '2026-12-05' }),
+        entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' }),
+      ],
+      null,
+      db,
+      LATER,
+    )
+    expect(rankMenu([NEGRONI_KO], newerById, db).rows[0].pastRating).toBe(5)
   })
 
   it('오늘 이름으로 ★2, 예전에 id로 ★5면 오늘 평점이 기준 — "오늘 ★5"로 올리지 않는다', () => {

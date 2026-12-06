@@ -148,6 +148,15 @@ function partialMatch(m: string, t: string): boolean {
   return !GENERIC_MENU_NAMES.has(m) && containsWholeTokens(t, m) // 메뉴 이름이 더 짧음
 }
 
+// 부분일치가 얼마나 구체적인가: 겹치는 단어가 많을수록, 남는 단어가 적을수록 높다 (일치 안 하면 null).
+// "House Espresso Martini"는 Martini(1단어)보다 Espresso Martini(2단어)에 붙어야 한다.
+function partialScore(m: string, t: string): number | null {
+  if (!partialMatch(m, t)) return null
+  const mw = m.split(' ').length
+  const tw = t.split(' ').length
+  return Math.min(mw, tw) * 100 - Math.abs(mw - tw)
+}
+
 export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   let kind: DrinkKind
   let rows: Named[]
@@ -166,8 +175,21 @@ export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   const mine = usable([item.name, item.name_ko])
   if (mine.length === 0) return null
   const theirs = (r: Named) => usable([r.name_en, r.name_ko])
-  const hit =
-    rows.find((r) => theirs(r).some((t) => mine.includes(t))) ??
-    rows.find((r) => theirs(r).some((t) => mine.some((m) => partialMatch(m, t))))
+  let hit = rows.find((r) => theirs(r).some((t) => mine.includes(t)))
+  if (!hit) {
+    // 부분일치는 가장 구체적인 후보로 (동점이면 DB 순서)
+    let best = -Infinity
+    for (const r of rows) {
+      for (const t of theirs(r)) {
+        for (const m of mine) {
+          const s = partialScore(m, t)
+          if (s !== null && s > best) {
+            best = s
+            hit = r
+          }
+        }
+      }
+    }
+  }
   return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
 }
