@@ -2,10 +2,10 @@
 
 ## 자동 검증 (CI + 스크립트)
 
-- [x] `npm run test` — 단위/통합 529 통과 (51 파일)
-- [x] `npm run e2e` — Playwright 14 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1 · 주변 바 4: 키 없음 안내 / 셀러 📍 / 매장→바 / 칵테일 상세→바 · 메뉴판 스캔 2: 키 없음 안내 / 사진→추천→이걸로 기록)
+- [x] `npm run test` — 단위/통합 590 통과 (57 파일)
+- [x] `npm run e2e` — Playwright 16 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1 · 주변 바 4: 키 없음 안내 / 셀러 📍 / 매장→바 / 칵테일 상세→바 · 메뉴판 스캔 2: 키 없음 안내 / 사진→추천→이걸로 기록 · 매대 스캔 2: 키 없음 안내 / 진열대 사진→채널 대비 %→살 만한 술→상세, AI 요청에 셀러·매장 없음)
 - [x] `npm run verify:seed` — 시드 분포/FK 게이트
-- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 108.0KB)
+- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 108.2KB)
 - [x] `npm run coverage:images` — 이미지 출처 표기 누락 0
 - [x] Lighthouse CI — 성능/접근성 경고 임계값
 
@@ -21,7 +21,7 @@
 ## 배포 시 (크레덴셜 필요 — 별도)
 
 - [ ] Vercel 프로덕션 배포 (`VERCEL_*` 시크릿)
-- [ ] Supabase: `db push`(0001–0012) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
+- [ ] Supabase: `db push`(0001–0013) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
 - [ ] Kakao Maps 키, Sentry DSN(선택)
 - [ ] 모바일 실기기 스모크 — iOS Safari / Android Chrome (E2E는 webkit 모바일 뷰포트로 대체 검증)
 - [ ] Supabase 일일 백업 on 확인 (`docs/security-audit.md`)
@@ -50,6 +50,8 @@ mock 기반 테스트로는 제공사의 실제 응답·CORS·과금 동작을 �
   - [ ] 셀러 폼의 `바 찾기`가 동작하는지
   - [ ] Sentry breadcrumb에 `dapi.kakao.com` 쿼리 스트링(`x`/`y` 좌표)이 없는지 (DSN 설정 시)
 - [ ] **메뉴판 스캔 실키 스모크 (Gemini·Claude 각각)**: 실제 바 메뉴판 사진(한글·영문 혼합)과 잔 와인 리스트(품종 이름만 적힌 메뉴)로 메뉴가 읽히는지, `다음 페이지 추가`로 두 번째 장이 합쳐지는지, 추천 카드의 `이걸로 기록`이 셀러 폼을 미리 채우는지. 가격·이름 오독이 심하면 `MENU_SYSTEM` 프롬프트를 조정한다
+- [ ] **매대 스캔 실키 스모크 (Gemini·Claude 각각)**: 가격표가 함께 보이는 실제 마트 진열대 사진으로 술 이름·가격·용량이 읽히는지, 1L·1.75L 병이 700ml 환산으로 비교되는지, `옆 칸 더 찍기`로 합쳐지는지. 가격 오독이 심하면 `AISLE_SYSTEM` 프롬프트를 조정한다
+- [ ] **매대 스캔 화면 안 카메라 (https, 실기기)**: iOS Safari·Android Chrome에서 `카메라로 찍기` → 후면 카메라 → `찍기`가 동작하는지, 권한 거부 시 `카메라로 진열대 찍기` 대체 버튼이 보이는지, 화면을 떠나면 카메라 표시등이 꺼지는지
 
 ## 배포 아님(로컬/기본 동작)
 
