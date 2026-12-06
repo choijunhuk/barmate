@@ -23,7 +23,7 @@ export interface MenuMatch {
   name_ko: string
 }
 
-type Named = { id: string; name_ko: string; name_en: string }
+export type Named = { id: string; name_ko: string; name_en: string }
 
 export interface MenuDb {
   wines: (Named & { sweetness: number })[]
@@ -172,7 +172,14 @@ export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   } else {
     return null
   }
-  const mine = usable([item.name, item.name_ko])
+  const hit = matchByName([item.name, item.name_ko], rows)
+  return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
+}
+
+// 이름 목록(영문·한글 등)으로 DB 행 하나를 찾는다: 정확히 같은 이름 → 가장 구체적인 단어 단위 부분일치.
+// 메뉴판 스캔과 매대 스캔이 함께 쓴다.
+export function matchByName<T extends Named>(names: (string | null | undefined)[], rows: readonly T[]): T | null {
+  const mine = usable(names)
   if (mine.length === 0) return null
   const theirs = (r: Named) => usable([r.name_en, r.name_ko])
   let hit = rows.find((r) => theirs(r).some((t) => mine.includes(t)))
@@ -191,5 +198,5 @@ export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
       }
     }
   }
-  return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
+  return hit ?? null
 }
