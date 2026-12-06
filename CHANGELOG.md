@@ -2,6 +2,23 @@
 
 이 파일은 [release-please](https://github.com/googleapis/release-please)가 main 머지 시 커밋 메시지로 자동 갱신합니다.
 
+## [0.4.0](https://github.com/choijunhuk/barmate/compare/v0.3.0...v0.4.0) (2026-12-06)
+
+
+### Features
+
+* **aisle:** 매대 스캔 — 진열대를 찍으면 채널 대비 % 비교와 살 만한 술 ([#15](https://github.com/choijunhuk/barmate/issues/15)) ([c18a09e](https://github.com/choijunhuk/barmate/commit/c18a09ef3e8b84264937e704b5e0bb8a97b14f7d))
+* **bars:** 주변 바 추천 — 취향순·다시 갈 만한 곳, 셀러 기록에 마신 바 ([#10](https://github.com/choijunhuk/barmate/issues/10)) ([7b2a28b](https://github.com/choijunhuk/barmate/commit/7b2a28b58528aa725628d1237c331a3cecf57dd6))
+* **byok:** 사용자 개인 AI 키(BYOK)로 브라우저에서 직접 AI 호출 ([#9](https://github.com/choijunhuk/barmate/issues/9)) ([f3307b4](https://github.com/choijunhuk/barmate/commit/f3307b47a5da9572dff7dab4f80c8d5974f95567))
+* **menu:** 바 메뉴판 스캔 — 사진은 내 AI 키로 읽고, 추천은 기기 안에서 ([#11](https://github.com/choijunhuk/barmate/issues/11)) ([82b91d4](https://github.com/choijunhuk/barmate/commit/82b91d4cf5aad031a9317764ce8d7acdc8e407c1))
+* **quality-pass:** 실패 경로 배선·디자인 위계·어드민 검수·합법 어댑터 확장 ([#8](https://github.com/choijunhuk/barmate/issues/8)) ([9bec8b0](https://github.com/choijunhuk/barmate/commit/9bec8b02c7275709c6a5278f14c5844efd69de00))
+* **ui:** 홈 AI 도우미·만 19세 배지·다크모드 히어로 수정, 제품형 README ([#14](https://github.com/choijunhuk/barmate/issues/14)) ([ea065df](https://github.com/choijunhuk/barmate/commit/ea065df302a359314bc05143d14377689793a561))
+
+
+### Bug Fixes
+
+* **pwa:** 첫 방문 시 서비스워커 자동 새로고침 제거 ([#12](https://github.com/choijunhuk/barmate/issues/12)) ([d97ce7a](https://github.com/choijunhuk/barmate/commit/d97ce7a513a49a67c8ca1da15cc6226feda592a2))
+
 ## v0.3.0 — BarMate 프로덕션화 (P0–P5)
 
 - **P0** GitHub PR 워크플로우 + CI/CD (lint·typecheck·test·seed·build, Vercel 배포, Lighthouse CI, release-please)
