@@ -26,6 +26,7 @@ export interface MenuRow {
   index: number
   match: MenuMatch | null
   pastRating: number | null
+  warn: boolean // 전에 ★2 이하로 평가한 술
   score: number
   reasons: string[]
 }
@@ -36,20 +37,20 @@ function ratingWeight(rating: number): number {
   return 0
 }
 
-type Resolved = { kind: DrinkKind; id: string; name_ko: string; sweetness: number; base: SpiritCategory | null }
+type Resolved = { kind: DrinkKind; id: string; name_ko: string; name_en: string; sweetness: number; base: SpiritCategory | null }
 
 function resolveEntry(e: CellarEntry, db: MenuDb): Resolved | null {
   if (e.wine_id) {
     const w = db.wines.find((x) => x.id === e.wine_id)
-    return w ? { kind: 'wine', id: w.id, name_ko: w.name_ko, sweetness: w.sweetness, base: null } : null
+    return w ? { kind: 'wine', id: w.id, name_ko: w.name_ko, name_en: w.name_en, sweetness: w.sweetness, base: null } : null
   }
   if (e.spirit_id) {
     const s = db.spirits.find((x) => x.id === e.spirit_id)
-    return s ? { kind: 'spirit', id: s.id, name_ko: s.name_ko, sweetness: s.sweetness, base: s.category } : null
+    return s ? { kind: 'spirit', id: s.id, name_ko: s.name_ko, name_en: s.name_en, sweetness: s.sweetness, base: s.category } : null
   }
   if (e.cocktail_id) {
     const c = db.cocktails.find((x) => x.id === e.cocktail_id)
-    return c ? { kind: 'cocktail', id: c.id, name_ko: c.name_ko, sweetness: c.sweetness, base: c.base_spirit_category } : null
+    return c ? { kind: 'cocktail', id: c.id, name_ko: c.name_ko, name_en: c.name_en, sweetness: c.sweetness, base: c.base_spirit_category } : null
   }
   return null
 }
@@ -73,8 +74,12 @@ export function computeMenuTaste(entries: CellarEntry[], profile: UserProfile | 
     const idKey = entryIdKey(e)
     if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, e.rating)
     const resolved = resolveEntry(e, db)
-    const name = resolved ? normalizeName(resolved.name_ko) : idKey ? '' : normalizeName(e.custom_wine_name ?? '')
-    if (name && !ratedByName.has(name)) ratedByName.set(name, e.rating)
+    // 한글·영문 이름 모두로 찾는다 (AI가 종류를 잘못 읽어 DB 매칭이 안 돼도 영문 메뉴 이름으로 평점을 찾도록)
+    const names = resolved ? [resolved.name_ko, resolved.name_en] : idKey ? [] : [e.custom_wine_name ?? '']
+    for (const n of names) {
+      const name = normalizeName(n ?? '')
+      if (name && !ratedByName.has(name)) ratedByName.set(name, e.rating)
+    }
   }
 
   const kind: Record<DrinkKind, number> = { cocktail: 0, wine: 0, spirit: 0 }
@@ -158,7 +163,7 @@ function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): 
     }
   }
 
-  return { item, index, match, pastRating, score, reasons: reasons.slice(0, 2) }
+  return { item, index, match, pastRating, warn: pastRating !== null && pastRating <= 2, score, reasons: reasons.slice(0, 2) }
 }
 
 export function rankMenu(items: MenuItem[], taste: MenuTaste, db: MenuDb): { rows: MenuRow[]; picks: MenuRow[] } {

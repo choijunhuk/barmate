@@ -164,6 +164,20 @@ describe('rankMenu', () => {
     expect(picks).toEqual([])
   })
 
+  it('warn은 평점이 있고 ★2 이하일 때만', () => {
+    const t = taste({ ratedByName: new Map([['bad', 2], ['ok', 3]]) })
+    const { rows } = rankMenu([item({ name: 'Bad' }), item({ name: 'Ok' }), item({ name: 'New one' })], t, db)
+    expect(rows.map((r) => r.warn)).toEqual([true, false, false])
+  })
+
+  it('영문 이름(name_en)으로도 과거 평점을 찾는다 — AI가 종류를 잘못 읽어도', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5 })], null, db)
+    expect(t.ratedByName.get('negroni')).toBe(5)
+    const { rows } = rankMenu([item({ name: 'Negroni', kind: 'other' })], t, db)
+    expect(rows[0].match).toBeNull()
+    expect(rows[0].pastRating).toBe(5)
+  })
+
   it('★3은 점수·이유 없이 제외도 안 한다', () => {
     const t = taste({ ratedByName: new Map([['mystery', 3]]), sweetness: 3 })
     const { rows, picks } = rankMenu([item({ name: 'Mystery', sweetness: 3 })], t, db)

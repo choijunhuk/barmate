@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { aiAvailable, aiErrorView, scanMenu } from '../../lib/ai'
-import { MENU_IMAGE, mergeMenuItems } from '../../lib/ai/menu'
+import { MENU_IMAGE, MENU_TOTAL_LIMIT, mergeMenuItems } from '../../lib/ai/menu'
 import type { MenuDb, MenuItem, MenuKind } from '../../lib/ai/menu'
 import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { formatKrw } from '../../components/ui/WineCard'
@@ -48,6 +48,7 @@ function PickCard({ row, onRecord }: { row: MenuRow; onRecord: (row: MenuRow) =>
         </div>
         {item.price_krw !== null && <p className="nums shrink-0 font-bold text-wine-700">{formatKrw(item.price_krw)}</p>}
       </div>
+      {item.desc && <p className="mt-1 line-clamp-2 text-xs text-faint">{item.desc}</p>}
       <p className="mt-2 text-sm text-muted">
         <span aria-hidden="true">💡</span> {row.reasons.join(' · ')}
       </p>
@@ -198,8 +199,8 @@ export default function MenuScanPage() {
   }
 
   const hasItems = items.length > 0
-  const showUpload = !hasItems || busy
-  const canAddPage = hasItems && pages < MAX_PAGES
+  const atLimit = items.length >= MENU_TOTAL_LIMIT
+  const canAddPage = hasItems && pages < MAX_PAGES && !atLimit
 
   return (
     <div className="p-4">
@@ -213,7 +214,7 @@ export default function MenuScanPage() {
         </p>
       )}
 
-      {showUpload && (
+      {!hasItems && (
         <>
           <label className="mt-4 flex h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-wine-300 bg-wine-50/50">
             <span className="text-4xl" aria-hidden="true">
@@ -297,7 +298,7 @@ export default function MenuScanPage() {
                           <p className="truncate text-sm font-medium">{r.item.name_ko ?? r.item.name}</p>
                           <p className="flex items-center gap-2 text-xs text-muted">
                             {r.item.price_krw !== null && <span className="nums">{formatKrw(r.item.price_krw)}</span>}
-                            {r.pastRating !== null && r.pastRating <= 2 && (
+                            {r.warn && (
                               <span className="font-medium text-red-600">⚠ 전에 ★{r.pastRating}</span>
                             )}
                           </p>
@@ -326,7 +327,13 @@ export default function MenuScanPage() {
                   onClick={() => nextInputRef.current?.click()}
                   className="flex-1 rounded-2xl bg-wine-600 py-3 text-sm font-bold text-white disabled:opacity-50"
                 >
-                  <span aria-hidden="true">📷</span> 다음 페이지 추가
+                  {busy ? (
+                    '메뉴 읽는 중…'
+                  ) : (
+                    <>
+                      <span aria-hidden="true">📷</span> 다음 페이지 추가
+                    </>
+                  )}
                 </button>
                 <input
                   ref={nextInputRef}
@@ -349,6 +356,9 @@ export default function MenuScanPage() {
               다시 찍기
             </button>
           </div>
+          {atLimit && (
+            <p className="mt-3 px-1 text-xs text-muted">메뉴는 한 번에 {MENU_TOTAL_LIMIT}개까지 볼 수 있어요</p>
+          )}
           <p className="mt-4 px-1 text-xs text-faint">
             AI가 읽은 결과라 이름·가격이 틀릴 수 있어요. 주문 전에 메뉴판을 확인하세요
           </p>

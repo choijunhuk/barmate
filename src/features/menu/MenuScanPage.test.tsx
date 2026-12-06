@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import MenuScanPage from './MenuScanPage'
@@ -202,9 +202,9 @@ describe('MenuScanPage', () => {
     expect(within(all).getAllByText(/^⚠/)).toHaveLength(1)
   })
 
-  it('while reading shows the progress text and disables both inputs, and ignores a second pick', async () => {
+  it('while adding a page the button shows the progress text and the top upload box stays hidden', async () => {
     likesNegroniDislikesMojito()
-    renderPage()
+    const { container } = renderPage()
     const u = user()
     await scanFirst(u)
     await screen.findByRole('region', { name: '오늘의 추천' })
@@ -213,15 +213,103 @@ describe('MenuScanPage', () => {
     scan.mockReturnValueOnce(new Promise<MenuItem[]>((r) => (release = r)))
     await u.upload(screen.getByLabelText('다음 페이지 사진 선택'), photo())
 
-    expect(await screen.findByText('메뉴 읽는 중…')).toBeInTheDocument()
-    expect(screen.getByLabelText('메뉴판 사진 선택')).toBeDisabled()
-    expect(screen.getByLabelText('다음 페이지 사진 선택')).toBeDisabled()
-    expect(screen.getByRole('button', { name: '다음 페이지 추가' })).toBeDisabled()
+    const busyButton = await screen.findByRole('button', { name: '메뉴 읽는 중…' })
+    expect(busyButton).toBeDisabled()
+    expect(screen.getAllByText('메뉴 읽는 중…')).toHaveLength(1)
+    expect(screen.queryByLabelText('메뉴판 사진 선택')).toBeNull()
+    expect(screen.queryByText('메뉴판 찍기 / 갤러리에서 선택')).toBeNull()
+    expect(screen.getByRole('button', { name: '다시 찍기' })).toBeDisabled()
+
+    release([mi({ name: 'Daiquiri', kind: 'cocktail' })])
+    await waitFor(() => expect(screen.queryByText('메뉴 읽는 중…')).toBeNull())
+    expect(screen.getByRole('button', { name: '다음 페이지 추가' })).toBeEnabled()
+    expect(container.querySelectorAll('input[type=file]')).toHaveLength(1)
+  })
+
+  it('while reading every rendered file input is disabled', async () => {
+    likesNegroniDislikesMojito()
+    const { container } = renderPage()
+    const u = user()
+    await scanFirst(u)
+    await screen.findByRole('region', { name: '오늘의 추천' })
+
+    scan.mockReturnValueOnce(new Promise<MenuItem[]>(() => {}))
     await u.upload(screen.getByLabelText('다음 페이지 사진 선택'), photo())
+    await screen.findByRole('button', { name: '메뉴 읽는 중…' })
+    const inputs = container.querySelectorAll('input[type=file]')
+    expect(inputs.length).toBeGreaterThan(0)
+    inputs.forEach((i) => expect(i).toBeDisabled())
+  })
+
+  it('a change event on the page-add input while a scan is in flight does not scan again', async () => {
+    likesNegroniDislikesMojito()
+    renderPage()
+    const u = user()
+    await scanFirst(u)
+    await screen.findByRole('region', { name: '오늘의 추천' })
+
+    let release: (v: MenuItem[]) => void = () => {}
+    scan.mockReturnValueOnce(new Promise<MenuItem[]>((r) => (release = r)))
+    const input = screen.getByLabelText('다음 페이지 사진 선택')
+    await u.upload(input, photo())
+    await screen.findByRole('button', { name: '메뉴 읽는 중…' })
+    expect(scan).toHaveBeenCalledTimes(2)
+
+    fireEvent.change(input, { target: { files: [photo()] } })
     expect(scan).toHaveBeenCalledTimes(2)
 
     release([mi({ name: 'Daiquiri', kind: 'cocktail' })])
     await waitFor(() => expect(screen.queryByText('메뉴 읽는 중…')).toBeNull())
+  })
+
+  it('the first scan keeps the progress text inside the upload box', async () => {
+    let release: (v: MenuItem[]) => void = () => {}
+    scan.mockReturnValueOnce(new Promise<MenuItem[]>((r) => (release = r)))
+    renderPage()
+    await scanFirst()
+    expect(await screen.findByText('메뉴 읽는 중…')).toBeInTheDocument()
+    expect(screen.getByLabelText('메뉴판 사진 선택')).toBeDisabled()
+    release(PAGE1)
+    await screen.findByText('House Chardonnay')
+  })
+
+  it('scanMenu receives the compressed blob, never the original file', async () => {
+    const compressed = new Blob(['compressed'])
+    compress.mockResolvedValueOnce(compressed)
+    renderPage()
+    const original = photo()
+    await user().upload(await screen.findByLabelText('메뉴판 사진 선택'), original)
+    await screen.findByText('House Chardonnay')
+    expect(compress).toHaveBeenCalledWith(original, MENU_IMAGE)
+    expect(scan).toHaveBeenCalledTimes(1)
+    expect(scan.mock.calls[0][0]).toBe(compressed)
+    expect(scan.mock.calls[0][0]).not.toBe(original)
+  })
+
+  it('at 80 items the add button is replaced by the limit message', async () => {
+    const many = (prefix: string) => Array.from({ length: 40 }, (_, n) => mi({ name: `${prefix} ${n}`, kind: 'beer' }))
+    scan.mockResolvedValueOnce(many('A')).mockResolvedValueOnce(many('B'))
+    renderPage()
+    const u = user()
+    await scanFirst(u)
+    await screen.findByText('A 0')
+    expect(screen.queryByText('메뉴는 한 번에 80개까지 볼 수 있어요')).toBeNull()
+    await u.upload(screen.getByLabelText('다음 페이지 사진 선택'), photo())
+    expect(await screen.findByText('메뉴는 한 번에 80개까지 볼 수 있어요')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '다음 페이지 추가' })).toBeNull()
+    expect(screen.queryByLabelText('다음 페이지 사진 선택')).toBeNull()
+    expect(screen.getByRole('button', { name: '다시 찍기' })).toBeInTheDocument()
+  })
+
+  it('a pick card shows the menu description, clamped to two lines; list rows do not', async () => {
+    likesNegroniDislikesMojito()
+    scan.mockResolvedValueOnce([{ ...NEGRONI, desc: '진·캄파리·스위트 베르무트' }, MOJITO])
+    renderPage()
+    await scanFirst()
+    const picks = await screen.findByRole('region', { name: '오늘의 추천' })
+    const desc = within(picks).getByText('진·캄파리·스위트 베르무트')
+    expect(desc).toHaveClass('line-clamp-2')
+    expect(screen.getAllByText('진·캄파리·스위트 베르무트')).toHaveLength(1)
   })
 
   it('on error shows the message, keeps the list, and links settings for an invalid key', async () => {
