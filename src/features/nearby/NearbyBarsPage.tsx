@@ -128,6 +128,12 @@ export default function NearbyBarsPage() {
     },
     [navigate],
   )
+  const onScanMenu = useCallback(
+    (item: BarListItem) => {
+      navigate('/menu-scan', { state: { place: item.place } })
+    },
+    [navigate],
+  )
   const selectTab = (next: BarTab) => {
     const p = new URLSearchParams(params)
     if (next === 'recommend') p.delete('kind')
@@ -142,6 +148,7 @@ export default function NearbyBarsPage() {
       selected={item.id === selectedId}
       showVisitDrinks={showVisitDrinks}
       onRecordVisit={onRecordVisit}
+      onScanMenu={onScanMenu}
     />
   )
 

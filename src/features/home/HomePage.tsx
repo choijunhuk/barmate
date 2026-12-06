@@ -124,6 +124,11 @@ export default function HomePage() {
           <span aria-hidden="true" className="text-2xl">💬</span>
           <p className="mt-1 text-sm font-semibold">AI 소믈리에</p>
         </Link>
+        <Link to="/menu-scan" className="col-span-2 rounded-2xl border border-dashed border-wine-300 p-4">
+          <span aria-hidden="true" className="text-2xl">🧾</span>
+          <p className="mt-1 text-sm font-semibold">메뉴판 스캔</p>
+          <p className="text-xs text-faint">바에서 뭐 시킬지 골라드려요</p>
+        </Link>
       </section>
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-faint">

@@ -8,9 +8,10 @@ interface Props {
   selected: boolean
   showVisitDrinks: boolean
   onRecordVisit: (item: BarListItem) => void
+  onScanMenu: (item: BarListItem) => void
 }
 
-export default function BarCard({ item, selected, showVisitDrinks, onRecordVisit }: Props) {
+export default function BarCard({ item, selected, showVisitDrinks, onRecordVisit, onScanMenu }: Props) {
   const { place, phone, visit } = item
   return (
     <div
@@ -63,6 +64,13 @@ export default function BarCard({ item, selected, showVisitDrinks, onRecordVisit
           className="rounded-full bg-wine-700 px-3 py-1.5 text-xs font-medium text-white"
         >
           여기서 마셨어요
+        </button>
+        <button
+          type="button"
+          onClick={() => onScanMenu(item)}
+          className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink"
+        >
+          메뉴판 보고 고르기
         </button>
       </div>
     </div>
