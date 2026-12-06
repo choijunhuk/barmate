@@ -20,7 +20,8 @@
 
 ## 배포 시 (크레덴셜 필요 — 별도)
 
-- [ ] Vercel 프로덕션 배포 (`VERCEL_*` 시크릿)
+- [x] Vercel 프로덕션 배포 — https://barmate-chi.vercel.app (2026-12-06, v0.5.0). Vercel GitHub 연동: `main` 머지 → 프로덕션, PR → preview. 확인함: 깊은 경로(`/cellar` 등) SPA rewrite 200, `/sw.js` no-cache, `/assets/*` immutable, SW 활성·캐시 `barmate-v2`, 콘솔 오류 0, 데스크톱 Chrome에서 `앱 설치` 버튼(설치 제안 모드) 노출
+- [ ] Vercel 환경변수 `VITE_*` 3개 (지금은 키 없이 로컬 모드로 동작 — 넣은 뒤 재배포 필요)
 - [ ] Supabase: `db push`(0001–0013) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
 - [ ] Kakao Maps 키, Sentry DSN(선택)
 - [ ] 모바일 실기기 스모크 — iOS Safari / Android Chrome (E2E는 webkit 모바일 뷰포트로 대체 검증)

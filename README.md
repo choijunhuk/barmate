@@ -11,6 +11,8 @@
 ![PWA](https://img.shields.io/badge/PWA-installable-6b1f2e)
 ![AI](https://img.shields.io/badge/AI-bring_your_own_key-c07d1e)
 
+**[barmate-chi.vercel.app](https://barmate-chi.vercel.app)** 에서 바로 써 보세요
+
 <img src="docs/screenshots/hero.png" width="100%" alt="BarMate 화면 네 장: 홈, 메뉴판 스캔 추천, 네그로니 레시피(다크 모드), 예산별 와인 추천" />
 
 </div>
@@ -150,12 +152,17 @@ npm run budget       # 번들 크기 예산 (250KB gzip)
 
 ## 배포 (Vercel)
 
-```bash
-vercel                      # vercel.json에 SPA rewrite/캐시 헤더 포함
-vercel --prod
-```
+프로덕션: **https://barmate-chi.vercel.app**
 
-환경변수 3개(`VITE_*`)를 Vercel 프로젝트 설정에 추가하세요. CI는 `VERCEL_TOKEN` 시크릿이 있을 때만 main 푸시에서 배포해요.
+Vercel GitHub 연동으로 배포해요. 명령을 따로 칠 필요가 없어요.
+
+- `main`에 머지(푸시) → 프로덕션 자동 배포
+- 다른 브랜치·PR → 미리보기(preview) 주소가 PR에 달림
+- `vercel.json`에 SPA rewrite와 캐시 헤더(`/sw.js` no-cache, `/assets/*` 1년 immutable)가 있어요
+
+키가 없어도 로컬 모드(시드 데이터 + 기기 저장)로 동작해요. 클라우드 저장·지도를 켜려면 Vercel 프로젝트 설정 →
+Environment Variables에 `VITE_SUPABASE_URL`·`VITE_SUPABASE_ANON_KEY`·`VITE_KAKAO_MAP_KEY`를 넣고 다시 배포하세요
+(빌드할 때 번들에 들어가는 값이라 넣은 뒤 재배포가 필요해요).
 
 ## 구조
 
