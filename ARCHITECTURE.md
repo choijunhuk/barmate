@@ -73,6 +73,7 @@ docs/             # 데이터 수급 전략 등
 - 흐름: **사진만 AI로, 취향 계산은 기기 안.** 메뉴판 사진(1600px)만 제공사로 보내 메뉴 항목을 받고(`scanMenu`), 셀러 기록 기반 취향 계산·점수(`menuPick.ts`)는 브라우저에서 한다. 셀러 기록·평점·바 정보는 요청에 넣지 않는다
 - 스캔 결과는 모듈 메모리(`menuSession.ts`, 3시간 TTL)에만 두고 storage·URL·서버에 넣지 않는다. analytics는 `menu_scan`에 숫자 3개(items·picks·pages)만
 - `이걸로 기록` → `/cellar`로 `{ addDrink }`(+알려진 바면 `addPlace`) 전달, DB에 없는 술은 직접 입력란이 미리 채워진다
+- 다음 잔: 오늘 밤 기록한 술(`drank_at`이 오늘, 새벽 6시 전이면 어제도)은 `rankMenu`가 기본으로 추천에서 빼고 목록에 `오늘 마셨어요`로 표시한다. `오늘 마신 술도 추천에 넣기` 선택만 localStorage `winemate.menuIncludeTonight`에 기억한다(스캔 결과는 여전히 메모리에만)
 
 ## 주변 바 (`/bars`)
 

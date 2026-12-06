@@ -18,6 +18,8 @@ export interface MenuTaste {
   sweetness: number | null
   ratedById: Map<string, number> // `${kind}:${id}` → 가장 최근 평점
   ratedByName: Map<string, number> // normalizeName(이름) → 가장 최근 평점
+  tonightIds: Set<string> // 오늘 밤 기록한 술의 `${kind}:${id}`
+  tonightNames: Set<string> // 오늘 밤 기록한 술의 normalizeName(이름)
   hasSignal: boolean
 }
 
@@ -27,8 +29,30 @@ export interface MenuRow {
   match: MenuMatch | null
   pastRating: number | null
   warn: boolean // 전에 ★2 이하로 평가한 술
+  drankTonight: boolean // 오늘 밤 이미 기록한 술 — 기본으로 추천에서 뺀다
   score: number
   reasons: string[]
+}
+
+export interface MenuRankOptions {
+  includeTonight?: boolean // 오늘 밤 마신 술도 추천에 넣기 (기본 false)
+}
+
+// 자정을 넘긴 술자리도 같은 밤으로 본다: 이 시각 전이면 어제 기록까지 "오늘 밤".
+export const TONIGHT_CUTOFF_HOUR = 6
+
+function localDate(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function tonightDates(now: Date): Set<string> {
+  const dates = new Set([localDate(now)])
+  if (now.getHours() < TONIGHT_CUTOFF_HOUR) {
+    const yesterday = new Date(now)
+    yesterday.setDate(yesterday.getDate() - 1)
+    dates.add(localDate(yesterday))
+  }
+  return dates
 }
 
 function ratingWeight(rating: number): number {
@@ -64,21 +88,33 @@ function entryIdKey(e: CellarEntry): string | null {
 
 const byNewest = (a: CellarEntry, b: CellarEntry) => (a.drank_at < b.drank_at ? 1 : a.drank_at > b.drank_at ? -1 : 0)
 
-export function computeMenuTaste(entries: CellarEntry[], profile: UserProfile | null, db: MenuDb): MenuTaste {
+export function computeMenuTaste(
+  entries: CellarEntry[],
+  profile: UserProfile | null,
+  db: MenuDb,
+  now: Date = new Date(),
+): MenuTaste {
   const sorted = [...entries].sort(byNewest)
+  const tonight = tonightDates(now)
 
   // 평가 기록: 창 제한 없이, 최신 기록이 이긴다 (최신순이라 먼저 들어간 값을 유지).
   const ratedById = new Map<string, number>()
   const ratedByName = new Map<string, number>()
+  const tonightIds = new Set<string>()
+  const tonightNames = new Set<string>()
   for (const e of sorted) {
     const idKey = entryIdKey(e)
+    const isTonight = tonight.has(e.drank_at.slice(0, 10))
     if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, e.rating)
+    if (idKey && isTonight) tonightIds.add(idKey)
     const resolved = resolveEntry(e, db)
     // 한글·영문 이름 모두로 찾는다 (AI가 종류를 잘못 읽어 DB 매칭이 안 돼도 영문 메뉴 이름으로 평점을 찾도록)
     const names = resolved ? [resolved.name_ko, resolved.name_en] : idKey ? [] : [e.custom_wine_name ?? '']
     for (const n of names) {
       const name = normalizeName(n ?? '')
-      if (name && !ratedByName.has(name)) ratedByName.set(name, e.rating)
+      if (!name) continue
+      if (!ratedByName.has(name)) ratedByName.set(name, e.rating)
+      if (isTonight) tonightNames.add(name)
     }
   }
 
@@ -107,7 +143,12 @@ export function computeMenuTaste(entries: CellarEntry[], profile: UserProfile | 
     ratedById.size > 0 ||
     ratedByName.size > 0
 
-  return { kind, base, sweetness, ratedById, ratedByName, hasSignal }
+  return { kind, base, sweetness, ratedById, ratedByName, tonightIds, tonightNames, hasSignal }
+}
+
+function isDrankTonight(item: MenuItem, match: MenuMatch | null, taste: MenuTaste): boolean {
+  if (match && taste.tonightIds.has(`${match.kind}:${match.id}`)) return true
+  return [item.name, item.name_ko].some((n) => !!n && taste.tonightNames.has(normalizeName(n)))
 }
 
 function findPastRating(item: MenuItem, match: MenuMatch | null, taste: MenuTaste): number | null {
@@ -126,12 +167,13 @@ function findPastRating(item: MenuItem, match: MenuMatch | null, taste: MenuTast
 function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): MenuRow {
   const match = matchMenuItem(item, db)
   const pastRating = findPastRating(item, match, taste)
+  const drankTonight = isDrankTonight(item, match, taste)
   let score = 0
   const reasons: string[] = []
 
   if (pastRating !== null && pastRating >= 4) {
     score += 6
-    reasons.push(`전에 ★${pastRating} 줬어요`)
+    reasons.push(`${drankTonight ? '오늘' : '전에'} ★${pastRating} 줬어요`)
   }
 
   if (item.kind === 'cocktail' || item.kind === 'wine' || item.kind === 'spirit') {
@@ -163,13 +205,28 @@ function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): 
     }
   }
 
-  return { item, index, match, pastRating, warn: pastRating !== null && pastRating <= 2, score, reasons: reasons.slice(0, 2) }
+  return {
+    item,
+    index,
+    match,
+    pastRating,
+    warn: pastRating !== null && pastRating <= 2,
+    drankTonight,
+    score,
+    reasons: reasons.slice(0, 2),
+  }
 }
 
-export function rankMenu(items: MenuItem[], taste: MenuTaste, db: MenuDb): { rows: MenuRow[]; picks: MenuRow[] } {
+export function rankMenu(
+  items: MenuItem[],
+  taste: MenuTaste,
+  db: MenuDb,
+  options: MenuRankOptions = {},
+): { rows: MenuRow[]; picks: MenuRow[] } {
   const rows = items.map((item, index) => scoreRow(item, index, taste, db))
   const picks = taste.hasSignal
     ? rows
+        .filter((r) => options.includeTonight || !r.drankTonight)
         .filter((r) => (r.pastRating === null || r.pastRating >= 3) && r.reasons.length > 0 && r.score >= 1)
         .sort((a, b) => b.score - a.score || a.index - b.index)
         .slice(0, MENU_PICK_LIMIT)

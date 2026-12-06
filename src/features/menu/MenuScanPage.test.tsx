@@ -69,6 +69,11 @@ const entry = (id: string, o: Partial<CellarEntry>): CellarEntry => ({
   ...o,
 })
 
+const localToday = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 const setCellar = (entries: CellarEntry[]) => localStorage.setItem('winemate.cellar', JSON.stringify(entries))
 const likesNegroniDislikesMojito = () =>
   setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5 }), entry('e2', { cocktail_id: 'mojito', rating: 2 })])
@@ -200,6 +205,55 @@ describe('MenuScanPage', () => {
     const all = screen.getByRole('region', { name: '메뉴 전체 (3)' })
     expect(within(all).getByText('⚠ 전에 ★2')).toBeInTheDocument()
     expect(within(all).getAllByText(/^⚠/)).toHaveLength(1)
+  })
+
+  it('a drink recorded tonight stays out of picks by default; the toggle brings it back and is remembered', async () => {
+    setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5, drank_at: localToday() })])
+    renderPage()
+    await scanFirst()
+    const picks = await screen.findByRole('region', { name: '오늘의 추천' })
+    const toggle = await within(picks).findByRole('checkbox', { name: '오늘 마신 술도 추천에 넣기' })
+    expect(toggle).not.toBeChecked()
+    expect(within(picks).queryByText('네그로니')).toBeNull()
+    const all = screen.getByRole('region', { name: '메뉴 전체 (3)' })
+    expect(within(all).getByText('오늘 마셨어요')).toBeInTheDocument()
+
+    await user().click(toggle)
+    expect(await within(picks).findByText('네그로니')).toBeInTheDocument()
+    expect(within(picks).getByText(/오늘 ★5 줬어요/)).toBeInTheDocument()
+    expect(localStorage.getItem('winemate.menuIncludeTonight')).toBe('1')
+
+    await user().click(toggle)
+    await waitFor(() => expect(within(picks).queryByText('네그로니')).toBeNull())
+    expect(localStorage.getItem('winemate.menuIncludeTonight')).toBeNull()
+  })
+
+  it('the include-tonight choice carries over to the next visit', async () => {
+    localStorage.setItem('winemate.menuIncludeTonight', '1')
+    setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5, drank_at: localToday() })])
+    renderPage()
+    await scanFirst()
+    const picks = await screen.findByRole('region', { name: '오늘의 추천' })
+    expect(await within(picks).findByText('네그로니')).toBeInTheDocument()
+    expect(within(picks).getByRole('checkbox', { name: '오늘 마신 술도 추천에 넣기' })).toBeChecked()
+  })
+
+  it('a drink rated 2 or lower tonight is flagged with 오늘 in its badge', async () => {
+    setCellar([entry('e1', { cocktail_id: 'mojito', rating: 2, drank_at: localToday() })])
+    renderPage()
+    await scanFirst()
+    const all = await screen.findByRole('region', { name: '메뉴 전체 (3)' })
+    expect(await within(all).findByText('⚠ 오늘 ★2')).toBeInTheDocument()
+    expect(within(all).queryByText('오늘 마셨어요')).toBeNull()
+  })
+
+  it('without tonight records there is no include-tonight toggle', async () => {
+    likesNegroniDislikesMojito()
+    renderPage()
+    await scanFirst()
+    const picks = await screen.findByRole('region', { name: '오늘의 추천' })
+    await within(picks).findByText('네그로니')
+    expect(within(picks).queryByRole('checkbox')).toBeNull()
   })
 
   it('while adding a page the button shows the progress text and the top upload box stays hidden', async () => {

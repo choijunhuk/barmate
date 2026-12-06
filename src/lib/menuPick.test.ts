@@ -50,6 +50,8 @@ function taste(o: Partial<MenuTaste> = {}): MenuTaste {
     sweetness: null,
     ratedById: new Map(),
     ratedByName: new Map(),
+    tonightIds: new Set(),
+    tonightNames: new Set(),
     hasSignal: true,
     ...o,
   }
@@ -300,5 +302,62 @@ describe('rankMenu', () => {
     const { rows, picks } = rankMenu([item({ name: 'AAA' }), item({ name: 'BBB' })], t, db)
     expect(rows).toHaveLength(2)
     expect(picks).toEqual([])
+  })
+})
+
+describe('오늘 마신 술', () => {
+  const NIGHT = new Date(2026, 11, 6, 21, 0) // 12월 6일 밤 9시 (로컬)
+  const AFTER_MIDNIGHT = new Date(2026, 11, 7, 1, 30) // 12월 7일 새벽 1시 30분
+  const NEGRONI = item({ name: 'Negroni', kind: 'cocktail', base: 'gin' })
+
+  it('오늘 기록한 술은 기본으로 추천에서 빠지고, 행에는 drankTonight가 남는다', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' })], null, db, NIGHT)
+    const { rows, picks } = rankMenu([NEGRONI], t, db)
+    expect(rows[0].drankTonight).toBe(true)
+    expect(rows[0].pastRating).toBe(5)
+    expect(picks).toEqual([])
+  })
+
+  it('includeTonight면 추천에 들고, 이유는 "오늘 ★5 줬어요"', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' })], null, db, NIGHT)
+    const { picks } = rankMenu([NEGRONI], t, db, { includeTonight: true })
+    expect(picks).toHaveLength(1)
+    expect(picks[0].reasons[0]).toBe('오늘 ★5 줬어요')
+  })
+
+  it('새벽 6시 전에는 어제 기록도 오늘 밤으로 본다 (자정을 넘긴 술자리)', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' })], null, db, AFTER_MIDNIGHT)
+    expect(rankMenu([NEGRONI], t, db).rows[0].drankTonight).toBe(true)
+  })
+
+  it('6시가 지나면 어제 기록은 "전에"로 남고 추천에 든다', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-05' })], null, db, NIGHT)
+    const { rows, picks } = rankMenu([NEGRONI], t, db)
+    expect(rows[0].drankTonight).toBe(false)
+    expect(picks[0].reasons[0]).toBe('전에 ★5 줬어요')
+  })
+
+  it('직접 입력한 이름으로 오늘 기록한 술도 이름으로 찾는다', () => {
+    const t = computeMenuTaste(
+      [entry({ custom_wine_name: '얼그레이 하이볼', rating: 5, drank_at: '2026-12-06' })],
+      null,
+      db,
+      NIGHT,
+    )
+    const { rows, picks } = rankMenu([item({ name: 'Earl Grey Highball', name_ko: '얼그레이 하이볼', kind: 'cocktail' })], t, db)
+    expect(rows[0].drankTonight).toBe(true)
+    expect(picks).toEqual([])
+  })
+
+  it('시각이 붙은 drank_at도 날짜 부분으로 판단한다', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06T20:10:00' })], null, db, NIGHT)
+    expect(rankMenu([NEGRONI], t, db).rows[0].drankTonight).toBe(true)
+  })
+
+  it('오늘 ★2 준 술은 warn이면서 drankTonight', () => {
+    const t = computeMenuTaste([entry({ cocktail_id: 'negroni', rating: 2, drank_at: '2026-12-06' })], null, db, NIGHT)
+    const { rows } = rankMenu([NEGRONI], t, db, { includeTonight: true })
+    expect(rows[0].warn).toBe(true)
+    expect(rows[0].drankTonight).toBe(true)
   })
 })

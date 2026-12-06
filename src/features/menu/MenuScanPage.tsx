@@ -31,6 +31,26 @@ const GROUPS: { kind: MenuKind; title: string }[] = [
 
 const DETAIL_PATH = { wine: 'wine', spirit: 'spirit', cocktail: 'cocktail' } as const
 
+// "오늘 마신 술도 추천에 넣기" 선택은 기기에 기억한다 (스캔 결과가 아니라 켬/끔 값 하나뿐).
+const INCLUDE_TONIGHT_KEY = 'winemate.menuIncludeTonight'
+
+function loadIncludeTonight(): boolean {
+  try {
+    return localStorage.getItem(INCLUDE_TONIGHT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function saveIncludeTonight(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(INCLUDE_TONIGHT_KEY, '1')
+    else localStorage.removeItem(INCLUDE_TONIGHT_KEY)
+  } catch {
+    // 저장하지 못해도 지금 화면에는 적용된다
+  }
+}
+
 function addDrinkFor(row: MenuRow): AddDrink {
   return row.match
     ? { kind: row.match.kind, id: row.match.id, name: row.match.name_ko }
@@ -94,8 +114,10 @@ export default function MenuScanPage() {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [error, setError] = useState<{ message: string; showSettingsLink: boolean } | null>(null)
+  const [includeTonight, setIncludeTonight] = useState(loadIncludeTonight)
 
   const busyRef = useRef(false)
+  const includeTonightRef = useRef(includeTonight)
   const entriesRef = useRef<Promise<CellarEntry[]> | null>(null)
   const nextInputRef = useRef<HTMLInputElement>(null)
 
@@ -122,7 +144,17 @@ export default function MenuScanPage() {
 
   const db: MenuDb = useMemo(() => ({ wines, spirits, cocktails }), [wines, spirits, cocktails])
   const taste = useMemo(() => computeMenuTaste(entries ?? [], profile, db), [entries, profile, db])
-  const { rows, picks } = useMemo(() => rankMenu(items, taste, db), [items, taste, db])
+  const { rows, picks } = useMemo(
+    () => rankMenu(items, taste, db, { includeTonight }),
+    [items, taste, db, includeTonight],
+  )
+  const hasTonightRows = rows.some((r) => r.drankTonight)
+
+  function toggleTonight(on: boolean) {
+    includeTonightRef.current = on
+    setIncludeTonight(on)
+    saveIncludeTonight(on)
+  }
 
   if (!hasKey) {
     return (
@@ -166,7 +198,9 @@ export default function MenuScanPage() {
       const bar = useBarStore.getState()
       const latestDb: MenuDb = { wines: useWineStore.getState().wines, spirits: bar.spirits, cocktails: bar.cocktails }
       const latestTaste = computeMenuTaste(latestEntries, useProfileStore.getState().profile, latestDb)
-      const pickCount = rankMenu(nextItems, latestTaste, latestDb).picks.length
+      const pickCount = rankMenu(nextItems, latestTaste, latestDb, {
+        includeTonight: includeTonightRef.current,
+      }).picks.length
       setItems(nextItems)
       setPages(nextPages)
       saveMenuSession({ placeId, items: nextItems, pages: nextPages, savedAt: Date.now() })
@@ -256,6 +290,17 @@ export default function MenuScanPage() {
             <h2 id="menu-picks" className="px-1 text-lg font-bold">
               <span aria-hidden="true">🎯</span> 오늘의 추천
             </h2>
+            {taste.hasSignal && hasTonightRows && (
+              <label className="mt-2 flex items-center gap-2 px-1 text-sm text-muted">
+                <input
+                  type="checkbox"
+                  checked={includeTonight}
+                  onChange={(e) => toggleTonight(e.target.checked)}
+                  className="h-4 w-4 accent-wine-600"
+                />
+                오늘 마신 술도 추천에 넣기
+              </label>
+            )}
             {entries === null ? null : !taste.hasSignal ? (
               <div className="mt-2 rounded-2xl bg-surface-2 p-4 text-sm text-muted">
                 아직 취향 정보가 없어요. 마신 술을 기록하거나 취향 테스트를 하면 골라드려요
@@ -298,8 +343,12 @@ export default function MenuScanPage() {
                           <p className="truncate text-sm font-medium">{r.item.name_ko ?? r.item.name}</p>
                           <p className="flex items-center gap-2 text-xs text-muted">
                             {r.item.price_krw !== null && <span className="nums">{formatKrw(r.item.price_krw)}</span>}
-                            {r.warn && (
-                              <span className="font-medium text-red-600">⚠ 전에 ★{r.pastRating}</span>
+                            {r.warn ? (
+                              <span className="font-medium text-red-600">
+                                ⚠ {r.drankTonight ? '오늘' : '전에'} ★{r.pastRating}
+                              </span>
+                            ) : (
+                              r.drankTonight && <span className="font-medium text-wine-700">오늘 마셨어요</span>
                             )}
                           </p>
                         </div>
