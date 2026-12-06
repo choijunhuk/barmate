@@ -126,10 +126,10 @@ const usable = (names: (string | null | undefined)[]): string[] =>
 const GENERIC_MENU_NAMES = new Set([
   'gin', 'rum', 'vodka', 'whisky', 'whiskey', 'tequila', 'brandy',
   'red', 'white', 'rose', 'rosé', 'sparkling', 'house wine', 'prosecco', 'champagne', 'cava',
-  'chardonnay', 'sauvignon blanc', 'cabernet sauvignon', 'merlot', 'pinot noir', 'riesling',
+  'pinot grigio', 'red wine', 'white wine', 'sparkling wine', 'chardonnay', 'sauvignon blanc', 'cabernet sauvignon', 'merlot', 'pinot noir', 'riesling',
   'shiraz', 'syrah', 'malbec', 'moscato', 'highball', 'sour',
   '진', '럼', '보드카', '위스키', '데킬라', '브랜디', '레드', '화이트', '로제', '스파클링', '하우스 와인',
-  '프로세코', '샴페인', '샤르도네', '소비뇽 블랑', '카베르네 소비뇽', '까베르네 소비뇽', '메를로',
+  '피노 그리지오', '레드 와인', '화이트 와인', '스파클링 와인', '프로세코', '샴페인', '샤르도네', '소비뇽 블랑', '카베르네 소비뇽', '까베르네 소비뇽', '메를로',
   '피노 누아', '리슬링', '쉬라즈', '말벡', '모스카토', '하이볼', '사워',
 ])
 

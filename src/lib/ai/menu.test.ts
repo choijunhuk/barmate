@@ -117,6 +117,12 @@ describe('matchMenuItem', () => {
       expect(matchMenuItem(item('Chardonnay', { kind: 'wine' }), seed)).toBeNull()
       expect(matchMenuItem(item('샤르도네', { kind: 'wine' }), seed)).toBeNull()
     })
+    it('Red Wine 같은 색 이름은 이름 끝이 같은 제품에 붙지 않는다', () => {
+      const db2: MenuDb = { ...seed, wines: [{ id: 'x', name_en: 'Casa Red Wine', name_ko: '카사 레드 와인', sweetness: 2 }] }
+      expect(matchMenuItem(item('Red Wine', { kind: 'wine' }), db2)).toBeNull()
+      expect(matchMenuItem(item('레드 와인', { kind: 'wine' }), db2)).toBeNull()
+      expect(matchMenuItem(item('Pinot Grigio', { kind: 'wine' }), { ...seed, wines: [{ id: 'y', name_en: 'Santa Pinot Grigio', name_ko: '산타 피노 그리지오', sweetness: 1 }] })).toBeNull()
+    })
     it('Sour 같은 칵테일 계열명은 특정 칵테일에 붙지 않는다', () => {
       expect(matchMenuItem(item('Sour', { kind: 'cocktail' }), seed)).toBeNull()
       expect(matchMenuItem(item('사워', { kind: 'cocktail' }), seed)).toBeNull()

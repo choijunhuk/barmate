@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { PhotoError } from '../cellar'
+import { UserFacingError } from '../errors'
 import { aiAvailable, aiErrorView, chatWine, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
 import { MENU_SYSTEM, MENU_USER_TEXT } from './menu'
 import { AiError } from './types'
@@ -93,6 +94,13 @@ describe('AI 공개 API', () => {
     expect(generate).not.toHaveBeenCalled()
   })
 
+  it('chatWine: 500자 초과 질문의 "너무 길어요"가 aiErrorView를 거쳐도 보인다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    const err = await chatWine('가'.repeat(501), { wines: [frontera], canMake: emptyCtx }).catch((e: unknown) => e)
+    expect(aiErrorView(err, '답변 생성에 실패했어요. 다시 물어봐 주세요 🙏').message).toBe('질문이 너무 길어요')
+    expect(generate).not.toHaveBeenCalled()
+  })
+
   it('네트워크 실패는 기능별 문구가 아니라 공통 연결 안내', async () => {
     saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
     vi.mocked(generate).mockRejectedValue(new AiError('network'))
@@ -138,8 +146,9 @@ describe('AI 공개 API', () => {
     ).toEqual({ message: '키가 올바르지 않아요. 설정에서 확인해주세요', showSettingsLink: true })
   })
 
-  it('aiErrorView: AiError와 PhotoError 문구는 그대로, 다른 Error는 기본 문구', () => {
+  it('aiErrorView: AiError·UserFacingError(PhotoError 포함) 문구는 그대로, 다른 Error는 기본 문구', () => {
     expect(aiErrorView(new AiError('rate_limited', '한도'), 'fb')).toEqual({ message: '한도', showSettingsLink: false })
+    expect(aiErrorView(new UserFacingError('안내 문구'), 'fb')).toEqual({ message: '안내 문구', showSettingsLink: false })
     expect(aiErrorView(new PhotoError('사진 문구'), 'fb')).toEqual({ message: '사진 문구', showSettingsLink: false })
     expect(aiErrorView(new Error('The source image could not be decoded.'), 'fb')).toEqual({
       message: 'fb',

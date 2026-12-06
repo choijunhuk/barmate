@@ -1,3 +1,4 @@
+import { UserFacingError } from './errors'
 import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine, WineType } from '../types'
 
 // 와인 → 스피릿 → 칵테일 이름 순, 셋 다 없으면 직접 입력한 이름
@@ -111,8 +112,8 @@ export interface CompressOptions {
 
 const PHOTO_OPEN_FAILED = '이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해주세요'
 
-// 사용자에게 그대로 보여줘도 되는 사진 오류 (aiErrorView가 이 클래스의 문구만 통과시킨다)
-export class PhotoError extends Error {
+// 사용자에게 그대로 보여줘도 되는 사진 오류
+export class PhotoError extends UserFacingError {
   constructor(message: string) {
     super(message)
     this.name = 'PhotoError'
