@@ -2,6 +2,13 @@
 
 이 파일은 [release-please](https://github.com/googleapis/release-please)가 main 머지 시 커밋 메시지로 자동 갱신합니다.
 
+## [0.5.0](https://github.com/choijunhuk/barmate/compare/v0.4.0...v0.5.0) (2026-12-06)
+
+
+### Features
+
+* **pwa:** 헤더 앱 설치 버튼 — 안드로이드는 바로 설치, 아이폰·앱 안 브라우저는 방법 안내 ([#16](https://github.com/choijunhuk/barmate/issues/16)) ([a2299d3](https://github.com/choijunhuk/barmate/commit/a2299d3947e7738819b0a00445a7fe59186a60b7))
+
 ## [0.4.0](https://github.com/choijunhuk/barmate/compare/v0.3.0...v0.4.0) (2026-12-06)
 
 
