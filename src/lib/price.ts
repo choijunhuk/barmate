@@ -8,6 +8,7 @@ export const CHANNEL_LABEL: Record<Channel, string> = {
   cu: 'CU',
   gs25: 'GS25',
   lotte: '롯데마트',
+  traders: '이마트 트레이더스',
   other: '기타',
 }
 

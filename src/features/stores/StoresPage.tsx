@@ -8,13 +8,18 @@ import { Empty, Loading } from '../../components/ui/states'
 import KakaoMap from '../../components/KakaoMap'
 import { getKakaoKey } from '../../lib/kakao'
 import { useWineStore } from '../../stores/useWineStore'
+import { useBarStore } from '../../stores/useBarStore'
 
 type Position = { lat: number; lng: number }
 
 export default function StoresPage() {
   const [params] = useSearchParams()
   const wineId = params.get('wine')
+  // 와인이 우선. 매대 스캔·스피릿 화면에서는 ?spirit=으로 들어온다.
+  const spiritId = wineId ? null : params.get('spirit')
   const { wines, load: loadWines } = useWineStore()
+  const spirits = useBarStore((s) => s.spirits)
+  const loadBar = useBarStore((s) => s.load)
 
   const [stores, setStores] = useState<Store[] | null>(null)
   const [inventory, setInventory] = useState<StoreInventory[]>([])
@@ -24,16 +29,23 @@ export default function StoresPage() {
 
   useEffect(() => {
     void loadWines()
+    if (spiritId) void loadBar()
     void data.listStores().then(setStores)
     if (wineId) void data.listStoreInventory(wineId).then(setInventory)
+    else if (spiritId) void data.listSpiritStoreInventory(spiritId).then(setInventory)
     void getCurrentPosition().then((p) => {
       if (p) setPos(p)
       else setPosDenied(true)
     })
-  }, [wineId, loadWines])
+  }, [wineId, spiritId, loadWines, loadBar])
 
   const center = pos ?? SEOUL_REGIONS[region]
-  const wine = wineId ? wines.find((w) => w.id === wineId) : null
+  const productName = wineId
+    ? wines.find((w) => w.id === wineId)?.name_ko
+    : spiritId
+      ? spirits.find((s) => s.id === spiritId)?.name_ko
+      : undefined
+  const byProduct = Boolean(wineId || spiritId)
   const stockByStore = useMemo(
     () => new Map(inventory.map((iv) => [iv.store_id, iv])),
     [inventory],
@@ -42,11 +54,11 @@ export default function StoresPage() {
   const sorted = useMemo(() => {
     if (!stores) return []
     let list = stores
-    if (wineId) list = list.filter((s) => stockByStore.has(s.id))
+    if (byProduct) list = list.filter((s) => stockByStore.has(s.id))
     return [...list]
       .map((s) => ({ store: s, dist: distanceKm(center.lat, center.lng, s.lat, s.lng) }))
       .sort((a, b) => a.dist - b.dist)
-  }, [stores, wineId, stockByStore, center])
+  }, [stores, byProduct, stockByStore, center])
 
   // 새 배열 참조로 KakaoMap effect가 매 렌더 재실행돼 지도를 재생성하지 않도록 메모이즈
   const markers = useMemo(
@@ -65,9 +77,9 @@ export default function StoresPage() {
       <Link to="/bars" className="mt-1 block px-1 text-sm text-wine-700 underline">
         마시러 갈 곳을 찾나요? → 주변 바
       </Link>
-      {wine && (
+      {productName && (
         <p className="mt-1 px-1 text-sm text-muted">
-          <b className="text-wine-700">{wine.name_ko}</b> 재고가 있는 매장이에요
+          <b className="text-wine-700">{productName}</b> 재고가 있는 매장이에요
         </p>
       )}
 

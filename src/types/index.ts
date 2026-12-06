@@ -12,6 +12,7 @@ export type Channel =
   | 'cu'
   | 'gs25'
   | 'lotte'
+  | 'traders' // 이마트 트레이더스 (0013 마이그레이션)
   | 'other'
 export type FoodCategory =
   | '한식'
