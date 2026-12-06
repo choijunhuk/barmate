@@ -87,6 +87,7 @@ function renderPage(url = '/bars') {
           }
         />
         <Route path="/cellar" element={<StateProbe />} />
+        <Route path="/menu-scan" element={<StateProbe />} />
       </Routes>
     </MemoryRouter>,
   )
@@ -211,6 +212,15 @@ describe('NearbyBarsPage', () => {
     const state = JSON.parse((await screen.findByTestId('state')).textContent ?? '')
     expect(state.addPlace).toEqual(toBarPlace(A))
     expect(Object.keys(state.addPlace)).toHaveLength(7)
+  })
+
+  it('메뉴판 보고 고르기 navigates to /menu-scan with the place in history state', async () => {
+    renderPage()
+    const card = (await screen.findByText('와인바 A')).closest('[id^="bar-"]') as HTMLElement
+    await userEvent.click(within(card).getByRole('button', { name: '메뉴판 보고 고르기' }))
+    const state = JSON.parse((await screen.findByTestId('state')).textContent ?? '')
+    expect(state.place).toEqual(toBarPlace(A))
+    expect(state.addPlace).toBeUndefined()
   })
 
   it('카카오맵에서 보기 is a link only for kakao place urls', async () => {

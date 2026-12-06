@@ -40,6 +40,8 @@ export default defineConfig(({ mode }) => ({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    // 날짜 로직("오늘 밤" 등)이 기기 로컬 시간 기준이라, CI(UTC)와 로컬에서 같은 결과가 나오도록 서비스 지역 시간대로 고정한다.
+    env: { TZ: 'Asia/Seoul' },
     exclude: ['node_modules', 'dist', 'e2e/**'], // e2e는 Playwright 전용
   },
 }))

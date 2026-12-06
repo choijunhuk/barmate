@@ -14,6 +14,7 @@ export type AnalyticsEvent =
   | 'chat_use'
   | 'bars_view'
   | 'bars_record_visit'
+  | 'menu_scan'
 
 interface QueuedEvent {
   event: AnalyticsEvent

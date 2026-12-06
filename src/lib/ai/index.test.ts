@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { aiAvailable, aiErrorView, chatWine, scanLabel, scanShelf, testAiKey } from './index'
+import { PhotoError } from '../cellar'
+import { UserFacingError } from '../errors'
+import { aiAvailable, aiErrorView, chatWine, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
+import { MENU_SYSTEM, MENU_USER_TEXT } from './menu'
 import { AiError } from './types'
 import { saveAiKey } from './keyStore'
 import { generate } from './providers'
@@ -91,6 +94,22 @@ describe('AI 공개 API', () => {
     expect(generate).not.toHaveBeenCalled()
   })
 
+  it('chatWine: 500자 초과 질문의 "너무 길어요"가 aiErrorView를 거쳐도 보인다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    const err = await chatWine('가'.repeat(501), { wines: [frontera], canMake: emptyCtx }).catch((e: unknown) => e)
+    expect(aiErrorView(err, '답변 생성에 실패했어요. 다시 물어봐 주세요 🙏').message).toBe('질문이 너무 길어요')
+    expect(generate).not.toHaveBeenCalled()
+  })
+
+  it('네트워크 실패는 기능별 문구가 아니라 공통 연결 안내', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockRejectedValue(new AiError('network'))
+    const NET = '인터넷 연결이 불안정해요. 연결을 확인하고 다시 시도해주세요'
+    await expect(chatWine('추천', { wines: [frontera], canMake: emptyCtx })).rejects.toThrow(NET)
+    const menu = await scanMenu(photo()).catch((e) => e)
+    expect(menu).toMatchObject({ kind: 'network', message: NET })
+  })
+
   it('제공사 에러는 사용자 문구로 바뀐다', async () => {
     saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
     vi.mocked(generate).mockRejectedValue(new AiError('rate_limited'))
@@ -125,7 +144,17 @@ describe('AI 공개 API', () => {
     expect(
       aiErrorView(new AiError('invalid_key', '키가 올바르지 않아요. 설정에서 확인해주세요'), 'fb'),
     ).toEqual({ message: '키가 올바르지 않아요. 설정에서 확인해주세요', showSettingsLink: true })
-    expect(aiErrorView(new Error('x'), 'fb')).toEqual({ message: 'x', showSettingsLink: false })
+  })
+
+  it('aiErrorView: AiError·UserFacingError(PhotoError 포함) 문구는 그대로, 다른 Error는 기본 문구', () => {
+    expect(aiErrorView(new AiError('rate_limited', '한도'), 'fb')).toEqual({ message: '한도', showSettingsLink: false })
+    expect(aiErrorView(new UserFacingError('안내 문구'), 'fb')).toEqual({ message: '안내 문구', showSettingsLink: false })
+    expect(aiErrorView(new PhotoError('사진 문구'), 'fb')).toEqual({ message: '사진 문구', showSettingsLink: false })
+    expect(aiErrorView(new Error('The source image could not be decoded.'), 'fb')).toEqual({
+      message: 'fb',
+      showSettingsLink: false,
+    })
+    expect(aiErrorView('nope', 'fb')).toEqual({ message: 'fb', showSettingsLink: false })
   })
 
   it('키가 없으면 invalid_key로 등록 안내하고 AI를 부르지 않는다', async () => {
@@ -155,5 +184,50 @@ describe('AI 공개 API', () => {
   it('testAiKey: 제공사 에러는 사용자 문구로 reject', async () => {
     vi.mocked(generate).mockRejectedValue(new AiError('bad_response'))
     await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).rejects.toBeInstanceOf(AiError)
+  })
+})
+
+describe('scanMenu', () => {
+  const MENU_FAIL = '메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷'
+
+  it('사진과 고정 지시문만 보낸다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockResolvedValue('{"items":[{"name":"Negroni","kind":"cocktail"}]}')
+    const items = await scanMenu(photo())
+    expect(generate).toHaveBeenCalledWith(
+      { provider: 'gemini', apiKey: 'k' },
+      {
+        system: MENU_SYSTEM,
+        text: MENU_USER_TEXT,
+        image: { base64: expect.any(String), mediaType: 'image/jpeg' },
+        maxTokens: 3000,
+      },
+    )
+    expect(items).toEqual([expect.objectContaining({ name: 'Negroni', kind: 'cocktail' })])
+  })
+
+  it('코드펜스로 감싼 응답도 읽는다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockResolvedValue('```json\n{"items":[{"name":"Mojito"}]}\n```')
+    const items = await scanMenu(photo())
+    expect(items).toEqual([expect.objectContaining({ name: 'Mojito', kind: 'other' })])
+  })
+
+  it('키가 없으면 invalid_key AiError', async () => {
+    await expect(scanMenu(photo())).rejects.toMatchObject({ kind: 'invalid_key' })
+    expect(generate).not.toHaveBeenCalled()
+  })
+
+  it('제공사 실패·깨진 JSON은 메뉴 문구의 AiError', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockRejectedValue(new Error('boom'))
+    const failed = await scanMenu(photo()).catch((e) => e)
+    expect(failed).toBeInstanceOf(AiError)
+    expect(failed).toMatchObject({ kind: 'bad_response', message: MENU_FAIL })
+
+    vi.mocked(generate).mockResolvedValue('no json')
+    const broken = await scanMenu(photo()).catch((e) => e)
+    expect(broken).toBeInstanceOf(AiError)
+    expect(broken).toMatchObject({ kind: 'bad_response', message: MENU_FAIL })
   })
 })

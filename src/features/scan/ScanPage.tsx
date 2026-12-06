@@ -23,6 +23,7 @@ export default function ScanPage() {
           키 없이도 <Link to="/cellar" className="font-medium text-wine-600 underline">셀러 다이어리</Link>에서
           직접 입력으로 기록할 수 있어요.
         </p>
+        <MenuScanLink />
       </div>
     )
   }
@@ -130,6 +131,17 @@ export default function ScanPage() {
           )}
         </div>
       )}
+      <MenuScanLink />
     </div>
+  )
+}
+
+function MenuScanLink() {
+  return (
+    <p className="mt-4 px-1 text-sm">
+      <Link to="/menu-scan" className="font-medium text-wine-600 underline">
+        바에 있나요? 메뉴판을 찍어 한 잔 고르기 →
+      </Link>
+    </p>
   )
 }

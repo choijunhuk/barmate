@@ -5,6 +5,8 @@ import { data } from '../../lib/data'
 import { compressImage, entryDisplayName, learnTasteFromCellar, openDaysLeft } from '../../lib/cellar'
 import { spiritMonthsLeft } from '../../lib/spirit'
 import { isBarPlace, isKakaoPlaceUrl } from '../../lib/barPlace'
+import { parseAddDrink } from '../../lib/addDrink'
+import type { AddDrink } from '../../lib/addDrink'
 import { track } from '../../lib/analytics'
 import { useBarStore } from '../../stores/useBarStore'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
@@ -40,8 +42,18 @@ function CellarList() {
     const candidate = (location.state as { addPlace?: unknown } | null)?.addPlace
     return isBarPlace(candidate) ? candidate : null
   })
-  const hadPlaceState = useRef((location.state as { addPlace?: unknown } | null)?.addPlace !== undefined)
-  const [showForm, setShowForm] = useState(Boolean(addWineId) || Boolean(initialPlace))
+  // 메뉴판 스캔에서 고른 술. 형식이 맞을 때만 쓴다.
+  const [initialDrink, setInitialDrink] = useState<AddDrink | null>(() =>
+    parseAddDrink((location.state as { addDrink?: unknown } | null)?.addDrink),
+  )
+  const hadPlaceState = useRef(
+    (['addPlace', 'addDrink'] as const).some(
+      (k) => (location.state as Record<string, unknown> | null)?.[k] !== undefined,
+    ),
+  )
+  const [showForm, setShowForm] = useState(
+    Boolean(addWineId) || Boolean(initialPlace) || Boolean(initialDrink),
+  )
   const { wines, load: loadWines } = useWineStore()
   const { spirits, cocktails, load: loadBar } = useBarStore()
   const { profile, save: saveProfile, load: loadProfile } = useProfileStore()
@@ -129,9 +141,11 @@ function CellarList() {
           cocktails={cocktails}
           initialWineId={addWineId}
           initialPlace={initialPlace}
+          initialDrink={initialDrink}
           onDone={async () => {
             setShowForm(false)
             setInitialPlace(null)
+            setInitialDrink(null)
             setParams({})
             const updated = await data.listCellarEntries()
             setEntries(updated)
@@ -140,6 +154,7 @@ function CellarList() {
           onCancel={() => {
             setShowForm(false)
             setInitialPlace(null)
+            setInitialDrink(null)
             setParams({})
           }}
         />
@@ -290,6 +305,7 @@ function EntryForm({
   cocktails,
   initialWineId,
   initialPlace,
+  initialDrink,
   onDone,
   onCancel,
 }: {
@@ -298,6 +314,7 @@ function EntryForm({
   cocktails: Cocktail[]
   initialWineId: string | null
   initialPlace: BarPlace | null
+  initialDrink: AddDrink | null
   onDone: () => Promise<void>
   onCancel: () => void
 }) {
@@ -306,7 +323,10 @@ function EntryForm({
   const [selection, setSelection] = useState<BeverageSelection | null>(
     initialWine ? { kind: 'wine', id: initialWine.id, name: initialWine.name_ko } : null,
   )
-  const [customName, setCustomName] = useState('')
+  // 이름만 온 술은 처음부터 직접 입력 칸에 넣는다
+  const [customName, setCustomName] = useState(
+    initialDrink && !(initialDrink.kind && initialDrink.id) ? initialDrink.name : '',
+  )
   const [rating, setRating] = useState(4)
   const [oneLiner, setOneLiner] = useState('')
   const [tags, setTags] = useState('')
@@ -314,6 +334,28 @@ function EntryForm({
   const [place, setPlace] = useState<BarPlace | null>(initialPlace)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+
+  // kind+id로 온 술: 그 종류 목록이 도착하면 한 번만 적용한다.
+  // 사용자가 이미 고르거나 입력했다면 덮어쓰지 않는다.
+  const drinkApplied = useRef(false)
+  useEffect(() => {
+    if (drinkApplied.current || !initialDrink?.kind || !initialDrink.id) return
+    if (selection !== null || customName !== '') {
+      drinkApplied.current = true
+      return
+    }
+    const { kind, id, name } = initialDrink
+    const list = kind === 'wine' ? wines : kind === 'spirit' ? spirits : cocktails
+    const found = list.find((d) => d.id === id)
+    if (found) {
+      setSelection({ kind, id: found.id, name: found.name_ko })
+    } else if (list.length > 0) {
+      setCustomName(name)
+    } else {
+      return // 목록이 아직 비어 있으면 기다린다
+    }
+    drinkApplied.current = true
+  }, [initialDrink, selection, customName, wines, spirits, cocktails])
 
   // 와인·스피릿·칵테일 통합 검색
   const matches: BeverageSelection[] = wineQuery.trim()

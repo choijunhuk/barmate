@@ -1,6 +1,18 @@
-import type { PriceRecord, ServeStyle, Spirit } from '../types'
+import type { PriceRecord, ServeStyle, Spirit, SpiritCategory } from '../types'
 
 // 스피릿 도메인 로직: 마시는 법 추천, 하이볼 빌더, 시세 지표, 월 단위 오픈 타이머
+
+export const SPIRIT_CATEGORY_LABEL: Record<SpiritCategory, string> = {
+  whisky: '위스키',
+  gin: '진',
+  rum: '럼',
+  vodka: '보드카',
+  tequila: '데킬라',
+  liqueur: '리큐르',
+  brandy: '브랜디',
+  soju_premium: '프리미엄 소주',
+  other: '기타',
+}
 
 export const SERVE_LABEL: Record<ServeStyle, string> = {
   neat: '니트',

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { PriceRecord, StoreInventory } from '../../types'
 import { data } from '../../lib/data'
 import { CHANNEL_LABEL, latestByChannel, priceHistory } from '../../lib/price'
-import { buyIndicator, highballRecipes, serveSuggestions, SERVE_LABEL } from '../../lib/spirit'
+import { buyIndicator, highballRecipes, serveSuggestions, SERVE_LABEL, SPIRIT_CATEGORY_LABEL } from '../../lib/spirit'
 import { latestFreshness } from '../../lib/freshness'
 import { formatKrw } from '../../components/ui/WineCard'
 import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
@@ -12,7 +12,6 @@ import { Button } from '../../components/ui/primitives'
 import { kindForSpiritCategory } from '../../lib/barPlace'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
-import { SPIRIT_CATEGORY_LABEL } from './SpiritsPage'
 
 function Sparkline({ points }: { points: { date: string; price: number }[] }) {
   if (points.length < 2) return null

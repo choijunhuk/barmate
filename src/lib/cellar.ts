@@ -1,3 +1,4 @@
+import { UserFacingError } from './errors'
 import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine, WineType } from '../types'
 
 // 와인 → 스피릿 → 칵테일 이름 순, 셋 다 없으면 직접 입력한 이름
@@ -103,19 +104,43 @@ export function cellarStats(
 // 사진 리사이즈 — 로컬(localStorage)·Supabase 양쪽 용량 절약. 최대 변 900px JPEG
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 
-export async function compressImage(file: File): Promise<Blob> {
-  if (file.size > MAX_PHOTO_BYTES) throw new Error('사진은 5MB 이하만 올릴 수 있어요')
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, 900 / Math.max(bitmap.width, bitmap.height))
+export interface CompressOptions {
+  maxEdge?: number
+  quality?: number
+  maxBytes?: number
+}
+
+const PHOTO_OPEN_FAILED = '이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해주세요'
+
+// 사용자에게 그대로 보여줘도 되는 사진 오류
+export class PhotoError extends UserFacingError {
+  constructor(message: string) {
+    super(message)
+    this.name = 'PhotoError'
+  }
+}
+
+export async function compressImage(file: File, options: CompressOptions = {}): Promise<Blob> {
+  const { maxEdge = 900, quality = 0.82, maxBytes = MAX_PHOTO_BYTES } = options
+  if (file.size > maxBytes) {
+    throw new PhotoError(`사진은 ${Math.round(maxBytes / (1024 * 1024))}MB 이하만 올릴 수 있어요`)
+  }
+  let bitmap: ImageBitmap
+  try {
+    bitmap = await createImageBitmap(file)
+  } catch {
+    throw new PhotoError(PHOTO_OPEN_FAILED)
+  }
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
   canvas.height = Math.round(bitmap.height * scale)
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
   return await new Promise((resolve, reject) => {
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('이미지 변환 실패'))),
+      (b) => (b ? resolve(b) : reject(new PhotoError(PHOTO_OPEN_FAILED))),
       'image/jpeg',
-      0.82,
+      quality,
     )
   })
 }
