@@ -1,0 +1,3 @@
+# BarMate — 모든 검색엔진에 전체 수집 허용
+User-agent: *
+Allow: /
