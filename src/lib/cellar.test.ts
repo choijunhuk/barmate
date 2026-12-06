@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { cellarStats, entryDisplayName, learnTasteFromCellar, openDaysLeft } from './cellar'
+import { cellarStats, compressImage, entryDisplayName, learnTasteFromCellar, openDaysLeft } from './cellar'
+import { MENU_IMAGE } from './ai/menu'
 import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine } from '../types'
 
 const wine = (over: Partial<Wine> & { id: string }): Wine =>
@@ -121,5 +122,18 @@ describe('entryDisplayName', () => {
   })
   it('아무것도 없으면 null', () => {
     expect(name(entry({ id: 'e' }))).toBeNull()
+  })
+})
+
+describe('compressImage 크기 제한', () => {
+  it('기본은 5MB 문구', async () => {
+    const f = new File(['x'], 'a.jpg')
+    Object.defineProperty(f, 'size', { value: 5 * 1024 * 1024 + 1 })
+    await expect(compressImage(f)).rejects.toThrow('사진은 5MB 이하만 올릴 수 있어요')
+  })
+  it('maxBytes를 주면 그 숫자로', async () => {
+    const f = new File(['x'], 'a.jpg')
+    Object.defineProperty(f, 'size', { value: 15 * 1024 * 1024 + 1 })
+    await expect(compressImage(f, MENU_IMAGE)).rejects.toThrow('사진은 15MB 이하만 올릴 수 있어요')
   })
 })

@@ -1,4 +1,5 @@
 import type { SpiritCategory } from '../../types'
+import type { CompressOptions } from '../cellar'
 
 export type MenuKind = 'cocktail' | 'wine' | 'spirit' | 'beer' | 'non_alcoholic' | 'other'
 export type MenuStrength = 'light' | 'medium' | 'strong'
@@ -44,6 +45,8 @@ export const MENU_SYSTEM = `너는 바 메뉴판 판독기다. 사진에 적힌 
 
 export const MENU_USER_TEXT = '이 메뉴판의 술 메뉴를 모두 알려줘.'
 export const MENU_MAX_TOKENS = 3000
+// 메뉴판은 글씨가 작아 라벨보다 큰 해상도로 보낸다
+export const MENU_IMAGE: CompressOptions = { maxEdge: 1600, quality: 0.85, maxBytes: 15 * 1024 * 1024 }
 export const MENU_PAGE_LIMIT = 40
 export const MENU_TOTAL_LIMIT = 80
 

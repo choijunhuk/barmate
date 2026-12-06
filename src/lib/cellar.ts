@@ -103,10 +103,19 @@ export function cellarStats(
 // 사진 리사이즈 — 로컬(localStorage)·Supabase 양쪽 용량 절약. 최대 변 900px JPEG
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 
-export async function compressImage(file: File): Promise<Blob> {
-  if (file.size > MAX_PHOTO_BYTES) throw new Error('사진은 5MB 이하만 올릴 수 있어요')
+export interface CompressOptions {
+  maxEdge?: number
+  quality?: number
+  maxBytes?: number
+}
+
+export async function compressImage(file: File, options: CompressOptions = {}): Promise<Blob> {
+  const { maxEdge = 900, quality = 0.82, maxBytes = MAX_PHOTO_BYTES } = options
+  if (file.size > maxBytes) {
+    throw new Error(`사진은 ${Math.round(maxBytes / (1024 * 1024))}MB 이하만 올릴 수 있어요`)
+  }
   const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, 900 / Math.max(bitmap.width, bitmap.height))
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
   canvas.height = Math.round(bitmap.height * scale)
@@ -115,7 +124,7 @@ export async function compressImage(file: File): Promise<Blob> {
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(new Error('이미지 변환 실패'))),
       'image/jpeg',
-      0.82,
+      quality,
     )
   })
 }

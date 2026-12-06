@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { aiAvailable, aiErrorView, chatWine, scanLabel, scanShelf, testAiKey } from './index'
+import { aiAvailable, aiErrorView, chatWine, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
+import { MENU_SYSTEM, MENU_USER_TEXT } from './menu'
 import { AiError } from './types'
 import { saveAiKey } from './keyStore'
 import { generate } from './providers'
@@ -155,5 +156,50 @@ describe('AI 공개 API', () => {
   it('testAiKey: 제공사 에러는 사용자 문구로 reject', async () => {
     vi.mocked(generate).mockRejectedValue(new AiError('bad_response'))
     await expect(testAiKey({ provider: 'gemini', apiKey: 'k' })).rejects.toBeInstanceOf(AiError)
+  })
+})
+
+describe('scanMenu', () => {
+  const MENU_FAIL = '메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷'
+
+  it('사진과 고정 지시문만 보낸다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockResolvedValue('{"items":[{"name":"Negroni","kind":"cocktail"}]}')
+    const items = await scanMenu(photo())
+    expect(generate).toHaveBeenCalledWith(
+      { provider: 'gemini', apiKey: 'k' },
+      {
+        system: MENU_SYSTEM,
+        text: MENU_USER_TEXT,
+        image: { base64: expect.any(String), mediaType: 'image/jpeg' },
+        maxTokens: 3000,
+      },
+    )
+    expect(items).toEqual([expect.objectContaining({ name: 'Negroni', kind: 'cocktail' })])
+  })
+
+  it('코드펜스로 감싼 응답도 읽는다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockResolvedValue('```json\n{"items":[{"name":"Mojito"}]}\n```')
+    const items = await scanMenu(photo())
+    expect(items).toEqual([expect.objectContaining({ name: 'Mojito', kind: 'other' })])
+  })
+
+  it('키가 없으면 invalid_key AiError', async () => {
+    await expect(scanMenu(photo())).rejects.toMatchObject({ kind: 'invalid_key' })
+    expect(generate).not.toHaveBeenCalled()
+  })
+
+  it('제공사 실패·깨진 JSON은 메뉴 문구의 AiError', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockRejectedValue(new Error('boom'))
+    const failed = await scanMenu(photo()).catch((e) => e)
+    expect(failed).toBeInstanceOf(AiError)
+    expect(failed).toMatchObject({ kind: 'bad_response', message: MENU_FAIL })
+
+    vi.mocked(generate).mockResolvedValue('no json')
+    const broken = await scanMenu(photo()).catch((e) => e)
+    expect(broken).toBeInstanceOf(AiError)
+    expect(broken).toMatchObject({ kind: 'bad_response', message: MENU_FAIL })
   })
 })

@@ -8,6 +8,13 @@ import { loadAiKey } from './keyStore'
 import { matchLabel, LABEL_SYSTEM, LABEL_USER_TEXT, type LabelAiResult } from './label'
 import { matchShelf, SHELF_SYSTEM, SHELF_USER_TEXT, SHELF_MAX_TOKENS, type ShelfAiResult } from './shelf'
 import {
+  MENU_SYSTEM,
+  MENU_USER_TEXT,
+  MENU_MAX_TOKENS,
+  parseMenuItems,
+  type MenuItem,
+} from './menu'
+import {
   buildChatSystem,
   filterRecommendations,
   ownedIngredientNames,
@@ -30,11 +37,13 @@ import {
 export { AiError } from './types'
 export type { AiKey, AiProvider, ChatResult, ScanResult, ShelfCandidate } from './types'
 export type { ChatOptions } from './chat'
+export type { MenuItem } from './menu'
 
 const FALLBACK = {
   test: '연결에 실패했어요. 잠시 후 다시 시도해주세요',
   label: '라벨을 읽지 못했어요. 라벨이 잘 보이게 다시 찍어주세요 📷',
   shelf: '선반을 읽지 못했어요. 병 라벨이 보이게 다시 찍어주세요 📷',
+  menu: '메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷',
   chat: '답변 생성에 실패했어요. 다시 물어봐 주세요 🙏',
 }
 
@@ -108,6 +117,21 @@ export async function scanShelf(file: Blob): Promise<{ candidates: ShelfCandidat
     const result = extractJson<ShelfAiResult>(text)
     const ingredients = await data.listIngredients()
     return { candidates: matchShelf(result, ingredients) }
+  })
+}
+
+// 바 메뉴판 스캔 — 사진과 고정 지시문만 보낸다. 셀러·프로필 정보는 넣지 않는다.
+export async function scanMenu(file: Blob): Promise<MenuItem[]> {
+  const key = requireKey()
+  return guarded(FALLBACK.menu, async () => {
+    const base64 = await toBase64(file)
+    const text = await generate(key, {
+      system: MENU_SYSTEM,
+      text: MENU_USER_TEXT,
+      image: { base64, mediaType: 'image/jpeg' },
+      maxTokens: MENU_MAX_TOKENS,
+    })
+    return parseMenuItems(extractJson(text))
   })
 }
 
