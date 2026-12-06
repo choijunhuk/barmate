@@ -30,6 +30,19 @@ describe('StoresPage 폴백', () => {
     expect(await screen.findByText(/매장 픽업/)).toBeInTheDocument()
   })
 
+  it('?spirit= → 그 스피릿 재고가 있는 매장만', async () => {
+    render(
+      <MemoryRouter initialEntries={['/stores?spirit=johnnie-walker-red']}>
+        <StoresPage />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByText('조니워커 레드 레이블')).toBeInTheDocument()
+    expect(screen.getByText(/재고가 있는 매장이에요/)).toBeInTheDocument()
+    expect(await screen.findByText('코스트코 상봉점')).toBeInTheDocument()
+    // 시드에 이 스피릿 재고 기록이 없는 매장은 빠진다
+    expect(screen.queryByText('GS25 강남역점')).not.toBeInTheDocument()
+  })
+
   it('links to nearby bars', async () => {
     render(
       <MemoryRouter initialEntries={['/stores']}>

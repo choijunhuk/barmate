@@ -138,10 +138,17 @@ export default function ScanPage() {
 
 function MenuScanLink() {
   return (
-    <p className="mt-4 px-1 text-sm">
-      <Link to="/menu-scan" className="font-medium text-wine-600 underline">
-        바에 있나요? 메뉴판을 찍어 한 잔 고르기 →
-      </Link>
-    </p>
+    <div className="mt-4 space-y-2 px-1 text-sm">
+      <p>
+        <Link to="/menu-scan" className="font-medium text-wine-600 underline">
+          바에 있나요? 메뉴판을 찍어 한 잔 고르기 →
+        </Link>
+      </p>
+      <p>
+        <Link to="/aisle-scan" className="font-medium text-wine-600 underline">
+          마트에 있나요? 진열대를 찍어 가격 비교하기 →
+        </Link>
+      </p>
+    </div>
   )
 }

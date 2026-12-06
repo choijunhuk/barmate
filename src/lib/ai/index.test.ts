@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { PhotoError } from '../cellar'
 import { UserFacingError } from '../errors'
-import { aiAvailable, aiErrorView, chatWine, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
+import { aiAvailable, aiErrorView, chatWine, scanAisle, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
+import { AISLE_SYSTEM, AISLE_USER_TEXT } from './aisle'
 import { MENU_SYSTEM, MENU_USER_TEXT } from './menu'
 import { AiError } from './types'
 import { saveAiKey } from './keyStore'
@@ -229,5 +230,42 @@ describe('scanMenu', () => {
     const broken = await scanMenu(photo()).catch((e) => e)
     expect(broken).toBeInstanceOf(AiError)
     expect(broken).toMatchObject({ kind: 'bad_response', message: MENU_FAIL })
+  })
+})
+
+describe('scanAisle', () => {
+  const AISLE_FAIL = '진열대를 읽지 못했어요. 라벨과 가격표가 보이게 다시 찍어주세요 📷'
+
+  it('사진과 고정 지시문만 보낸다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockResolvedValue(
+      '{"items":[{"name":"Johnnie Walker Red Label","kind":"spirit","price_krw":36900,"volume_ml":1000}]}',
+    )
+    const items = await scanAisle(photo())
+    expect(generate).toHaveBeenCalledWith(
+      { provider: 'gemini', apiKey: 'k' },
+      {
+        system: AISLE_SYSTEM,
+        text: AISLE_USER_TEXT,
+        image: { base64: expect.any(String), mediaType: 'image/jpeg' },
+        maxTokens: 2500,
+      },
+    )
+    expect(items).toEqual([
+      { name: 'Johnnie Walker Red Label', name_ko: null, kind: 'spirit', price_krw: 36900, volume_ml: 1000 },
+    ])
+  })
+
+  it('키가 없으면 invalid_key AiError', async () => {
+    await expect(scanAisle(photo())).rejects.toMatchObject({ kind: 'invalid_key' })
+    expect(generate).not.toHaveBeenCalled()
+  })
+
+  it('제공사 실패·깨진 JSON은 진열대 문구의 AiError', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
+    vi.mocked(generate).mockRejectedValue(new Error('boom'))
+    await expect(scanAisle(photo())).rejects.toMatchObject({ kind: 'bad_response', message: AISLE_FAIL })
+    vi.mocked(generate).mockResolvedValue('no json')
+    await expect(scanAisle(photo())).rejects.toMatchObject({ kind: 'bad_response', message: AISLE_FAIL })
   })
 })

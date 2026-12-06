@@ -23,7 +23,7 @@ export interface MenuMatch {
   name_ko: string
 }
 
-type Named = { id: string; name_ko: string; name_en: string }
+export type Named = { id: string; name_ko: string; name_en: string }
 
 export interface MenuDb {
   wines: (Named & { sweetness: number })[]
@@ -157,7 +157,13 @@ function partialScore(m: string, t: string): number | null {
   return Math.min(mw, tw) * 100 - Math.abs(mw - tw)
 }
 
-export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
+export interface MatchOptions {
+  // 부분일치 최고점이 서로 다른 상품끼리 같으면(예: "Johnnie Walker" → 레드·블랙·그린) 고르지 않고 null.
+  // 매대 스캔은 맞춘 상품의 시세와 비교하고 그 id로 가격을 기억하므로 DB 순서로 하나를 고르면 안 된다.
+  rejectTies?: boolean
+}
+
+export function matchMenuItem(item: MenuItem, db: MenuDb, opts: MatchOptions = {}): MenuMatch | null {
   let kind: DrinkKind
   let rows: Named[]
   if (item.kind === 'cocktail') {
@@ -172,24 +178,41 @@ export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   } else {
     return null
   }
-  const mine = usable([item.name, item.name_ko])
+  const hit = matchByName([item.name, item.name_ko], rows, opts)
+  return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
+}
+
+// 이름 목록(영문·한글 등)으로 DB 행 하나를 찾는다: 정확히 같은 이름 → 가장 구체적인 단어 단위 부분일치.
+// 메뉴판 스캔과 매대 스캔이 함께 쓴다.
+export function matchByName<T extends Named>(
+  names: (string | null | undefined)[],
+  rows: readonly T[],
+  opts: MatchOptions = {},
+): T | null {
+  const mine = usable(names)
   if (mine.length === 0) return null
   const theirs = (r: Named) => usable([r.name_en, r.name_ko])
   let hit = rows.find((r) => theirs(r).some((t) => mine.includes(t)))
   if (!hit) {
-    // 부분일치는 가장 구체적인 후보로 (동점이면 DB 순서)
+    // 부분일치는 가장 구체적인 후보로 (동점이면 DB 순서, rejectTies면 고르지 않음)
     let best = -Infinity
+    let tied = false
     for (const r of rows) {
       for (const t of theirs(r)) {
         for (const m of mine) {
           const s = partialScore(m, t)
-          if (s !== null && s > best) {
+          if (s === null) continue
+          if (s > best) {
             best = s
             hit = r
+            tied = false
+          } else if (s === best && r !== hit) {
+            tied = true // 같은 상품의 한글·영문 이름끼리는 동점이 아니다
           }
         }
       }
     }
+    if (tied && opts.rejectTies) return null
   }
-  return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
+  return hit ?? null
 }

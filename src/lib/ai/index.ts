@@ -15,6 +15,7 @@ import {
   parseMenuItems,
   type MenuItem,
 } from './menu'
+import { AISLE_SYSTEM, AISLE_USER_TEXT, AISLE_MAX_TOKENS, parseAisleItems, type AisleItem } from './aisle'
 import {
   buildChatSystem,
   filterRecommendations,
@@ -39,12 +40,14 @@ export { AiError } from './types'
 export type { AiKey, AiProvider, ChatResult, ScanResult, ShelfCandidate } from './types'
 export type { ChatOptions } from './chat'
 export type { MenuItem } from './menu'
+export type { AisleItem } from './aisle'
 
 const FALLBACK = {
   test: '연결에 실패했어요. 잠시 후 다시 시도해주세요',
   label: '라벨을 읽지 못했어요. 라벨이 잘 보이게 다시 찍어주세요 📷',
   shelf: '선반을 읽지 못했어요. 병 라벨이 보이게 다시 찍어주세요 📷',
   menu: '메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷',
+  aisle: '진열대를 읽지 못했어요. 라벨과 가격표가 보이게 다시 찍어주세요 📷',
   chat: '답변 생성에 실패했어요. 다시 물어봐 주세요 🙏',
 }
 
@@ -133,6 +136,21 @@ export async function scanMenu(file: Blob): Promise<MenuItem[]> {
       maxTokens: MENU_MAX_TOKENS,
     })
     return parseMenuItems(extractJson(text))
+  })
+}
+
+// 매대 스캔 — 진열대 사진과 고정 지시문만 보낸다. 매장 선택·셀러·프로필 정보는 넣지 않는다.
+export async function scanAisle(file: Blob): Promise<AisleItem[]> {
+  const key = requireKey()
+  return guarded(FALLBACK.aisle, async () => {
+    const base64 = await toBase64(file)
+    const text = await generate(key, {
+      system: AISLE_SYSTEM,
+      text: AISLE_USER_TEXT,
+      image: { base64, mediaType: 'image/jpeg' },
+      maxTokens: AISLE_MAX_TOKENS,
+    })
+    return parseAisleItems(extractJson(text))
   })
 }
 

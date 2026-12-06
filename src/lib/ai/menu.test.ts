@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mergeMenuItems, matchMenuItem, parseMenuItems, type MenuDb, type MenuItem } from './menu'
+import { matchByName, mergeMenuItems, matchMenuItem, parseMenuItems, type MenuDb, type MenuItem } from './menu'
 
 describe('parseMenuItems', () => {
   it('items가 배열이 아니면 빈 배열', () => {
@@ -147,5 +147,26 @@ describe('matchMenuItem', () => {
     for (const kind of ['beer', 'non_alcoholic', 'other'] as const) {
       expect(matchMenuItem(item('Negroni', { kind }), db)).toBeNull()
     }
+  })
+})
+
+describe('matchByName', () => {
+  const spirits = [
+    { id: 'jw-red', name_en: 'Johnnie Walker Red Label', name_ko: '조니워커 레드 레이블' },
+    { id: 'jw-black', name_en: 'Johnnie Walker Black Label 12 Year Old', name_ko: '조니워커 블랙 레이블 12년' },
+    { id: 'tanqueray', name_en: 'Tanqueray London Dry Gin', name_ko: '탱커레이 런던 드라이 진' },
+  ]
+  it('용량이 붙은 진열대 이름도 제품에 붙는다', () => {
+    expect(matchByName(['Johnnie Walker Red Label 1L'], spirits)?.id).toBe('jw-red')
+  })
+  it('한글 이름, null·빈 이름 섞여도 된다', () => {
+    expect(matchByName([null, '', '조니워커 레드 레이블'], spirits)?.id).toBe('jw-red')
+  })
+  it('일반 명칭이나 3글자 미만은 붙지 않는다', () => {
+    expect(matchByName(['Gin'], spirits)).toBeNull()
+    expect(matchByName(['진'], spirits)).toBeNull()
+  })
+  it('못 찾으면 null', () => {
+    expect(matchByName(['Jameson'], spirits)).toBeNull()
   })
 })

@@ -12,6 +12,7 @@ vi.mock('../../lib/ai', async () => {
 const available = vi.mocked(aiAvailable)
 
 const LINK_NAME = '바에 있나요? 메뉴판을 찍어 한 잔 고르기 →'
+const AISLE_LINK_NAME = '마트에 있나요? 진열대를 찍어 가격 비교하기 →'
 
 beforeEach(() => {
   available.mockReset()
@@ -44,5 +45,17 @@ describe('menu scan entry points', () => {
       </MemoryRouter>,
     )
     expect(screen.getByRole('link', { name: LINK_NAME })).toHaveAttribute('href', '/menu-scan')
+    expect(screen.getByRole('link', { name: AISLE_LINK_NAME })).toHaveAttribute('href', '/aisle-scan')
+  })
+
+  it('home has a 매대 스캔 card linking to /aisle-scan', () => {
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>,
+    )
+    const link = screen.getByRole('link', { name: /매대 스캔/ })
+    expect(link).toHaveAttribute('href', '/aisle-scan')
+    expect(link.querySelector('[aria-hidden="true"]')?.textContent).toBe('🛒')
   })
 })
