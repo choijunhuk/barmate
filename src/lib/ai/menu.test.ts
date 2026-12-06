@@ -95,6 +95,42 @@ describe('matchMenuItem', () => {
   it('3글자 미만 이름은 매칭하지 않는다', () => {
     expect(matchMenuItem(item('Ma', { name_ko: '마' }), db)).toBeNull()
   })
+  describe('단어 단위 부분일치와 일반 명칭', () => {
+    const seed: MenuDb = {
+      cocktails: [{ id: 'whisky-sour', name_en: 'Whisky Sour', name_ko: '위스키 사워', sweetness: 2, base_spirit_category: 'whisky' }],
+      spirits: [
+        { id: 'glenmorangie', name_en: 'Glenmorangie Original 10', name_ko: '글렌모렌지 오리지널 10년', sweetness: 2, category: 'whisky' },
+        { id: 'hendricks', name_en: "Hendrick's", name_ko: '헨드릭스', sweetness: 1, category: 'gin' },
+      ],
+      wines: [
+        { id: 'prosecco', name_en: 'Zonin Prosecco', name_ko: '조닌 프로세코', sweetness: 2 },
+        { id: 'yellowtail', name_en: 'Yellow Tail Chardonnay', name_ko: '옐로우테일 샤르도네', sweetness: 2 },
+      ],
+    }
+    it('Gin은 original의 부분 문자열에 붙지 않는다', () => {
+      expect(matchMenuItem(item('Gin', { kind: 'spirit' }), seed)).toBeNull()
+    })
+    it('Rose는 프로세코에 붙지 않는다', () => {
+      expect(matchMenuItem(item('Rose', { kind: 'wine' }), seed)).toBeNull()
+    })
+    it('Chardonnay 같은 품종명은 특정 제품에 붙지 않는다', () => {
+      expect(matchMenuItem(item('Chardonnay', { kind: 'wine' }), seed)).toBeNull()
+      expect(matchMenuItem(item('샤르도네', { kind: 'wine' }), seed)).toBeNull()
+    })
+    it('Sour 같은 칵테일 계열명은 특정 칵테일에 붙지 않는다', () => {
+      expect(matchMenuItem(item('Sour', { kind: 'cocktail' }), seed)).toBeNull()
+      expect(matchMenuItem(item('사워', { kind: 'cocktail' }), seed)).toBeNull()
+    })
+    it('브랜드만 적힌 줄은 그 제품에 붙는다', () => {
+      expect(matchMenuItem(item('Glenmorangie', { kind: 'spirit' }), seed)?.id).toBe('glenmorangie')
+    })
+    it('DB 이름이 더 짧아도 단어 단위로 포함되면 붙는다', () => {
+      expect(matchMenuItem(item("Hendrick's Gin Tonic", { kind: 'spirit' }), seed)?.id).toBe('hendricks')
+    })
+    it('메뉴 이름이 일반 명칭이 아니어도 단어 중간에만 겹치면 붙지 않는다', () => {
+      expect(matchMenuItem(item('Prose', { kind: 'wine' }), seed)).toBeNull()
+    })
+  })
   it('beer·non_alcoholic·other는 null', () => {
     for (const kind of ['beer', 'non_alcoholic', 'other'] as const) {
       expect(matchMenuItem(item('Negroni', { kind }), db)).toBeNull()

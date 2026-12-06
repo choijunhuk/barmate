@@ -121,6 +121,33 @@ export function mergeMenuItems(prev: MenuItem[], next: MenuItem[]): MenuItem[] {
 const usable = (names: (string | null | undefined)[]): string[] =>
   names.map((n) => normalizeName(n ?? '')).filter((n) => n.length >= MIN_MATCH_LEN)
 
+// 술 종류·와인 색/품종·칵테일 계열처럼 특정 제품을 가리키지 않는 이름.
+// 메뉴 줄이 이런 이름이면 이름에 그 말이 들어 있는 제품에 붙이지 않는다.
+const GENERIC_MENU_NAMES = new Set([
+  'gin', 'rum', 'vodka', 'whisky', 'whiskey', 'tequila', 'brandy',
+  'red', 'white', 'rose', 'rosé', 'sparkling', 'house wine', 'prosecco', 'champagne', 'cava',
+  'chardonnay', 'sauvignon blanc', 'cabernet sauvignon', 'merlot', 'pinot noir', 'riesling',
+  'shiraz', 'syrah', 'malbec', 'moscato', 'highball', 'sour',
+  '진', '럼', '보드카', '위스키', '데킬라', '브랜디', '레드', '화이트', '로제', '스파클링', '하우스 와인',
+  '프로세코', '샴페인', '샤르도네', '소비뇽 블랑', '카베르네 소비뇽', '까베르네 소비뇽', '메를로',
+  '피노 누아', '리슬링', '쉬라즈', '말벡', '모스카토', '하이볼', '사워',
+])
+
+// short의 단어들이 long 안에 연속된 온전한 단어로 들어 있는가 ("original"의 "gin"은 아님)
+function containsWholeTokens(long: string, short: string): boolean {
+  const l = long.split(' ')
+  const s = short.split(' ')
+  for (let i = 0; i + s.length <= l.length; i++) {
+    if (s.every((tok, j) => l[i + j] === tok)) return true
+  }
+  return false
+}
+
+function partialMatch(m: string, t: string): boolean {
+  if (m.length >= t.length) return containsWholeTokens(m, t) // DB 이름이 메뉴 줄 안에 있음
+  return !GENERIC_MENU_NAMES.has(m) && containsWholeTokens(t, m) // 메뉴 이름이 더 짧음
+}
+
 export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   let kind: DrinkKind
   let rows: Named[]
@@ -141,6 +168,6 @@ export function matchMenuItem(item: MenuItem, db: MenuDb): MenuMatch | null {
   const theirs = (r: Named) => usable([r.name_en, r.name_ko])
   const hit =
     rows.find((r) => theirs(r).some((t) => mine.includes(t))) ??
-    rows.find((r) => theirs(r).some((t) => mine.some((m) => m.includes(t) || t.includes(m))))
+    rows.find((r) => theirs(r).some((t) => mine.some((m) => partialMatch(m, t))))
   return hit ? { kind, id: hit.id, name_ko: hit.name_ko } : null
 }
