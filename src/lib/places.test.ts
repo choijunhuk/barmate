@@ -23,6 +23,10 @@ const COCKTAIL = '음식점 > 술집 > 칵테일바'
 const WHISKY = '음식점 > 술집 > 위스키바'
 const BAR = '음식점 > 술집 > 바'
 const CAFE = '음식점 > 카페 > 커피전문점'
+// 2026-12-06 실제 Kakao 응답(강남역 반경 2km)에서 본 분류
+const COCKTAIL_DEEP = '음식점 > 술집 > 칵테일바 > 야화 혼술바'
+const PUB = '음식점 > 술집'
+const HOF = '음식점 > 술집 > 호프,요리주점'
 
 const center = { lat: 37.5665, lng: 126.978 }
 
@@ -59,6 +63,9 @@ describe('kindFromCategory', () => {
   it('returns null when undecidable', () => {
     expect(kindFromCategory(BAR)).toBeNull()
     expect(kindFromCategory('음식점 > 와인 > 술집')).toBeNull()
+  })
+  it('reads deeper levels under 술집', () => {
+    expect(kindFromCategory(COCKTAIL_DEEP)).toBe('cocktail')
   })
 })
 
@@ -112,6 +119,22 @@ describe('mergeKeywordResults', () => {
   it('category wins over keyword', () => {
     const out = mergeKeywordResults([{ kind: 'wine', docs: [doc({ category_name: COCKTAIL })] }], center)
     expect(out[0].kind).toBe('cocktail')
+  })
+  it('classifies a deeper cocktail category as cocktail even from the whisky keyword', () => {
+    const out = mergeKeywordResults([{ kind: 'whisky', docs: [doc({ category_name: COCKTAIL_DEEP })] }], center)
+    expect(out[0].kind).toBe('cocktail')
+  })
+  it('drops other 술집 types such as 호프 (위스키바 검색에 섞여 옴)', () => {
+    const out = mergeKeywordResults([{ kind: 'whisky', docs: [doc({ category_name: HOF })] }], center)
+    expect(out).toEqual([])
+  })
+  it('keeps a plain 술집 and a generic 바 with the keyword kind', () => {
+    const out = mergeKeywordResults(
+      [{ kind: 'whisky', docs: [doc({ id: 'plain', category_name: PUB }), doc({ id: 'bar', category_name: BAR })] }],
+      center,
+    )
+    expect(out.map((b) => b.kakao_id).sort()).toEqual(['bar', 'plain'])
+    expect(out.every((b) => b.kind === 'whisky')).toBe(true)
   })
   it('uses distance when present, otherwise computes it', () => {
     const a = mergeKeywordResults([{ kind: 'wine', docs: [doc({ distance: '350' })] }], center)
@@ -264,6 +287,12 @@ describe('searchBarsByKeyword', () => {
     mockLoad.mockResolvedValue(maps as never)
     const out = await searchBarsByKeyword('을지로', center)
     expect(out.map((b) => b.kakao_id)).toEqual(['b', 'a'])
+  })
+  it('keeps other 술집 types for a typed search (마신 곳을 직접 찾는 경우)', async () => {
+    const { maps } = fakeMaps({ '을지로 호프': { docs: [doc({ category_name: HOF })], status: 'OK' } })
+    mockLoad.mockResolvedValue(maps as never)
+    const out = await searchBarsByKeyword('을지로 호프', null)
+    expect(out).toHaveLength(1)
   })
   it('uses the query kind for undecidable categories', async () => {
     const { maps } = fakeMaps({ '을지로 와인': { docs: [doc({ category_name: BAR })], status: 'OK' } })

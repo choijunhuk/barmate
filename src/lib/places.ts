@@ -29,19 +29,40 @@ export function isBarCategory(categoryName: string): boolean {
   return categoryName.includes('술집')
 }
 
-export function kindFromCategory(categoryName: string): BarKind | null {
-  const last = categoryName.split(' > ').pop() ?? ''
-  if (last.includes('와인')) return 'wine'
-  if (last.includes('칵테일')) return 'cocktail'
-  if (last.includes('위스키')) return 'whisky'
+// '술집' 아래 세부 업종들. '음식점 > 술집 > 칵테일바 > 야화 혼술바' → ['칵테일바', '야화 혼술바']. '술집' 단계가 없으면 null.
+function levelsUnderPub(categoryName: string): string[] | null {
+  const levels = categoryName.split(' > ')
+  const i = levels.indexOf('술집')
+  return i === -1 ? null : levels.slice(i + 1)
+}
+
+function kindFromLabel(label: string): BarKind | null {
+  if (label.includes('와인')) return 'wine'
+  if (label.includes('칵테일')) return 'cocktail'
+  if (label.includes('위스키')) return 'whisky'
   return null
 }
 
+// 실제 Kakao 분류는 '칵테일바 > 야화 혼술바'처럼 한 단계 더 깊을 수 있어, 술집 아래 단계를 위에서부터 본다.
+export function kindFromCategory(categoryName: string): BarKind | null {
+  const levels = levelsUnderPub(categoryName) ?? [categoryName.split(' > ').pop() ?? '']
+  for (const level of levels) {
+    const kind = kindFromLabel(level)
+    if (kind) return kind
+  }
+  return null
+}
+
+// 주변 바 추천용. Kakao는 '위스키바' 검색에 호프·요리주점도 섞어 돌려주므로, 와인·칵테일·위스키가 아닌
+// 다른 술집 업종은 뺀다. 세부 업종이 없거나('술집') 그냥 '바'면 업종을 몰라 남기고 검색어 종류로 분류한다.
+function isNearbyBarCategory(categoryName: string): boolean {
+  if (!isBarCategory(categoryName)) return false
+  const sub = levelsUnderPub(categoryName)?.[0]
+  return sub === undefined || sub === '바' || kindFromLabel(sub) !== null
+}
+
 export function kindFromQuery(query: string): BarKind {
-  if (query.includes('와인')) return 'wine'
-  if (query.includes('칵테일')) return 'cocktail'
-  if (query.includes('위스키')) return 'whisky'
-  return 'cocktail'
+  return kindFromLabel(query) ?? 'cocktail'
 }
 
 export function toNearbyBar(doc: KakaoPlaceDoc, fallbackKind: BarKind, center: Center | null): NearbyBar {
@@ -66,8 +87,14 @@ export function toNearbyBar(doc: KakaoPlaceDoc, fallbackKind: BarKind, center: C
 }
 
 // 저장 가능한 형태(isBarPlace)가 아니면 버린다. Number('')는 0이라 빈 좌표를 따로 거른다.
-function toValidBar(doc: KakaoPlaceDoc, fallbackKind: BarKind, center: Center | null): NearbyBar | null {
-  if (!isBarCategory(doc.category_name)) return null
+// acceptCategory: 주변 바 추천은 좁게(isNearbyBarCategory), 사용자가 직접 친 검색은 술집 전부(isBarCategory).
+function toValidBar(
+  doc: KakaoPlaceDoc,
+  fallbackKind: BarKind,
+  center: Center | null,
+  acceptCategory: (categoryName: string) => boolean,
+): NearbyBar | null {
+  if (!acceptCategory(doc.category_name)) return null
   if (doc.x.trim() === '' || doc.y.trim() === '') return null
   const bar = toNearbyBar(doc, fallbackKind, center)
   return isBarPlace(toBarPlace(bar)) ? bar : null
@@ -83,7 +110,7 @@ export function mergeKeywordResults(
   for (const group of ordered) {
     for (const doc of group.docs) {
       if (seen.has(doc.id)) continue
-      const bar = toValidBar(doc, group.kind, center)
+      const bar = toValidBar(doc, group.kind, center, isNearbyBarCategory)
       if (!bar) continue
       seen.add(doc.id)
       merged.push(bar)
@@ -152,5 +179,5 @@ export async function searchBarsByKeyword(query: string, center: Center | null):
     : {}
   const docs = await keywordSearch(maps, keyword, opts)
   const kind = kindFromQuery(keyword)
-  return docs.flatMap((d) => toValidBar(d, kind, center) ?? [])
+  return docs.flatMap((d) => toValidBar(d, kind, center, isBarCategory) ?? [])
 }
