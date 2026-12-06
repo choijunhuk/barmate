@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { PhotoError } from '../cellar'
 import { aiAvailable, aiErrorView, chatWine, scanLabel, scanMenu, scanShelf, testAiKey } from './index'
 import { MENU_SYSTEM, MENU_USER_TEXT } from './menu'
 import { AiError } from './types'
@@ -126,7 +127,16 @@ describe('AI 공개 API', () => {
     expect(
       aiErrorView(new AiError('invalid_key', '키가 올바르지 않아요. 설정에서 확인해주세요'), 'fb'),
     ).toEqual({ message: '키가 올바르지 않아요. 설정에서 확인해주세요', showSettingsLink: true })
-    expect(aiErrorView(new Error('x'), 'fb')).toEqual({ message: 'x', showSettingsLink: false })
+  })
+
+  it('aiErrorView: AiError와 PhotoError 문구는 그대로, 다른 Error는 기본 문구', () => {
+    expect(aiErrorView(new AiError('rate_limited', '한도'), 'fb')).toEqual({ message: '한도', showSettingsLink: false })
+    expect(aiErrorView(new PhotoError('사진 문구'), 'fb')).toEqual({ message: '사진 문구', showSettingsLink: false })
+    expect(aiErrorView(new Error('The source image could not be decoded.'), 'fb')).toEqual({
+      message: 'fb',
+      showSettingsLink: false,
+    })
+    expect(aiErrorView('nope', 'fb')).toEqual({ message: 'fb', showSettingsLink: false })
   })
 
   it('키가 없으면 invalid_key로 등록 안내하고 AI를 부르지 않는다', async () => {

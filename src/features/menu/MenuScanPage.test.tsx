@@ -6,7 +6,7 @@ import MenuScanPage from './MenuScanPage'
 import { clearMenuSession } from './menuSession'
 import { aiAvailable, scanMenu } from '../../lib/ai'
 import { AiError } from '../../lib/ai'
-import { compressImage } from '../../lib/cellar'
+import { compressImage, PhotoError } from '../../lib/cellar'
 import { MENU_IMAGE } from '../../lib/ai/menu'
 import type { MenuItem } from '../../lib/ai/menu'
 import { track } from '../../lib/analytics'
@@ -239,7 +239,8 @@ describe('MenuScanPage', () => {
     scan.mockRejectedValueOnce(new Error('boom'))
     await u.upload(screen.getByLabelText('다음 페이지 사진 선택'), photo())
     await waitFor(() => expect(screen.queryByRole('link', { name: 'AI 키 설정 열기' })).toBeNull())
-    expect(screen.getByText('boom')).toBeInTheDocument()
+    expect(screen.getByText('메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷')).toBeInTheDocument()
+    expect(screen.queryByText('boom')).toBeNull()
     expect(screen.getByText('House Chardonnay')).toBeInTheDocument()
   })
 
@@ -248,11 +249,27 @@ describe('MenuScanPage', () => {
     const u = user()
     await scanFirst(u)
     await screen.findByText('House Chardonnay')
-    compress.mockRejectedValueOnce(new Error('사진은 15MB 이하만 올릴 수 있어요'))
+    compress.mockRejectedValueOnce(new PhotoError('사진은 15MB 이하만 올릴 수 있어요'))
     await u.upload(screen.getByLabelText('다음 페이지 사진 선택'), photo())
     expect(await screen.findByText('사진은 15MB 이하만 올릴 수 있어요')).toBeInTheDocument()
     expect(screen.getByText('House Chardonnay')).toBeInTheDocument()
     expect(scan).toHaveBeenCalledTimes(1)
+  })
+
+  it('a photo decode failure shows the Korean message, not the raw browser one', async () => {
+    compress.mockRejectedValueOnce(new PhotoError('이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해주세요'))
+    renderPage()
+    await scanFirst()
+    expect(await screen.findByText('이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해주세요')).toBeInTheDocument()
+    expect(scan).not.toHaveBeenCalled()
+  })
+
+  it('a raw decode Error from compression falls back to the menu message', async () => {
+    compress.mockRejectedValueOnce(new Error('The source image could not be decoded.'))
+    renderPage()
+    await scanFirst()
+    expect(await screen.findByText('메뉴판을 읽지 못했어요. 글씨가 잘 보이게 다시 찍어주세요 📷')).toBeInTheDocument()
+    expect(screen.queryByText(/could not be decoded/)).toBeNull()
   })
 
   it('shows the fallback message for an unknown failure', async () => {

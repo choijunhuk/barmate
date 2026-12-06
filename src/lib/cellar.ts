@@ -109,12 +109,27 @@ export interface CompressOptions {
   maxBytes?: number
 }
 
+const PHOTO_OPEN_FAILED = '이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해주세요'
+
+// 사용자에게 그대로 보여줘도 되는 사진 오류 (aiErrorView가 이 클래스의 문구만 통과시킨다)
+export class PhotoError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'PhotoError'
+  }
+}
+
 export async function compressImage(file: File, options: CompressOptions = {}): Promise<Blob> {
   const { maxEdge = 900, quality = 0.82, maxBytes = MAX_PHOTO_BYTES } = options
   if (file.size > maxBytes) {
-    throw new Error(`사진은 ${Math.round(maxBytes / (1024 * 1024))}MB 이하만 올릴 수 있어요`)
+    throw new PhotoError(`사진은 ${Math.round(maxBytes / (1024 * 1024))}MB 이하만 올릴 수 있어요`)
   }
-  const bitmap = await createImageBitmap(file)
+  let bitmap: ImageBitmap
+  try {
+    bitmap = await createImageBitmap(file)
+  } catch {
+    throw new PhotoError(PHOTO_OPEN_FAILED)
+  }
   const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
@@ -122,7 +137,7 @@ export async function compressImage(file: File, options: CompressOptions = {}): 
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
   return await new Promise((resolve, reject) => {
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('이미지 변환 실패'))),
+      (b) => (b ? resolve(b) : reject(new PhotoError(PHOTO_OPEN_FAILED))),
       'image/jpeg',
       quality,
     )

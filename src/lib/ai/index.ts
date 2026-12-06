@@ -1,5 +1,6 @@
 // AI 공개 API — 사용자 키로 브라우저에서 제공사에 직접 요청한다.
 import { data } from '../data'
+import { PhotoError } from '../cellar'
 import type { CanMakeContext } from '../canMake'
 import type { Wine } from '../../types'
 import { generate } from './providers'
@@ -167,5 +168,6 @@ export function aiErrorView(
   if (e instanceof AiError) {
     return { message: e.message, showSettingsLink: e.kind === 'invalid_key' }
   }
-  return { message: e instanceof Error ? e.message : fallback, showSettingsLink: false }
+  // AiError·PhotoError만 사용자 문구. 그 밖의 Error(브라우저 원문 등)는 화면에 내보내지 않는다.
+  return { message: e instanceof PhotoError ? e.message : fallback, showSettingsLink: false }
 }
