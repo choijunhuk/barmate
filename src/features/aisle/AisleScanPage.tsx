@@ -43,7 +43,7 @@ const NOTHING_NEW = '이 사진에서 새 상품을 찾지 못했어요'
 const NO_PRICES = '가격표를 못 읽었어요. 가격표가 화면에 들어오게 찍으면 비교해 드려요'
 
 const TONE_CLASS = {
-  good: 'bg-emerald-50 text-emerald-700',
+  good: 'bg-green-50 text-green-700',
   neutral: 'bg-surface-2 text-muted',
   bad: 'bg-red-50 text-red-600',
 } as const
@@ -133,7 +133,7 @@ function PickCard({ row, now }: { row: AisleRow; now: Date }) {
         )}
       </div>
       {row.valueReason && compare && (
-        <p className="mt-2 text-sm font-medium text-emerald-700">
+        <p className="mt-2 text-sm font-medium text-green-700">
           <span aria-hidden="true">💰</span> {row.valueReason}{' '}
           {compare.converted && match && isProduct(match.kind) && (
             <span className="nums text-xs font-normal text-muted">
