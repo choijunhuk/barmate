@@ -23,6 +23,7 @@ const CocktailDetailPage = lazy(() => import('./features/cocktail/CocktailDetail
 const SpiritsPage = lazy(() => import('./features/spirits/SpiritsPage'))
 const SpiritDetailPage = lazy(() => import('./features/spirits/SpiritDetailPage'))
 const DesignPage = lazy(() => import('./features/design/DesignPage'))
+const AiKeySettingsPage = lazy(() => import('./features/settings/AiKeySettingsPage'))
 const AdminPage = lazy(() => import('./features/admin/AdminPage'))
 
 function App() {
@@ -53,6 +54,7 @@ function App() {
                 <Route path="/spirits" element={<SpiritsPage />} />
                 <Route path="/spirit/:id" element={<SpiritDetailPage />} />
                 <Route path="/design" element={<DesignPage />} />
+                <Route path="/settings/ai" element={<AiKeySettingsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 {/* 알 수 없는 URL — 빈 화면 대신 404. 하단 탭은 Layout이 유지 */}
                 <Route

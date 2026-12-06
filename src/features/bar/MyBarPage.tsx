@@ -3,10 +3,11 @@ import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import type { InventoryAmount } from '../../types'
 import { matchAll } from '../../lib/canMake'
 import { cocktailsUsingIngredient, expiringItems } from '../../lib/bar'
-import { aiAvailable, scanShelf, type ShelfCandidate } from '../../lib/ai'
+import { aiAvailable, aiErrorView, scanShelf, type ShelfCandidate } from '../../lib/ai'
 import { track } from '../../lib/analytics'
 import { compressImage } from '../../lib/cellar'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
+import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { useBarStore } from '../../stores/useBarStore'
 import CellarPage from '../cellar/CellarPage'
 import CocktailCard from '../cocktail/CocktailCard'
@@ -64,7 +65,7 @@ function ShelfScan({
   const [busy, setBusy] = useState(false)
   const [candidates, setCandidates] = useState<ShelfCandidate[] | null>(null)
   const [checked, setChecked] = useState<Set<string>>(new Set())
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<{ message: string; showSettingsLink: boolean } | null>(null)
 
   async function onFile(file: File) {
     setBusy(true)
@@ -82,16 +83,24 @@ function ShelfScan({
         ),
       )
     } catch (e) {
-      setError(e instanceof Error ? e.message : '스캔에 실패했어요')
+      setError(aiErrorView(e, '선반을 읽지 못했어요. 병 라벨이 보이게 다시 찍어주세요 📷'))
     } finally {
       setBusy(false)
     }
   }
 
   async function saveChecked() {
-    for (const id of checked) await addItem(id)
-    setCandidates(null)
-    onDone()
+    setError(null)
+    try {
+      for (const id of checked) await addItem(id)
+      setCandidates(null)
+      onDone()
+    } catch (e) {
+      setError({
+        message: e instanceof Error ? e.message : '등록하지 못했어요. 다시 시도해주세요',
+        showSettingsLink: false,
+      })
+    }
   }
 
   return (
@@ -110,7 +119,16 @@ function ShelfScan({
           }}
         />
       </label>
-      {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+      {error && (
+        <p className="mt-2 text-xs text-red-500">
+          {error.message}
+          {error.showSettingsLink && (
+            <Link to="/settings/ai" className="ml-1 font-medium underline">
+              AI 키 설정 열기
+            </Link>
+          )}
+        </p>
+      )}
 
       {candidates && (
         <div className="mt-2 rounded-2xl border border-wine-100 bg-surface p-4">
@@ -234,7 +252,16 @@ function Inventory() {
         </button>
       ))}
 
-      {aiAvailable() && <ShelfScan onDone={() => void bar.refreshInventory()} addItem={bar.addItem} />}
+      {aiAvailable() ? (
+        <ShelfScan onDone={() => void bar.refreshInventory()} addItem={bar.addItem} />
+      ) : (
+        <div className="mt-3">
+          <AiKeyRequired
+            title="선반 사진으로 한 번에 등록"
+            description="AI 키를 등록하면 선반 사진 한 장으로 재료를 등록할 수 있어요"
+          />
+        </div>
+      )}
 
       {expiring.length > 0 && (
         <section className="mt-4 rounded-2xl bg-red-50 p-4">

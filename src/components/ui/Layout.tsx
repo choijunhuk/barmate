@@ -80,7 +80,16 @@ export default function Layout() {
         <Link to="/" className="font-display text-lg font-semibold text-wine-700">
           Bar<span className="text-copper-500">Mate</span>
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center">
+          <Link
+            to="/settings/ai"
+            aria-label="AI 키 설정"
+            className="grid h-9 w-9 place-items-center rounded-full text-lg text-muted transition hover:bg-surface-2"
+          >
+            ⚙️
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
       <main className="flex-1 pb-20">
         <Outlet />
