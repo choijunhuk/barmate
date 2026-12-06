@@ -123,7 +123,7 @@ export function hasBatchim(word: string): boolean {
   return (code - 0xac00) % 28 !== 0
 }
 
-const placeLabel = (channel: Channel) => (channel === 'other' ? '다른 매장' : CHANNEL_LABEL[channel])
+export const placeLabel = (channel: Channel) => (channel === 'other' ? '다른 매장' : CHANNEL_LABEL[channel])
 
 export function verdictText(c: ShelfComparison): { text: string; tone: 'good' | 'neutral' | 'bad' } {
   if (c.verdict === 'unknown' || !c.cheapest || c.diffPct === null) {

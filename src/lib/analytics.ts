@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | 'bars_view'
   | 'bars_record_visit'
   | 'menu_scan'
+  | 'aisle_scan' // 개수만 (items, matched, priced, picks, shots) — 매장·이름·가격 없음
 
 interface QueuedEvent {
   event: AnalyticsEvent

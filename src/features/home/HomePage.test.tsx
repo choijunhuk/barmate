@@ -18,6 +18,7 @@ describe('HomePage AI 도우미', () => {
       [/라벨 스캔/, '/scan', '병 라벨을 찍으면 어떤 술인지 찾아드려요'],
       [/AI 소믈리에/, '/chat', '취향·안주·예산을 물어보세요'],
       [/메뉴판 스캔/, '/menu-scan', '바에서 뭐 시킬지 골라드려요'],
+      [/매대 스캔/, '/aisle-scan', '마트 진열대를 찍으면 살 만한 술을 골라드려요'],
     ]
     for (const [name, href, hint] of tools) {
       const link = panel.getByRole('link', { name })

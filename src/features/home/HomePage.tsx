@@ -139,6 +139,7 @@ const AI_TOOLS = [
   { to: '/scan', emoji: '📷', title: '라벨 스캔', hint: '병 라벨을 찍으면 어떤 술인지 찾아드려요' },
   { to: '/chat', emoji: '💬', title: 'AI 소믈리에', hint: '취향·안주·예산을 물어보세요' },
   { to: '/menu-scan', emoji: '🧾', title: '메뉴판 스캔', hint: '바에서 뭐 시킬지 골라드려요' },
+  { to: '/aisle-scan', emoji: '🛒', title: '매대 스캔', hint: '마트 진열대를 찍으면 살 만한 술을 골라드려요' },
 ] as const
 
 function AiTools() {
