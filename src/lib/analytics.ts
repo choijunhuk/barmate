@@ -16,6 +16,7 @@ export type AnalyticsEvent =
   | 'bars_record_visit'
   | 'menu_scan'
   | 'aisle_scan' // 개수만 (items, matched, priced, picks, shots) — 매장·이름·가격 없음
+  | 'app_install' // 설치 결과만 (outcome: accepted·dismissed / guide: ios·inapp)
 
 interface QueuedEvent {
   event: AnalyticsEvent
