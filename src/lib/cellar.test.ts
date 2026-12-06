@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { cellarStats, learnTasteFromCellar, openDaysLeft } from './cellar'
-import type { CellarEntry, UserProfile, Wine } from '../types'
+import { cellarStats, entryDisplayName, learnTasteFromCellar, openDaysLeft } from './cellar'
+import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine } from '../types'
 
 const wine = (over: Partial<Wine> & { id: string }): Wine =>
   ({
@@ -98,5 +98,28 @@ describe('compressImage 5MB 게이트', () => {
     const { compressImage, MAX_PHOTO_BYTES } = await import('./cellar')
     const big = new File([new ArrayBuffer(MAX_PHOTO_BYTES + 1)], 'big.jpg', { type: 'image/jpeg' })
     await expect(compressImage(big)).rejects.toThrow('5MB')
+  })
+})
+
+describe('entryDisplayName', () => {
+  const wines = new Map([['w1', wine({ id: 'w1', name_ko: '와인A' })]])
+  const spirits = new Map([['s1', { id: 's1', name_ko: '스피릿A' } as Spirit]])
+  const cocktails = new Map([['c1', { id: 'c1', name_ko: '칵테일A' } as Cocktail]])
+  const name = (e: CellarEntry) => entryDisplayName(e, wines, spirits, cocktails)
+
+  it('와인 id가 있으면 와인 name_ko', () => {
+    expect(name(entry({ id: 'e', wine_id: 'w1' }))).toBe('와인A')
+  })
+  it('스피릿만 있으면 스피릿 name_ko', () => {
+    expect(name(entry({ id: 'e', spirit_id: 's1' }))).toBe('스피릿A')
+  })
+  it('칵테일만 있으면 칵테일 name_ko', () => {
+    expect(name(entry({ id: 'e', cocktail_id: 'c1' }))).toBe('칵테일A')
+  })
+  it('목록에 없는 id는 custom_wine_name', () => {
+    expect(name(entry({ id: 'e', wine_id: 'zzz', custom_wine_name: '직접 입력' }))).toBe('직접 입력')
+  })
+  it('아무것도 없으면 null', () => {
+    expect(name(entry({ id: 'e' }))).toBeNull()
   })
 })

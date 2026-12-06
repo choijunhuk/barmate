@@ -105,6 +105,19 @@ export interface UserProfile {
   onboarding_completed: boolean
 }
 
+export type BarKind = 'wine' | 'cocktail' | 'whisky'
+
+// 마신 바의 Kakao 장소 스냅샷. 좌표는 사용자 위치가 아니라 바의 위치다.
+export interface BarPlace {
+  kakao_id: string
+  name: string
+  address: string
+  lat: number
+  lng: number
+  kind: BarKind
+  place_url: string
+}
+
 export interface CellarEntry {
   id: string
   user_id: string
@@ -118,6 +131,7 @@ export interface CellarEntry {
   drank_at: string // ISO date
   opened_at: string | null // 오픈 타이머용
   tags: string[]
+  place?: BarPlace | null // 마신 바 스냅샷
 }
 
 export interface PriceAlert {

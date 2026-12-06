@@ -229,6 +229,12 @@ export default function WineDetailPage() {
         >
           📔 다이어리에 기록
         </Link>
+        <Link
+          to="/bars?kind=wine"
+          className="col-span-2 rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+        >
+          <span aria-hidden="true">🍷</span> 바에서 마시기
+        </Link>
       </div>
     </div>
   )

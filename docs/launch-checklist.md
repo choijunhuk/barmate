@@ -2,10 +2,10 @@
 
 ## 자동 검증 (CI + 스크립트)
 
-- [x] `npm run test` — 단위/통합 230 통과
-- [x] `npm run e2e` — Playwright 8 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1)
+- [x] `npm run test` — 단위/통합 394 통과
+- [x] `npm run e2e` — Playwright 12 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1 · 주변 바 4: 키 없음 안내 / 셀러 📍 / 매장→바 / 칵테일 상세→바)
 - [x] `npm run verify:seed` — 시드 분포/FK 게이트
-- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 107KB)
+- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 107.4KB)
 - [x] `npm run coverage:images` — 이미지 출처 표기 누락 0
 - [x] Lighthouse CI — 성능/접근성 경고 임계값
 
@@ -21,10 +21,11 @@
 ## 배포 시 (크레덴셜 필요 — 별도)
 
 - [ ] Vercel 프로덕션 배포 (`VERCEL_*` 시크릿)
-- [ ] Supabase: `db push`(0001–0010) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
+- [ ] Supabase: `db push`(0001–0012) + 시드 + Edge Functions 배포(price-alert-check, restock-check 등) + 시크릿(VAPID/CRON_SECRET)
 - [ ] Kakao Maps 키, Sentry DSN(선택)
 - [ ] 모바일 실기기 스모크 — iOS Safari / Android Chrome (E2E는 webkit 모바일 뷰포트로 대체 검증)
 - [ ] Supabase 일일 백업 on 확인 (`docs/security-audit.md`)
+- [ ] **0012(`cellar_place`)를 새 클라이언트 배포 전에 적용** — 장소 없는 기록은 0012 전에도 저장되지만, 장소 붙은 기록은 컬럼이 없어 저장에 실패한다
 - [ ] 새 클라이언트 배포 후 서버 AI 함수 내리기 (운영자 실행, Supabase 자격 증명 필요):
   - [ ] `supabase functions delete label-scan`
   - [ ] `supabase functions delete shelf-scan`
@@ -43,6 +44,11 @@ mock 기반 테스트로는 제공사의 실제 응답·CORS·과금 동작을 �
 - [ ] **Claude 키**: 같은 네 가지 흐름 모두 성공
 - [ ] **크레딧 없는 Claude 계정**: 결제(크레딧) 안내 문구가 보임
 - [ ] 모델 ID(`gemini-3.8-flash`, `claude-haiku-5-5`), Gemini `thinkingConfig.thinkingLevel: 'low'`, Claude `output_config.effort: 'low'`는 이 스모크로만 검증할 수 있다 (단위 테스트는 요청 모양만 확인)
+- [ ] **Kakao 키로 `/bars` 스모크 (https)**:
+  - [ ] `/bars` 결과의 실제 `category_name` 문자열이 `places.test.ts` 픽스처와 맞는지 — 다르면 픽스처와 분류 규칙을 고친다
+  - [ ] services 요청에 CSP 위반이 없는지 (콘솔·네트워크 확인)
+  - [ ] 셀러 폼의 `바 찾기`가 동작하는지
+  - [ ] Sentry breadcrumb에 `dapi.kakao.com` 쿼리 스트링(`x`/`y` 좌표)이 없는지 (DSN 설정 시)
 
 ## 배포 아님(로컬/기본 동작)
 

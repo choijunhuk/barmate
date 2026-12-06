@@ -108,6 +108,11 @@ export default function HomePage() {
           <p className="mt-1 font-semibold">와인 입문</p>
           <p className="text-xs text-faint">용어사전 · 로드맵</p>
         </Link>
+        <Link to="/bars" className="col-span-2 rounded-2xl bg-surface p-4 shadow-sm">
+          <span aria-hidden="true" className="text-2xl">🍸</span>
+          <p className="mt-1 font-semibold">주변 바</p>
+          <p className="text-xs text-faint">근처 와인·칵테일·위스키바</p>
+        </Link>
       </section>
 
       <section className="mt-5 grid grid-cols-2 gap-3">

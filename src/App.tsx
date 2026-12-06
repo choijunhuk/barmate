@@ -9,6 +9,7 @@ const OnboardingPage = lazy(() => import('./features/onboarding/OnboardingPage')
 const RecommendPage = lazy(() => import('./features/recommendation/RecommendPage'))
 const PairingPage = lazy(() => import('./features/pairing/PairingPage'))
 const StoresPage = lazy(() => import('./features/stores/StoresPage'))
+const NearbyBarsPage = lazy(() => import('./features/nearby/NearbyBarsPage'))
 const CellarPage = lazy(() => import('./features/cellar/CellarPage'))
 const PartyPage = lazy(() => import('./features/party/PartyPage'))
 const GiftPage = lazy(() => import('./features/gift/GiftPage'))
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/recommend" element={<RecommendPage />} />
                 <Route path="/pairing" element={<PairingPage />} />
                 <Route path="/stores" element={<StoresPage />} />
+                <Route path="/bars" element={<NearbyBarsPage />} />
                 <Route path="/cellar/*" element={<CellarPage />} />
                 <Route path="/party" element={<PartyPage />} />
                 <Route path="/gift" element={<GiftPage />} />

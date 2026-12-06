@@ -248,6 +248,13 @@ export default function CocktailDetailPage() {
         </section>
       )}
 
+      <Link
+        to="/bars?kind=cocktail"
+        className="mt-4 block rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+      >
+        <span aria-hidden="true">🍸</span> 바에서 마시기
+      </Link>
+
       {foods.length > 0 && (
         <section className="mt-4">
           <h2 className="px-1 text-base font-bold text-ink">🍽️ 어울리는 안주</h2>

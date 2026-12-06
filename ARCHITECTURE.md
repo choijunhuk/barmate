@@ -65,7 +65,14 @@ docs/             # 데이터 수급 전략 등
 
 하단 탭(도메인): `/` 홈 · `/recommend` 와인 · `/cocktails` 칵테일 · `/spirits` 스피릿 · `/bar/*` 내 바(인벤토리+다이어리)
 기능 라우트: `/onboarding` · `/pairing` · `/stores` · `/cellar/*` (하위호환) · `/party` · `/gift` ·
-`/scan` · `/chat` · `/guide/*` (사전/로드맵/서빙/바텐딩) · `/share/:code` · `/wine/:id` · `/spirit/:id` · `/cocktail/:id`
+`/bars` (주변 바) · `/scan` · `/chat` · `/guide/*` (사전/로드맵/서빙/바텐딩) · `/share/:code` · `/wine/:id` · `/spirit/:id` · `/cocktail/:id`
+
+## 주변 바 (`/bars`)
+
+- `src/features/nearby/`: `/bars` 화면 — 추천·와인바·칵테일바·위스키바 탭(`?kind=wine|cocktail|whisky`로 초기 탭), 취향 순 목록, 다녀온 바, 지도. lazy 라우트라 Kakao SDK·`places.ts`는 홈/Layout 번들에 들어가지 않는다
+- 진입점: 홈 카드, `/stores` 링크, 와인·칵테일·스피릿 상세의 "바에서 마시기"
+- 개인정보: 현재 좌표는 Kakao 검색에만 쓰고 메모리에만 둔다(저장·URL·analytics 제외). Sentry breadcrumb에서는 Kakao 요청 URL의 쿼리를 지운다(`beforeBreadcrumb`, 좌표 `x`/`y` 제거). 셀러 기록의 `place`는 사용자의 위치가 아니라 **바의 위치**다
+- 키가 없으면 탭·운전 경고·다녀온 바만 보여준다
 
 ## 원칙
 
@@ -91,6 +98,10 @@ docs/             # 데이터 수급 전략 등
 | `bar.ts` | 재료 오픈 타이머 + 소모 임박 → 칵테일 제안 |
 | `spirit.ts` | 마시는 법 추천, 하이볼 빌더 룰, "지금이 살 때" 지표(6개월 평균 대비), 월 단위 타이머 |
 | `search.ts` | 통합 검색 (beverages 뷰의 로컬 동등 구현) |
+| `kakao.ts` | Kakao SDK 공용 로더(`loadKakao`)·키 조회(`getKakaoKey`)·장소 문서 타입. 키가 없으면 SDK를 로드하지 않음 |
+| `places.ts` | Kakao 장소 검색(`searchNearbyBars`·`searchBarsByKeyword`) → 술집만 골라 `BarPlace`로 변환, `category_name` 기반 바 종류 분류 |
+| `barTaste.ts` | 최근 셀러 기록 30건으로 바 종류(와인/칵테일/위스키) 취향 순서 계산 → `/bars` 추천 탭 정렬 |
+| `barVisits.ts` | 셀러 기록의 `place` 스냅샷을 바별 방문(횟수·평균 평점·마신 술)으로 집계, "다시 갈 만한 곳" 판정 |
 | `alcohol.ts` | 도수 트래커 — 주간 순수 알코올 g 환산, 절주 톤 (조장 문구 금지) |
 
 ## AI (사용자 키 — 브라우저 직접 호출)
@@ -107,7 +118,7 @@ docs/             # 데이터 수급 전략 등
 - 쿼터·과금은 제공사 측. 기존 `ai_usage` 테이블·`consume_ai_quota`는 레거시(마이그레이션 이력으로만 유지)
 - `price-alert-check`: pg_cron 일일 실행 → 목표가 도달 시 웹 푸시
 
-알려진 한계: CSP 적용 상태의 Kakao 지도는 이 환경에 Kakao 키가 없어 수동 확인하지 못했다(배포 전 `/stores` 직접 확인 필요). WebKit E2E는 CI에서만 돈다.
+알려진 한계: CSP 적용 상태의 Kakao 지도는 이 환경에 Kakao 키가 없어 수동 확인하지 못했다(배포 전 `/stores` 직접 확인 필요). WebKit E2E는 CI에서만 돈다. `/bars`도 실제 Kakao 키로는 확인하지 못했다(키 검색 결과 `category_name` 형식, services CSP, 셀러 폼 `바 찾기` — 배포 전 https에서 확인).
 
 ## Phase 진행 상태 — 전체 완료
 

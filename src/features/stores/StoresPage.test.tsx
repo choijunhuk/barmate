@@ -29,4 +29,14 @@ describe('StoresPage 폴백', () => {
     )
     expect(await screen.findByText(/매장 픽업/)).toBeInTheDocument()
   })
+
+  it('links to nearby bars', async () => {
+    render(
+      <MemoryRouter initialEntries={['/stores']}>
+        <StoresPage />
+      </MemoryRouter>,
+    )
+    const link = await screen.findByRole('link', { name: /주변 바/ })
+    expect(link).toHaveAttribute('href', '/bars')
+  })
 })

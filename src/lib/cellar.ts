@@ -1,5 +1,18 @@
 import type { CellarEntry, Cocktail, Spirit, UserProfile, Wine, WineType } from '../types'
 
+// 와인 → 스피릿 → 칵테일 이름 순, 셋 다 없으면 직접 입력한 이름
+export function entryDisplayName(
+  entry: CellarEntry,
+  wineById: Map<string, Wine>,
+  spiritById: Map<string, Spirit>,
+  cocktailById: Map<string, Cocktail>,
+): string | null {
+  const wine = entry.wine_id ? wineById.get(entry.wine_id) : undefined
+  const spirit = entry.spirit_id ? spiritById.get(entry.spirit_id) : undefined
+  const cocktail = entry.cocktail_id ? cocktailById.get(entry.cocktail_id) : undefined
+  return wine?.name_ko ?? spirit?.name_ko ?? cocktail?.name_ko ?? entry.custom_wine_name
+}
+
 // 4점 이상 준 와인들의 속성 평균 → 온보딩 취향과 7:3 블렌딩
 export function learnTasteFromCellar(
   profile: UserProfile,
