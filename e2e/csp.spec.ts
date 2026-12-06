@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-// 첫 방문 SW claim 새로고침이 page.goto와 겹치는 플레이크 방지 (helpers.ts passAgeGate와 같은 이유)
+// SW 없이 검증 (helpers.ts passAgeGate와 같은 이유)
 test.use({ serviceWorkers: 'block' })
 
 test('CSP: 테마 스크립트는 동작, 허용 밖 fetch는 차단, 위반 로그 없음', async ({ page }) => {

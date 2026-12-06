@@ -156,11 +156,23 @@ export default function CocktailDetailPage() {
                 className={`px-4 py-3 text-sm ${i > 0 ? 'border-t border-line' : ''}`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className={has ? '' : 'text-faint'}>
-                    {has ? '✅' : '⬜'} {ing?.name_ko ?? row.ingredient_id}
-                    {row.is_optional && (
-                      <span className="ml-1 text-[10px] text-faint">(선택)</span>
-                    )}
+                  {/* ⬜ 이모지는 글꼴마다 보라색 네모로 그려져 "없음"으로 안 읽혀서 직접 그린 표시를 쓴다 */}
+                  <span className={`flex min-w-0 items-center gap-2 ${has ? '' : 'text-faint'}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] leading-none font-bold ${
+                        has ? 'bg-cat-cocktail text-white' : 'border-[1.5px] border-faint/50'
+                      }`}
+                    >
+                      {has ? '✓' : null}
+                    </span>
+                    <span>
+                      <span className="sr-only">{has ? '가진 재료: ' : '없는 재료: '}</span>
+                      {ing?.name_ko ?? row.ingredient_id}
+                      {row.is_optional && (
+                        <span className="ml-1 text-[10px] text-faint">(선택)</span>
+                      )}
+                    </span>
                   </span>
                   <span className="shrink-0 text-muted">
                     {row.unit === 'filled'
