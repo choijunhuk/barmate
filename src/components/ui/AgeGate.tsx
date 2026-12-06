@@ -19,11 +19,24 @@ export default function AgeGate() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6">
-      <div className="w-full max-w-sm rounded-3xl bg-surface p-6 text-center">
-        <span className="text-4xl">🔞</span>
-        <h2 className="mt-3 text-lg font-bold">만 19세 이상인가요?</h2>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="age-gate-title"
+        className="w-full max-w-sm rounded-3xl bg-surface p-6 text-center"
+      >
+        {/* 🔞는 "18"로 그려져 만 19세 기준과 어긋나서 직접 그린 배지를 쓴다 */}
+        <span
+          aria-hidden="true"
+          className="font-display mx-auto grid h-14 w-14 place-items-center rounded-full border-2 border-wine-600 text-xl text-wine-700 dark:border-wine-400"
+        >
+          19
+        </span>
+        <h2 id="age-gate-title" className="mt-3 text-lg font-bold">
+          만 19세 이상인가요?
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          WineMate는 주류 정보를 제공하는 서비스로
+          BarMate는 술 정보를 다루는 서비스라
           <br />
           성인만 이용할 수 있어요.
         </p>

@@ -128,7 +128,7 @@ describe('CellarPage addDrink', () => {
     await user.click(screen.getByRole('button', { name: '기록하기' }))
     await waitFor(() => expect(stored()).toHaveLength(1))
     await waitFor(() => expect(screen.queryByRole('button', { name: '기록하기' })).toBeNull())
-    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 술 기록' }))
     expect(await screen.findByPlaceholderText(PLACEHOLDER)).toHaveValue('')
   })
 
@@ -137,7 +137,7 @@ describe('CellarPage addDrink', () => {
     renderPage({ addDrink: { name: '얼그레이 하이볼' } })
     await screen.findByDisplayValue('얼그레이 하이볼')
     await user.click(screen.getByRole('button', { name: '취소' }))
-    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 와인 기록' }))
+    await user.click(screen.getByRole('button', { name: '+ 오늘 마신 술 기록' }))
     expect(await screen.findByPlaceholderText(PLACEHOLDER)).toHaveValue('')
   })
 })

@@ -1,36 +1,109 @@
-# 🥃 BarMate (구 WineMate)
+<div align="center">
 
-한국 사용자를 위한 홈바 통합 웹앱 — 와인·칵테일·스피릿(위스키/양주)·홈바 인벤토리.
-"오늘 뭐 마시지?"를 5분 안에 해결합니다.
+<img src="public/icon-192.png" width="80" alt="BarMate 아이콘" />
 
-- **내 재료로 지금 만들 수 있는 칵테일** (대체재 그래프 포함 매칭 — 킬러 기능)
-- 위스키/양주 시세·"지금이 살 때" 지표·입고 알림, 하이볼 빌더
-- 취향 기반 와인 추천 (30초 온보딩 + 마신 기록으로 자동 학습)
-- 예산별 가성비 추천 + 채널별 시세 비교 (이마트/코스트코/데일리샷/편의점…)
-- 픽업 매장 찾기 (주류 온라인 판매 불가 → 스마트오더 픽업 컨셉)
-- 한식 중심 음식↔와인 양방향 페어링 (치킨 → 카바 브뤼!)
-- 셀러 다이어리 + 오픈 타이머, 홈파티/선물 모드, AI 라벨 스캔·소믈리에 챗 (내 AI 키(Gemini/Claude)로 동작)
-- PWA — 홈 화면에 설치 가능
+# BarMate
 
-## 빠른 시작 (백엔드 없이)
+**오늘 밤, 뭐 마실까요?**<br />
+집에 있는 재료, 내 취향, 내 예산으로 한 잔을 골라주는 홈바 앱
+
+[![CI](https://github.com/choijunhuk/barmate/actions/workflows/ci.yml/badge.svg)](https://github.com/choijunhuk/barmate/actions/workflows/ci.yml)
+![PWA](https://img.shields.io/badge/PWA-installable-6b1f2e)
+![AI](https://img.shields.io/badge/AI-bring_your_own_key-c07d1e)
+
+<img src="docs/screenshots/hero.png" width="100%" alt="BarMate 화면 네 장: 홈, 메뉴판 스캔 추천, 네그로니 레시피(다크 모드), 예산별 와인 추천" />
+
+</div>
+
+와인·칵테일·위스키를 한 앱에서. 집에서는 가진 재료로 만들 수 있는 칵테일을, 바에서는 메뉴판 속 내 취향 한 잔을,
+살 때는 어디가 싼지를 알려줘요. 설치 없이 웹에서 바로 쓰고, 홈 화면에 앱처럼 추가할 수 있어요.
+
+## 🏠 집에서
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+- **내 재료로 지금 만들 수 있는 칵테일** — 재료를 등록하면 바로 만들 수 있는 것과 하나만 더 사면 되는 것을 나눠 보여줘요
+- **없는 재료는 대체재로** — 드라이 진 대신 보드카 1:1처럼, 맛이 어떻게 달라지는지까지
+- **지거가 없어도** — 소주잔·숟가락 계량으로 바꿔 보기, 1잔·2잔·4잔 분량 조절
+- **취향 맞춤 와인** — 30초 취향 테스트, 마신 기록이 쌓일수록 자동으로 학습
+- **치킨엔 카바 브뤼** — 한식 중심 음식↔술 페어링
+- **셀러 다이어리** — 마신 술 기록, 딴 와인 오픈 타이머, 홈파티·선물 모드
+
+</td>
+<td width="25%" valign="top"><img src="docs/screenshots/home-bar.png" alt="내 바 — 보유 재료 목록" /></td>
+<td width="25%" valign="top"><img src="docs/screenshots/cocktail-dark.png" alt="네그로니 상세 — 가진 재료 표시와 대체재 (다크 모드)" /></td>
+</tr>
+</table>
+
+## 🍸 바에서
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+- **메뉴판 스캔** — 메뉴판을 찍으면 AI가 메뉴를 읽고, 내 기록을 바탕으로 세 잔을 골라줘요
+  - 전에 ★5 준 술, 자주 즐기는 종류, 좋아하는 베이스를 이유로 함께 보여줘요
+  - 전에 ★2 이하로 평가한 술은 경고, 오늘 밤 이미 마신 술은 기본으로 빼요
+  - 고른 술은 `이걸로 기록` 한 번으로 셀러 다이어리에
+- **주변 바** — 근처 와인바·칵테일바·위스키바를 내 취향 순으로, 다시 갈 만한 곳은 따로 모아요
+
+</td>
+<td width="50%" valign="top" align="center"><img src="docs/screenshots/menu-scan-demo.gif" width="300" alt="메뉴판 스캔 데모: 홈 → 메뉴판 스캔 → 메뉴 읽는 중 → 오늘의 추천" /></td>
+</tr>
+</table>
+
+## 🛒 살 때
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+- **채널별 시세 비교** — 코스트코·이마트·롯데마트·와인나라·데일리샷·편의점 가격을 한눈에, 최저가 표시
+- **지금이 살 때** — 6개월 평균 대비 지금 가격이 싼지, 가격 알림·입고 알림
+- **예산별 가성비 추천** — 1만원대부터 10만원+까지
+- **라벨 스캔** — 병 라벨을 찍으면 어떤 술인지 찾아줘요
+- **픽업 매장 찾기** — 주류는 온라인 결제 후 매장 픽업(스마트오더)만 가능해서, 재고 있는 근처 매장을 찾아줘요
+
+</td>
+<td width="25%" valign="top"><img src="docs/screenshots/price-compare.png" alt="조니워커 레드 — 지금이 살 때 지표와 채널별 시세" /></td>
+<td width="25%" valign="top"><img src="docs/screenshots/recommend.png" alt="예산별 와인 추천" /></td>
+</tr>
+</table>
+
+## 🔑 AI는 내 키로, 기록은 내 기기에
+
+- **서버 비용 0** — 라벨 스캔·AI 소믈리에·메뉴판 스캔은 사용자가 등록한 Gemini 또는 Claude 키로 브라우저에서 바로 호출해요. Gemini 무료 키로도 돼요
+- **키는 기기에만** — 앱 서버를 거치지 않고 AI 제공사로만 전송돼요
+- **사진만 보내요** — 메뉴판·라벨 사진과 고정된 지시문만 AI로 가고, 마신 기록·취향은 보내지 않아요. 추천 계산은 기기 안에서 해요
+- **위치는 바 검색에만** — 주변 바를 찾을 때 Kakao로만 보내고, 저장하거나 분석에 쓰지 않아요
+
+## 빠른 시작
 
 ```bash
 npm install
 npm run dev
 ```
 
-**그대로 동작합니다.** 환경변수가 없으면 자동으로 **로컬 모드**로 실행돼요
-(카탈로그는 시드 JSON, 프로필/다이어리는 localStorage). AI 기능은 앱의 ⚙️ AI 키 설정에서 본인 키를 등록하면 쓸 수 있어요 (백엔드 불필요).
+환경변수가 없으면 **로컬 모드**로 바로 동작해요. 카탈로그는 시드 JSON, 프로필·다이어리는 브라우저 localStorage에 저장돼요.
+AI 기능은 앱의 ⚙️ → AI 키 설정(`/settings/ai`)에서 본인 키를 등록하면 쓸 수 있어요.
 
-## 검증
+<details>
+<summary><b>검증</b></summary>
 
 ```bash
-npm run test         # 단위/통합 테스트 (추천 엔진, 페어링, 공유 개인정보 게이트 등)
+npm run test         # 단위·통합 테스트 (추천 엔진, 페어링, 메뉴판 추천, 공유 개인정보 게이트 등)
+npm run e2e          # Playwright E2E
 npm run verify:seed  # 시드 데이터 게이트 (분포/FK/한식 비중/specific 비율)
 npm run build        # 타입체크 + 프로덕션 빌드
+npm run budget       # 번들 크기 예산 (250KB gzip)
 ```
 
-## Supabase 연결 (선택)
+</details>
+
+<details>
+<summary><b>Supabase 연결 (선택)</b></summary>
 
 1. Supabase 프로젝트 생성 후 마이그레이션 적용:
    ```bash
@@ -47,7 +120,7 @@ npm run build        # 타입체크 + 프로덕션 빌드
    VITE_SUPABASE_ANON_KEY=<anon key>
    VITE_KAKAO_MAP_KEY=<kakao javascript key>   # 없으면 매장 리스트뷰 폴백
    ```
-4. AI 기능: 앱의 ⚙️ AI 키 설정(`/settings/ai`)에서 키 등록 — 서버 설정 불필요.
+4. AI 기능: 앱의 AI 키 설정(`/settings/ai`)에서 키 등록 — 서버 설정 불필요.
    키는 사용자 기기에만 저장되고 AI 제공사(Gemini/Claude)로 직접 전송됩니다.
 5. 알림 Edge Functions:
    ```bash
@@ -56,19 +129,25 @@ npm run build        # 타입체크 + 프로덕션 빌드
    가격 알림 웹 푸시는 VAPID 키 추가 후 `supabase/migrations/0002`의 pg_cron 주석 참고.
 6. 타입 재생성: `npm run gen:types`
 
+</details>
+
 ## 배포 (Vercel)
 
 ```bash
 vercel                      # vercel.json에 SPA rewrite/캐시 헤더 포함
 vercel --prod
 ```
-환경변수 3개(`VITE_*`)를 Vercel 프로젝트 설정에 추가하세요.
+
+환경변수 3개(`VITE_*`)를 Vercel 프로젝트 설정에 추가하세요. CI는 `VERCEL_TOKEN` 시크릿이 있을 때만 main 푸시에서 배포해요.
 
 ## 구조
 
-`ARCHITECTURE.md` 참고. 핵심: **DataProvider 이중 모드**(local/supabase),
-추천·페어링·파티 로직은 React 무관 순수 함수(`src/lib/`) + 테스트.
+React 18 · TypeScript · Vite · Zustand · Tailwind CSS v4 · Vitest · Playwright · Supabase(선택)
 
-데이터 갱신 정책은 `docs/data-sourcing.md` (수동 큐레이션, 크롤링 스코프 아웃).
+- **DataProvider 이중 모드** — 같은 화면이 로컬 모드(시드 JSON + localStorage)와 Supabase 모드에서 그대로 동작
+- **로직은 순수 함수** — 추천·페어링·칵테일 매칭·메뉴판 추천은 React와 무관한 `src/lib/`에 두고 테스트
+- 자세한 구조는 [`ARCHITECTURE.md`](ARCHITECTURE.md), 데이터 갱신 정책은 [`docs/data-sourcing.md`](docs/data-sourcing.md), 출처·합법성은 [`SOURCES.md`](SOURCES.md)
 
-> ⚖️ 시세는 참고용이며 매장별로 다를 수 있습니다. 주류는 온라인 결제 후 매장 픽업만 가능합니다.
+예전 이름은 WineMate예요. 패키지 이름과 브라우저 저장 키(`winemate.*`)에 그 이름이 남아 있어요.
+
+> ⚖️ 시세는 참고용이며 매장별로 다를 수 있습니다. 주류는 온라인 결제 후 매장 픽업만 가능합니다. 만 19세 이상만 이용할 수 있습니다.

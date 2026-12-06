@@ -124,14 +124,14 @@ function CellarList() {
           📊 통계
         </Link>
       </div>
-      <p className="mt-1 px-1 text-sm text-muted">마신 와인을 기록하면 추천이 똑똑해져요</p>
+      <p className="mt-1 px-1 text-sm text-muted">마신 술을 기록하면 추천이 똑똑해져요</p>
 
       <button
         type="button"
         onClick={() => setShowForm(true)}
         className="mt-3 w-full rounded-2xl bg-wine-600 py-3 font-bold text-white"
       >
-        + 오늘 마신 와인 기록
+        + 오늘 마신 술 기록
       </button>
 
       {showForm && (
@@ -165,7 +165,7 @@ function CellarList() {
           <Empty
             emoji="📔"
             title="아직 기록이 없어요"
-            hint="첫 와인을 기록하면 취향 학습이 시작돼요"
+            hint="첫 잔을 기록하면 취향 학습이 시작돼요"
           />
         ) : (
           entries.map((e) => {

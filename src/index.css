@@ -144,7 +144,13 @@ body {
   :root[data-theme="dark"] {
     /* 버건디 */
     & .bg-wine-50 { background-color: color-mix(in srgb, var(--color-wine-500) 18%, transparent); }
+    & .bg-wine-50\/50 { background-color: color-mix(in srgb, var(--color-wine-500) 10%, transparent); }
     & .text-wine-800, & .text-wine-700 { color: var(--color-wine-300); }
+    /* 연한 테두리는 어두운 배경에서 형광처럼 튀므로 낮춘다 */
+    & .border-wine-100, & .border-wine-200 { border-color: color-mix(in srgb, var(--color-wine-400) 35%, transparent); }
+    /* 그라데이션 시작색은 bg-* 보정이 닿지 않는다 (상세 화면 히어로가 흰색에서 시작하던 문제) */
+    & .from-wine-50 { --tw-gradient-from: color-mix(in srgb, var(--color-wine-500) 18%, transparent); }
+    & .from-amber-50 { --tw-gradient-from: color-mix(in srgb, var(--color-copper-400) 18%, transparent); }
     /* 앰버(경고/행사) */
     & .bg-amber-50 { background-color: color-mix(in srgb, var(--color-copper-400) 18%, transparent); }
     & .text-amber-800, & .text-amber-700, & .text-amber-600 { color: var(--color-copper-300); }

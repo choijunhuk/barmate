@@ -108,28 +108,22 @@ export default function HomePage() {
           <p className="mt-1 font-semibold">와인 입문</p>
           <p className="text-xs text-faint">용어사전 · 로드맵</p>
         </Link>
-        <Link to="/bars" className="col-span-2 rounded-2xl bg-surface p-4 shadow-sm">
+        {/* 가로 전체 칸은 세로 카드로 두면 오른쪽이 비어 보여서 한 줄 행으로 */}
+        <Link
+          to="/bars"
+          className="col-span-2 flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm"
+        >
           <span aria-hidden="true" className="text-2xl">🍸</span>
-          <p className="mt-1 font-semibold">주변 바</p>
-          <p className="text-xs text-faint">근처 와인·칵테일·위스키바</p>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">주변 바</span>
+            <span className="block text-xs text-faint">근처 와인·칵테일·위스키바</span>
+          </span>
+          <span aria-hidden="true" className="text-lg text-faint">›</span>
         </Link>
       </section>
 
-      <section className="mt-5 grid grid-cols-2 gap-3">
-        <Link to="/scan" className="rounded-2xl border border-dashed border-wine-300 p-4">
-          <span aria-hidden="true" className="text-2xl">📷</span>
-          <p className="mt-1 text-sm font-semibold">라벨 스캔</p>
-        </Link>
-        <Link to="/chat" className="rounded-2xl border border-dashed border-wine-300 p-4">
-          <span aria-hidden="true" className="text-2xl">💬</span>
-          <p className="mt-1 text-sm font-semibold">AI 소믈리에</p>
-        </Link>
-        <Link to="/menu-scan" className="col-span-2 rounded-2xl border border-dashed border-wine-300 p-4">
-          <span aria-hidden="true" className="text-2xl">🧾</span>
-          <p className="mt-1 text-sm font-semibold">메뉴판 스캔</p>
-          <p className="text-xs text-faint">바에서 뭐 시킬지 골라드려요</p>
-        </Link>
-      </section>
+      <AiTools />
+
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-faint">
         주류는 온라인 결제 후 매장 픽업만 가능합니다.
@@ -137,6 +131,48 @@ export default function HomePage() {
         시세는 참고용이며 매장별로 다를 수 있어요.
       </p>
     </div>
+  )
+}
+
+// AI 기능은 사용자가 등록한 키로 동작한다. 탐색 카드(위 그리드)와 구분되게 한 판의 목록 행으로 묶는다.
+const AI_TOOLS = [
+  { to: '/scan', emoji: '📷', title: '라벨 스캔', hint: '병 라벨을 찍으면 어떤 술인지 찾아드려요' },
+  { to: '/chat', emoji: '💬', title: 'AI 소믈리에', hint: '취향·안주·예산을 물어보세요' },
+  { to: '/menu-scan', emoji: '🧾', title: '메뉴판 스캔', hint: '바에서 뭐 시킬지 골라드려요' },
+] as const
+
+function AiTools() {
+  return (
+    <section className="mt-5 overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-1">
+        <h2 className="text-base font-bold text-ink">AI 도우미</h2>
+        <Link
+          to="/settings/ai"
+          className="-mr-2 flex min-h-11 items-center px-2 text-xs font-medium text-wine-600 dark:text-wine-300"
+        >
+          내 AI 키 설정
+        </Link>
+      </div>
+      <ul className="divide-y divide-line">
+        {AI_TOOLS.map((t) => (
+          <li key={t.to}>
+            <Link to={t.to} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2">
+              <span
+                aria-hidden="true"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-wine-50 text-xl"
+              >
+                {t.emoji}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-ink">{t.title}</span>
+                <span className="block text-xs text-faint">{t.hint}</span>
+              </span>
+              <span aria-hidden="true" className="text-lg text-faint">›</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -303,11 +339,15 @@ function OpenTimerBanner() {
 function MoodBanner() {
   const mood = getMoodRecommendation(new Date())
   return (
-    <Link to="/recommend" className="block h-full rounded-2xl border border-wine-100 bg-wine-50 p-4">
+    <Link
+      to="/recommend"
+      className="block h-full rounded-2xl border border-wine-100 bg-wine-50 p-4"
+    >
       <p className="text-sm font-bold text-wine-800">
         <span aria-hidden="true">{mood.emoji}</span> {mood.title}
       </p>
-      <p className="mt-0.5 text-xs text-wine-600">{mood.subtitle}</p>
+      {/* text-wine-600은 다크 전역 보정 대상이 아니라 어두운 배경에서 묻힌다 */}
+      <p className="mt-0.5 text-xs text-wine-600 dark:text-wine-200">{mood.subtitle}</p>
     </Link>
   )
 }
@@ -330,7 +370,8 @@ function CanMakeWidget() {
   if (readyCount === null) return null
 
   return (
-    <Link to="/bar" className="block h-full rounded-2xl bg-wine-950 p-4 text-white">
+    // wine-950은 다크 캔버스(#14100d)와 거의 같아 카드가 사라지므로 다크에선 한 단계 밝게
+    <Link to="/bar" className="block h-full rounded-2xl bg-wine-950 p-4 text-white dark:bg-wine-900">
       {bar.inventory.length === 0 ? (
         <>
           <p className="text-sm font-bold">
