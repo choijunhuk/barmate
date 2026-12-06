@@ -1,0 +1,173 @@
+import type { CellarEntry, SpiritCategory, UserProfile } from '../types'
+import { matchMenuItem, normalizeName } from './ai/menu'
+import type { DrinkKind, MenuDb, MenuItem, MenuMatch } from './ai/menu'
+import { TASTE_WINDOW } from './barTaste'
+import { SPIRIT_CATEGORY_LABEL } from './spirit'
+
+// 메뉴판 추천: 셀러 기록·프로필로 기기 안에서 취향을 계산하고 메뉴 항목에 점수를 매긴다.
+// 서버·AI로 아무것도 보내지 않는 순수 로직이다.
+
+export const MENU_PICK_LIMIT = 3
+
+const KIND_LABEL: Record<DrinkKind, string> = { cocktail: '칵테일', wine: '와인', spirit: '스피릿' }
+const DRINK_KINDS: readonly DrinkKind[] = ['cocktail', 'wine', 'spirit']
+
+export interface MenuTaste {
+  kind: Record<DrinkKind, number>
+  base: Partial<Record<SpiritCategory, number>>
+  sweetness: number | null
+  ratedById: Map<string, number> // `${kind}:${id}` → 가장 최근 평점
+  ratedByName: Map<string, number> // normalizeName(이름) → 가장 최근 평점
+  hasSignal: boolean
+}
+
+export interface MenuRow {
+  item: MenuItem
+  index: number
+  match: MenuMatch | null
+  pastRating: number | null
+  score: number
+  reasons: string[]
+}
+
+function ratingWeight(rating: number): number {
+  if (rating >= 4) return 2
+  if (rating === 3) return 1
+  return 0
+}
+
+type Resolved = { kind: DrinkKind; id: string; name_ko: string; sweetness: number; base: SpiritCategory | null }
+
+function resolveEntry(e: CellarEntry, db: MenuDb): Resolved | null {
+  if (e.wine_id) {
+    const w = db.wines.find((x) => x.id === e.wine_id)
+    return w ? { kind: 'wine', id: w.id, name_ko: w.name_ko, sweetness: w.sweetness, base: null } : null
+  }
+  if (e.spirit_id) {
+    const s = db.spirits.find((x) => x.id === e.spirit_id)
+    return s ? { kind: 'spirit', id: s.id, name_ko: s.name_ko, sweetness: s.sweetness, base: s.category } : null
+  }
+  if (e.cocktail_id) {
+    const c = db.cocktails.find((x) => x.id === e.cocktail_id)
+    return c ? { kind: 'cocktail', id: c.id, name_ko: c.name_ko, sweetness: c.sweetness, base: c.base_spirit_category } : null
+  }
+  return null
+}
+
+function entryIdKey(e: CellarEntry): string | null {
+  if (e.wine_id) return `wine:${e.wine_id}`
+  if (e.spirit_id) return `spirit:${e.spirit_id}`
+  if (e.cocktail_id) return `cocktail:${e.cocktail_id}`
+  return null
+}
+
+const byNewest = (a: CellarEntry, b: CellarEntry) => (a.drank_at < b.drank_at ? 1 : a.drank_at > b.drank_at ? -1 : 0)
+
+export function computeMenuTaste(entries: CellarEntry[], profile: UserProfile | null, db: MenuDb): MenuTaste {
+  const sorted = [...entries].sort(byNewest)
+
+  // 평가 기록: 창 제한 없이, 최신 기록이 이긴다 (최신순이라 먼저 들어간 값을 유지).
+  const ratedById = new Map<string, number>()
+  const ratedByName = new Map<string, number>()
+  for (const e of sorted) {
+    const idKey = entryIdKey(e)
+    if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, e.rating)
+    const resolved = resolveEntry(e, db)
+    const name = resolved ? normalizeName(resolved.name_ko) : idKey ? '' : normalizeName(e.custom_wine_name ?? '')
+    if (name && !ratedByName.has(name)) ratedByName.set(name, e.rating)
+  }
+
+  const kind: Record<DrinkKind, number> = { cocktail: 0, wine: 0, spirit: 0 }
+  const base: Partial<Record<SpiritCategory, number>> = {}
+  let sweetSum = 0
+  let weightSum = 0
+  for (const e of sorted.slice(0, TASTE_WINDOW)) {
+    const w = ratingWeight(e.rating)
+    if (w === 0) continue
+    const r = resolveEntry(e, db)
+    if (!r) continue
+    kind[r.kind] += w
+    if (r.base) base[r.base] = (base[r.base] ?? 0) + w
+    sweetSum += r.sweetness * w
+    weightSum += w
+  }
+
+  const sweetness =
+    weightSum > 0 ? sweetSum / weightSum : profile?.onboarding_completed ? profile.taste_sweetness : null
+
+  const hasSignal =
+    DRINK_KINDS.some((k) => kind[k] > 0) ||
+    Object.values(base).some((v) => (v ?? 0) > 0) ||
+    sweetness !== null ||
+    ratedById.size > 0 ||
+    ratedByName.size > 0
+
+  return { kind, base, sweetness, ratedById, ratedByName, hasSignal }
+}
+
+function findPastRating(item: MenuItem, match: MenuMatch | null, taste: MenuTaste): number | null {
+  if (match) {
+    const byId = taste.ratedById.get(`${match.kind}:${match.id}`)
+    if (byId !== undefined) return byId
+  }
+  for (const name of [item.name, item.name_ko]) {
+    if (!name) continue
+    const r = taste.ratedByName.get(normalizeName(name))
+    if (r !== undefined) return r
+  }
+  return null
+}
+
+function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): MenuRow {
+  const match = matchMenuItem(item, db)
+  const pastRating = findPastRating(item, match, taste)
+  let score = 0
+  const reasons: string[] = []
+
+  if (pastRating !== null && pastRating >= 4) {
+    score += 6
+    reasons.push(`전에 ★${pastRating} 줬어요`)
+  }
+
+  if (item.kind === 'cocktail' || item.kind === 'wine' || item.kind === 'spirit') {
+    const mine = taste.kind[item.kind]
+    if (mine > 0) {
+      const max = Math.max(taste.kind.cocktail, taste.kind.wine, taste.kind.spirit)
+      if (mine === max) {
+        score += 2
+        reasons.push(`자주 즐기는 ${KIND_LABEL[item.kind]}`)
+      } else {
+        score += 0.5
+      }
+    }
+  }
+
+  if (item.base && (taste.base[item.base] ?? 0) > 0) {
+    score += 1.5
+    const label = SPIRIT_CATEGORY_LABEL[item.base]
+    reasons.push(item.kind === 'cocktail' ? `좋아하는 ${label} 베이스` : `좋아하는 ${label}`)
+  }
+
+  if (item.sweetness !== null && taste.sweetness !== null) {
+    const diff = Math.abs(item.sweetness - taste.sweetness)
+    if (diff <= 1) {
+      score += 1
+      reasons.push('단맛이 취향에 맞아요')
+    } else if (diff >= 3) {
+      score -= 2
+    }
+  }
+
+  return { item, index, match, pastRating, score, reasons: reasons.slice(0, 2) }
+}
+
+export function rankMenu(items: MenuItem[], taste: MenuTaste, db: MenuDb): { rows: MenuRow[]; picks: MenuRow[] } {
+  const rows = items.map((item, index) => scoreRow(item, index, taste, db))
+  const picks = taste.hasSignal
+    ? rows
+        .filter((r) => (r.pastRating === null || r.pastRating >= 3) && r.reasons.length > 0 && r.score >= 1)
+        .sort((a, b) => b.score - a.score || a.index - b.index)
+        .slice(0, MENU_PICK_LIMIT)
+    : []
+  return { rows, picks }
+}

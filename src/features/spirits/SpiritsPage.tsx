@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Spirit, SpiritCategory } from '../../types'
+import { SPIRIT_CATEGORY_LABEL } from '../../lib/spirit'
 import { formatKrw } from '../../components/ui/WineCard'
 import { Empty, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
@@ -15,18 +16,6 @@ const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
   { label: '데킬라', value: 'tequila' },
   { label: '리큐르', value: 'liqueur' },
 ]
-
-export const SPIRIT_CATEGORY_LABEL: Record<SpiritCategory, string> = {
-  whisky: '위스키',
-  gin: '진',
-  rum: '럼',
-  vodka: '보드카',
-  tequila: '데킬라',
-  liqueur: '리큐르',
-  brandy: '브랜디',
-  soju_premium: '프리미엄 소주',
-  other: '기타',
-}
 
 export function SpiritCard({ spirit }: { spirit: Spirit }) {
   return (
