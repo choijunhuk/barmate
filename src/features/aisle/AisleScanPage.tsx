@@ -289,7 +289,7 @@ export default function AisleScanPage() {
   const [here, setHere] = useState<Channel | null>(() => loadAisleSession()?.here ?? null)
   const [entries, setEntries] = useState<CellarEntry[] | null>(null)
   const [prices, setPrices] = useState<PriceMap>(() => new Map())
-  // 비교에는 화면을 열 때 기억돼 있던 가격만 쓴다 — 방금 찍은 가격이 자기 자신과 비교되지 않도록.
+  // 비교에는 이번 스캔을 시작할 때(화면을 열 때·다시 찍기) 기억돼 있던 가격만 쓴다 — 방금 찍은 가격이 자기 자신과 비교되지 않도록.
   const [seen, setSeen] = useState<SeenPrice[]>(() => loadSeenPrices())
   const [storedCount, setStoredCount] = useState(() => loadSeenPrices().length)
   const [savedCount, setSavedCount] = useState(0)
@@ -452,6 +452,11 @@ export default function AisleScanPage() {
 
   function reset() {
     clearAisleSession()
+    // 새 스캔은 지금까지 기억된 가격 전부와 비교한다 (방금 다른 매장에서 찍은 것 포함).
+    // 옆 칸 더 찍기는 스냅샷을 그대로 둔다 — 같은 스캔에서 찍은 가격이 자기 자신과 비교되지 않도록.
+    setSeen(loadSeenPrices())
+    savedKeysRef.current.clear()
+    setSavedCount(0)
     setItems([])
     setShots(0)
     setOpenRows(new Set())

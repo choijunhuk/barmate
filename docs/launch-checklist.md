@@ -2,10 +2,10 @@
 
 ## 자동 검증 (CI + 스크립트)
 
-- [x] `npm run test` — 단위/통합 590 통과 (57 파일)
+- [x] `npm run test` — 단위/통합 593 통과 (57 파일)
 - [x] `npm run e2e` — Playwright 16 (스모크 5: 게이트→온보딩→추천 / 홈바→칵테일 / 스피릿 / 페어링 / 다크모드 · BYOK 2 · CSP 1 · 주변 바 4: 키 없음 안내 / 셀러 📍 / 매장→바 / 칵테일 상세→바 · 메뉴판 스캔 2: 키 없음 안내 / 사진→추천→이걸로 기록 · 매대 스캔 2: 키 없음 안내 / 진열대 사진→채널 대비 %→살 만한 술→상세, AI 요청에 셀러·매장 없음)
 - [x] `npm run verify:seed` — 시드 분포/FK 게이트
-- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 108.2KB)
+- [x] `npm run budget` — 초기 로드 gzip ≤ 250KB (현재 108.1KB)
 - [x] `npm run coverage:images` — 이미지 출처 표기 누락 0
 - [x] Lighthouse CI — 성능/접근성 경고 임계값
 

@@ -103,6 +103,33 @@ const JW_1L = item('Johnnie Walker Red Label', 36900, { volume_ml: 1000 }) // �
 const BALVENIE = item('The Balvenie 12', 84000) // 데일리샷 +5% → 비슷해요
 const HENDRICKS = item("Hendrick's Gin", 50000) // 이마트보다 4% 싸요
 
+describe('애매한 이름 (브랜드만 읽힘)', () => {
+  const jwDb: AisleDb = {
+    ...db,
+    spirits: [
+      ...db.spirits,
+      { id: 'jw-black', name_ko: '조니워커 블랙 레이블', name_en: 'Johnnie Walker Black Label', sweetness: 2, category: 'whisky' },
+    ],
+  }
+
+  it('여러 상품에 똑같이 맞으면 어느 상품에도 붙이지 않는다 — DB 순서로 고르지 않는다', () => {
+    expect(aisleMatch(item('Johnnie Walker', 30000), jwDb)).toBeNull()
+    expect(aisleMatch(item('Johnnie Walker', 30000, { name_ko: '조니워커' }), jwDb)).toBeNull()
+    // 이름이 더 구체적이면 그대로 붙는다
+    expect(aisleMatch(item('Johnnie Walker Black Label 1L', 50000), jwDb)?.id).toBe('jw-black')
+    expect(aisleMatch(item('Johnnie Walker Red', 30000), jwDb)?.id).toBe('jw-red')
+  })
+
+  it('애매한 항목은 다른 상품 시세와 비교하지도, 추천하지도 않는다', () => {
+    // 레드 레이블로 붙었다면 기록 최저가보다 싸서 "살 만한 술"이 됐을 가격
+    const { rows, picks } = rankAisle([item('Johnnie Walker', 20000)], ctx({ db: jwDb }))
+    expect(rows[0].match).toBeNull()
+    expect(rows[0].compare).toBeNull()
+    expect(rows[0].valueReason).toBeNull()
+    expect(picks).toEqual([])
+  })
+})
+
 describe('aisleMatch', () => {
   it('스피릿은 스피릿 DB, 와인은 와인 DB에서만 찾고 맥주·기타는 찾지 않는다', () => {
     expect(aisleMatch(item('Johnnie Walker Red Label 1L', 36900), db)).toEqual({ kind: 'spirit', id: 'jw-red', name_ko: '조니워커 레드 레이블' })

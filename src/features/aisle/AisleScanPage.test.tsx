@@ -165,6 +165,25 @@ describe('AisleScanPage', () => {
     expect(localStorage.getItem(SEEN_KEY)).toBeNull()
   })
 
+  it('다시 찍기 후 새 스캔은 방금 다른 매장에서 기억한 가격과도 비교한다', async () => {
+    // 코스트코에서 24,000원에 봄 (기록 최저 26,500보다 쌈)
+    scan.mockResolvedValue([ai('Johnnie Walker Red Label', 24000)])
+    const u = userEvent.setup()
+    renderPage()
+    await u.click(chip('코스트코'))
+    await shoot(u)
+    await screen.findByText('찍은 가격 1개를 이 기기에 기억해 다음 비교에 써요')
+
+    // 같은 화면에서 다시 찍기 → 트레이더스에서 27,000원
+    await u.click(screen.getByRole('button', { name: '다시 찍기' }))
+    await u.click(chip('이마트 트레이더스'))
+    scan.mockResolvedValue([ai('Johnnie Walker Red Label', 27000)])
+    await shoot(u)
+    const all = await screen.findByRole('region', { name: '매대 전체 (1)' })
+    // 기록 시세(코스트코 26,500)가 아니라 방금 본 24,000과 비교한다
+    expect(await within(all).findByText('코스트코가 11% 더 싸요')).toBeInTheDocument()
+  })
+
   it('전에 기억한 가격이 비교에 "내가 본 가격"으로 들어간다', async () => {
     localStorage.setItem(
       SEEN_KEY,

@@ -64,19 +64,23 @@ function toMenuItem(item: AisleItem): MenuItem {
   }
 }
 
+// 이름이 여러 상품에 똑같이 맞으면(브랜드만 읽힘 등) 어느 상품으로도 보지 않는다 —
+// 엉뚱한 상품 시세와 비교하거나 그 id로 가격을 기억하면 다음 비교까지 오염된다. (메뉴판 스캔은 DB 순서로 하나를 고른다)
 export function aisleMatch(item: AisleItem, db: MenuDb): MenuMatch | null {
-  return matchMenuItem(toMenuItem(item), db)
+  return matchMenuItem(toMenuItem(item), db, { rejectTies: true })
 }
 
 // DB와 맞으면 베이스·단맛을 DB 값으로 채운다(AI 추정보다 정확).
 function enrich(item: AisleItem, db: MenuDb): MenuItem {
   const menuItem = toMenuItem(item)
-  const match = matchMenuItem(menuItem, db)
-  if (match?.kind === 'spirit') {
+  const match = aisleMatch(item, db)
+  // 애매해서 붙이지 않은 항목은 rankMenu 안의 매칭도 DB 순서로 붙이지 못하게 '기타'로 넘긴다
+  if (!match) return matchMenuItem(menuItem, db) ? { ...menuItem, kind: 'other' } : menuItem
+  if (match.kind === 'spirit') {
     const s = db.spirits.find((x) => x.id === match.id)
     if (s) return { ...menuItem, base: s.category, sweetness: s.sweetness }
   }
-  if (match?.kind === 'wine') {
+  if (match.kind === 'wine') {
     const w = db.wines.find((x) => x.id === match.id)
     if (w) return { ...menuItem, sweetness: w.sweetness }
   }
