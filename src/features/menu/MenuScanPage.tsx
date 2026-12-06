@@ -6,7 +6,7 @@ import type { MenuDb, MenuItem, MenuKind } from '../../lib/ai/menu'
 import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { formatKrw } from '../../components/ui/WineCard'
 import { compressImage } from '../../lib/cellar'
-import { computeMenuTaste, rankMenu } from '../../lib/menuPick'
+import { computeMenuTaste, isPickable, rankMenu } from '../../lib/menuPick'
 import type { MenuRow } from '../../lib/menuPick'
 import type { AddDrink } from '../../lib/addDrink'
 import { isBarPlace } from '../../lib/barPlace'
@@ -143,12 +143,15 @@ export default function MenuScanPage() {
   }, [hasKey, loadProfile, loadWines, loadBar])
 
   const db: MenuDb = useMemo(() => ({ wines, spirits, cocktails }), [wines, spirits, cocktails])
+  // "오늘 밤" 기준 시각은 기록·DB가 바뀔 때 다시 잡힌다 (화면을 새벽 6시를 넘겨 켜두면 다음 변경 전까지는 이전 기준)
   const taste = useMemo(() => computeMenuTaste(entries ?? [], profile, db), [entries, profile, db])
   const { rows, picks } = useMemo(
     () => rankMenu(items, taste, db, { includeTonight }),
     [items, taste, db, includeTonight],
   )
   const hasTonightRows = rows.some((r) => r.drankTonight)
+  // 추천이 빈 이유가 "오늘 마신 술 빼기" 때문인지 — 그럴 때만 안내 문구를 바꾼다
+  const onlyTonightPickable = !includeTonight && rows.some((r) => r.drankTonight && isPickable(r))
 
   function toggleTonight(on: boolean) {
     includeTonightRef.current = on
@@ -291,7 +294,7 @@ export default function MenuScanPage() {
               <span aria-hidden="true">🎯</span> 오늘의 추천
             </h2>
             {taste.hasSignal && hasTonightRows && (
-              <label className="mt-2 flex items-center gap-2 px-1 text-sm text-muted">
+              <label className="mt-1 flex min-h-11 items-center gap-2 px-1 text-sm text-muted">
                 <input
                   type="checkbox"
                   checked={includeTonight}
@@ -315,7 +318,9 @@ export default function MenuScanPage() {
               </div>
             ) : picks.length === 0 ? (
               <p className="mt-2 rounded-2xl bg-surface-2 p-4 text-sm text-muted">
-                메뉴에서 취향에 딱 맞는 술을 찾지 못했어요. 아래 목록에서 골라보세요
+                {onlyTonightPickable
+                  ? '오늘 마신 술을 빼고 나니 딱 맞는 술이 없어요. 위에서 체크하면 다시 넣을 수 있어요'
+                  : '메뉴에서 취향에 딱 맞는 술을 찾지 못했어요. 아래 목록에서 골라보세요'}
               </p>
             ) : (
               <ul className="mt-2 space-y-3">

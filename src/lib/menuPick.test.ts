@@ -50,8 +50,8 @@ function taste(o: Partial<MenuTaste> = {}): MenuTaste {
     sweetness: null,
     ratedById: new Map(),
     ratedByName: new Map(),
-    tonightIds: new Set(),
-    tonightNames: new Set(),
+    tonightById: new Map(),
+    tonightByName: new Map(),
     hasSignal: true,
     ...o,
   }
@@ -359,5 +359,53 @@ describe('오늘 마신 술', () => {
     const { rows } = rankMenu([NEGRONI], t, db, { includeTonight: true })
     expect(rows[0].warn).toBe(true)
     expect(rows[0].drankTonight).toBe(true)
+  })
+
+  it('오늘 이름으로 ★2, 예전에 id로 ★5면 오늘 평점이 기준 — "오늘 ★5"로 올리지 않는다', () => {
+    const t = computeMenuTaste(
+      [
+        entry({ custom_wine_name: 'Negroni', rating: 2, drank_at: '2026-12-06' }),
+        entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-07-01' }),
+      ],
+      null,
+      db,
+      NIGHT,
+    )
+    const { rows, picks } = rankMenu([NEGRONI], t, db, { includeTonight: true })
+    expect(rows[0].drankTonight).toBe(true)
+    expect(rows[0].pastRating).toBe(2)
+    expect(rows[0].warn).toBe(true)
+    expect(rows[0].reasons).not.toContain('오늘 ★5 줬어요')
+    expect(picks).toEqual([])
+  })
+
+  it('경계: 새벽 5시 59분까지는 어제 기록이 오늘 밤, 6시 정각부터는 아니다', () => {
+    const yesterday = [entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' })]
+    const at559 = computeMenuTaste(yesterday, null, db, new Date(2026, 11, 7, 5, 59))
+    const at600 = computeMenuTaste(yesterday, null, db, new Date(2026, 11, 7, 6, 0))
+    expect(rankMenu([NEGRONI], at559, db).rows[0].drankTonight).toBe(true)
+    expect(rankMenu([NEGRONI], at600, db).rows[0].drankTonight).toBe(false)
+  })
+
+  it('해가 바뀌는 새벽에도 전날(12월 31일) 기록을 오늘 밤으로 본다', () => {
+    const t = computeMenuTaste(
+      [entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-31' })],
+      null,
+      db,
+      new Date(2027, 0, 1, 0, 30),
+    )
+    expect(rankMenu([NEGRONI], t, db).rows[0].drankTonight).toBe(true)
+  })
+
+  it('UTC가 아니라 기기 로컬 날짜로 판단한다 (KST 아침 8시는 UTC로 전날 23시)', () => {
+    // 테스트는 TZ=Asia/Seoul로 고정된다 (vite.config.ts test.env). UTC 날짜로 계산하면 12월 6일 기록이 "오늘"이 된다.
+    expect(new Date(2026, 11, 7, 8, 0).getTimezoneOffset()).toBe(-540) // 고정이 풀리면 이 테스트가 의미를 잃으므로 먼저 확인
+    const t = computeMenuTaste(
+      [entry({ cocktail_id: 'negroni', rating: 5, drank_at: '2026-12-06' })],
+      null,
+      db,
+      new Date(2026, 11, 7, 8, 0),
+    )
+    expect(rankMenu([NEGRONI], t, db).rows[0].drankTonight).toBe(false)
   })
 })

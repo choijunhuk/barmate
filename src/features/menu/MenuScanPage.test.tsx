@@ -256,6 +256,46 @@ describe('MenuScanPage', () => {
     expect(within(picks).queryByRole('checkbox')).toBeNull()
   })
 
+  it('analytics picks leaves out tonight drinks by default', async () => {
+    setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5, drank_at: localToday() })])
+    renderPage()
+    await scanFirst()
+    // 네그로니(오늘 마심)는 빠지고 모히토(자주 즐기는 칵테일)만 추천
+    await waitFor(() => expect(track).toHaveBeenCalledWith('menu_scan', { items: 3, picks: 1, pages: 1 }))
+  })
+
+  it('analytics picks counts tonight drinks when the toggle is on', async () => {
+    localStorage.setItem('winemate.menuIncludeTonight', '1')
+    setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5, drank_at: localToday() })])
+    renderPage()
+    await scanFirst()
+    await waitFor(() => expect(track).toHaveBeenCalledWith('menu_scan', { items: 3, picks: 2, pages: 1 }))
+  })
+
+  it('when only a tonight drink would fit, the empty state points at the toggle', async () => {
+    setCellar([entry('e1', { cocktail_id: 'negroni', rating: 5, drank_at: localToday() })])
+    scan.mockResolvedValue([NEGRONI])
+    renderPage()
+    await scanFirst()
+    const picks = await screen.findByRole('region', { name: '오늘의 추천' })
+    expect(
+      await within(picks).findByText('오늘 마신 술을 빼고 나니 딱 맞는 술이 없어요. 위에서 체크하면 다시 넣을 수 있어요'),
+    ).toBeInTheDocument()
+    await user().click(within(picks).getByRole('checkbox', { name: '오늘 마신 술도 추천에 넣기' }))
+    expect(await within(picks).findByText('네그로니')).toBeInTheDocument()
+  })
+
+  it('a tonight drink rated 2 or lower keeps the plain no-pick message', async () => {
+    setCellar([entry('e1', { cocktail_id: 'mojito', rating: 2, drank_at: localToday() })])
+    scan.mockResolvedValue([MOJITO])
+    renderPage()
+    await scanFirst()
+    expect(
+      await screen.findByText('메뉴에서 취향에 딱 맞는 술을 찾지 못했어요. 아래 목록에서 골라보세요'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/오늘 마신 술을 빼고 나니/)).toBeNull()
+  })
+
   it('while adding a page the button shows the progress text and the top upload box stays hidden', async () => {
     likesNegroniDislikesMojito()
     const { container } = renderPage()

@@ -18,8 +18,8 @@ export interface MenuTaste {
   sweetness: number | null
   ratedById: Map<string, number> // `${kind}:${id}` → 가장 최근 평점
   ratedByName: Map<string, number> // normalizeName(이름) → 가장 최근 평점
-  tonightIds: Set<string> // 오늘 밤 기록한 술의 `${kind}:${id}`
-  tonightNames: Set<string> // 오늘 밤 기록한 술의 normalizeName(이름)
+  tonightById: Map<string, number> // 오늘 밤 기록한 술의 `${kind}:${id}` → 오늘 밤 가장 최근 평점
+  tonightByName: Map<string, number> // 오늘 밤 기록한 술의 normalizeName(이름) → 오늘 밤 가장 최근 평점
   hasSignal: boolean
 }
 
@@ -100,13 +100,13 @@ export function computeMenuTaste(
   // 평가 기록: 창 제한 없이, 최신 기록이 이긴다 (최신순이라 먼저 들어간 값을 유지).
   const ratedById = new Map<string, number>()
   const ratedByName = new Map<string, number>()
-  const tonightIds = new Set<string>()
-  const tonightNames = new Set<string>()
+  const tonightById = new Map<string, number>()
+  const tonightByName = new Map<string, number>()
   for (const e of sorted) {
     const idKey = entryIdKey(e)
     const isTonight = tonight.has(e.drank_at.slice(0, 10))
     if (idKey && !ratedById.has(idKey)) ratedById.set(idKey, e.rating)
-    if (idKey && isTonight) tonightIds.add(idKey)
+    if (idKey && isTonight && !tonightById.has(idKey)) tonightById.set(idKey, e.rating)
     const resolved = resolveEntry(e, db)
     // 한글·영문 이름 모두로 찾는다 (AI가 종류를 잘못 읽어 DB 매칭이 안 돼도 영문 메뉴 이름으로 평점을 찾도록)
     const names = resolved ? [resolved.name_ko, resolved.name_en] : idKey ? [] : [e.custom_wine_name ?? '']
@@ -114,7 +114,7 @@ export function computeMenuTaste(
       const name = normalizeName(n ?? '')
       if (!name) continue
       if (!ratedByName.has(name)) ratedByName.set(name, e.rating)
-      if (isTonight) tonightNames.add(name)
+      if (isTonight && !tonightByName.has(name)) tonightByName.set(name, e.rating)
     }
   }
 
@@ -143,22 +143,23 @@ export function computeMenuTaste(
     ratedById.size > 0 ||
     ratedByName.size > 0
 
-  return { kind, base, sweetness, ratedById, ratedByName, tonightIds, tonightNames, hasSignal }
+  return { kind, base, sweetness, ratedById, ratedByName, tonightById, tonightByName, hasSignal }
 }
 
-function isDrankTonight(item: MenuItem, match: MenuMatch | null, taste: MenuTaste): boolean {
-  if (match && taste.tonightIds.has(`${match.kind}:${match.id}`)) return true
-  return [item.name, item.name_ko].some((n) => !!n && taste.tonightNames.has(normalizeName(n)))
-}
-
-function findPastRating(item: MenuItem, match: MenuMatch | null, taste: MenuTaste): number | null {
+// DB 매칭 id를 먼저, 없으면 메뉴 이름(영문·한글)으로 평점을 찾는다.
+function lookupRating(
+  item: MenuItem,
+  match: MenuMatch | null,
+  byId: Map<string, number>,
+  byName: Map<string, number>,
+): number | null {
   if (match) {
-    const byId = taste.ratedById.get(`${match.kind}:${match.id}`)
-    if (byId !== undefined) return byId
+    const r = byId.get(`${match.kind}:${match.id}`)
+    if (r !== undefined) return r
   }
   for (const name of [item.name, item.name_ko]) {
     if (!name) continue
-    const r = taste.ratedByName.get(normalizeName(name))
+    const r = byName.get(normalizeName(name))
     if (r !== undefined) return r
   }
   return null
@@ -166,8 +167,10 @@ function findPastRating(item: MenuItem, match: MenuMatch | null, taste: MenuTast
 
 function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): MenuRow {
   const match = matchMenuItem(item, db)
-  const pastRating = findPastRating(item, match, taste)
-  const drankTonight = isDrankTonight(item, match, taste)
+  // 오늘 밤 마신 술이면 오늘 밤 평점이 기준이다 (이유 "오늘 ★n"·경고가 실제 오늘 평점을 말하도록).
+  const tonightRating = lookupRating(item, match, taste.tonightById, taste.tonightByName)
+  const drankTonight = tonightRating !== null
+  const pastRating = tonightRating ?? lookupRating(item, match, taste.ratedById, taste.ratedByName)
   let score = 0
   const reasons: string[] = []
 
@@ -217,6 +220,11 @@ function scoreRow(item: MenuItem, index: number, taste: MenuTaste, db: MenuDb): 
   }
 }
 
+// 추천 후보 자격 (오늘 밤 제외 여부와 별개): ★2 이하가 아니고, 이유가 있고, 점수 1 이상.
+export function isPickable(r: MenuRow): boolean {
+  return (r.pastRating === null || r.pastRating >= 3) && r.reasons.length > 0 && r.score >= 1
+}
+
 export function rankMenu(
   items: MenuItem[],
   taste: MenuTaste,
@@ -227,7 +235,7 @@ export function rankMenu(
   const picks = taste.hasSignal
     ? rows
         .filter((r) => options.includeTonight || !r.drankTonight)
-        .filter((r) => (r.pastRating === null || r.pastRating >= 3) && r.reasons.length > 0 && r.score >= 1)
+        .filter(isPickable)
         .sort((a, b) => b.score - a.score || a.index - b.index)
         .slice(0, MENU_PICK_LIMIT)
     : []
