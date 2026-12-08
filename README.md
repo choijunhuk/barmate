@@ -11,7 +11,8 @@
 ![PWA](https://img.shields.io/badge/PWA-installable-6b1f2e)
 ![AI](https://img.shields.io/badge/AI-bring_your_own_key-c07d1e)
 
-**[barmate-chi.vercel.app](https://barmate-chi.vercel.app)** 에서 바로 써 보세요
+**[barmate-chi.vercel.app](https://barmate-chi.vercel.app)** 에서 바로 써 보세요<br />
+안드로이드 앱: **[BarMate APK 다운로드](https://github.com/choijunhuk/barmate/releases/download/android/barmate.apk)**
 
 <img src="docs/screenshots/hero.png" width="100%" alt="BarMate 화면 네 장: 홈, 메뉴판 스캔 추천, 네그로니 레시피(다크 모드), 예산별 와인 추천" />
 
@@ -163,6 +164,20 @@ Vercel GitHub 연동으로 배포해요. 명령을 따로 칠 필요가 없어�
 키가 없어도 로컬 모드(시드 데이터 + 기기 저장)로 동작해요. 클라우드 저장·지도를 켜려면 Vercel 프로젝트 설정 →
 Environment Variables에 `VITE_SUPABASE_URL`·`VITE_SUPABASE_ANON_KEY`·`VITE_KAKAO_MAP_KEY`를 넣고 다시 배포하세요
 (빌드할 때 번들에 들어가는 값이라 넣은 뒤 재배포가 필요해요).
+
+## 안드로이드 APK
+
+`android/`는 프로덕션 웹을 크롬 TWA(Trusted Web Activity)로 띄우는 껍데기 앱이에요. 앱 코드가 없어서 웹을 배포하면 앱도 그대로 바뀌고,
+APK는 `android/` 쪽을 고칠 때만 다시 만들면 돼요.
+
+- 받는 곳: [Releases의 `android`](https://github.com/choijunhuk/barmate/releases/tag/android) (Play 스토어 앱이 아니라서 설치할 때 "출처를 알 수 없는 앱" 허용이 필요해요)
+- 주소창 없이 뜨는 조건: `public/.well-known/assetlinks.json`의 지문이 APK 서명 키와 같아야 해요
+- 다시 만들기: 서명 키 설정 `~/.android/barmate-keystore.properties`(저장소에 넣지 않아요)를 두고
+
+  ```bash
+  cd android && ./gradlew assembleRelease
+  cp build/outputs/apk/release/barmate-release.apk barmate.apk && gh release upload android barmate.apk --clobber
+  ```
 
 ## 구조
 

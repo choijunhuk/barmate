@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.choijunhuk.barmate",
+      "sha256_cert_fingerprints": [
+        "16:92:94:F4:B5:57:81:DB:72:0D:D7:25:69:1D:04:D9:5F:47:09:8B:5E:07:03:D5:C2:2A:0E:F2:91:F5:A8:4E"
+      ]
+    }
+  }
+]
