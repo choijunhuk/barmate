@@ -1332,19 +1332,10 @@
     "note": "대략적 시세(750ml 환산)"
   },
   {
-    "id": "spr-217",
-    "spirit_id": "kirkland-signature-blended-scotch",
-    "channel": "costco",
-    "price_krw": 14400,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(1.75L 환산)"
-  },
-  {
     "id": "spr-218",
     "spirit_id": "kirkland-signature-12-blended-scotch",
     "channel": "costco",
-    "price_krw": 40000,
+    "price_krw": 39600,
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(1.75L 환산)"
@@ -1353,7 +1344,7 @@
     "id": "spr-219",
     "spirit_id": "kirkland-signature-canadian",
     "channel": "costco",
-    "price_krw": 16000,
+    "price_krw": 15600,
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(1.75L 환산)"
@@ -1362,7 +1353,7 @@
     "id": "spr-220",
     "spirit_id": "kirkland-signature-irish",
     "channel": "costco",
-    "price_krw": 21200,
+    "price_krw": 19600,
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(1.75L 환산)"
@@ -1494,15 +1485,6 @@
     "note": "대략적 시세(추정)"
   },
   {
-    "id": "spr-300",
-    "spirit_id": "kirkland-london-dry-gin",
-    "channel": "costco",
-    "price_krw": 12000,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(1.75L 환산)"
-  },
-  {
     "id": "spr-301",
     "spirit_id": "tanqueray-no-ten",
     "channel": "other",
@@ -1555,24 +1537,6 @@
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(추정)"
-  },
-  {
-    "id": "spr-307",
-    "spirit_id": "kirkland-american-vodka",
-    "channel": "costco",
-    "price_krw": 6600,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(1.75L 환산)"
-  },
-  {
-    "id": "spr-308",
-    "spirit_id": "kirkland-french-vodka",
-    "channel": "costco",
-    "price_krw": 10400,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(1.75L 환산)"
   },
   {
     "id": "spr-309",
@@ -1665,15 +1629,6 @@
     "note": "대략적 시세"
   },
   {
-    "id": "spr-319",
-    "spirit_id": "kirkland-cognac-xo",
-    "channel": "costco",
-    "price_krw": 149000,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(750ml 환산)"
-  },
-  {
     "id": "spr-320",
     "spirit_id": "malibu-coconut",
     "channel": "costco",
@@ -1681,15 +1636,6 @@
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(1L 환산)"
-  },
-  {
-    "id": "spr-321",
-    "spirit_id": "kirkland-irish-cream",
-    "channel": "costco",
-    "price_krw": 16000,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세(1.75L 환산)"
   },
   {
     "id": "spr-322",

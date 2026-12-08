@@ -1647,15 +1647,6 @@
     "note": "대략적 시세"
   },
   {
-    "id": "pr-218",
-    "wine_id": "banfi-brunello-di-montalcino",
-    "channel": "costco",
-    "price_krw": 69900,
-    "recorded_at": "2026-12-09",
-    "is_sale": false,
-    "note": "대략적 시세"
-  },
-  {
     "id": "pr-219",
     "wine_id": "robert-mondavi-napa-valley-cabernet-sauvignon",
     "channel": "costco",

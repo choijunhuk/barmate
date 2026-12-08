@@ -1842,34 +1842,6 @@
     "price_note": "가격은 대략적 시세이며 매장별 상이"
   },
   {
-    "id": "kirkland-signature-blended-scotch",
-    "name_ko": "커클랜드 시그니처 블렌디드 스카치",
-    "name_en": "Kirkland Signature Blended Scotch Whisky",
-    "category": "whisky",
-    "subcategory": "blended",
-    "country": "스코틀랜드",
-    "region": "",
-    "abv": 40,
-    "avg_price_krw": 14400,
-    "price_tier": "budget",
-    "flavor_notes": [
-      "곡물",
-      "바닐라",
-      "가벼운 스모키"
-    ],
-    "peat_level": 1,
-    "sweetness": 2,
-    "beginner_friendly": true,
-    "image_url": null,
-    "description_ko": "코스트코 자체 브랜드로 가성비가 뛰어난 대용량 블렌디드 스카치.",
-    "recommended_serve": [
-      "highball",
-      "cocktail"
-    ],
-    "open_shelf_life_months": 30,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
     "id": "kirkland-signature-12-blended-scotch",
     "name_ko": "커클랜드 시그니처 12년 블렌디드 스카치",
     "name_en": "Kirkland Signature 12 Year Blended Scotch Whisky",
@@ -1878,7 +1850,7 @@
     "country": "스코틀랜드",
     "region": "",
     "abv": 40,
-    "avg_price_krw": 40000,
+    "avg_price_krw": 39600,
     "price_tier": "mid",
     "flavor_notes": [
       "꿀",
@@ -1906,7 +1878,7 @@
     "country": "캐나다",
     "region": "",
     "abv": 40,
-    "avg_price_krw": 16000,
+    "avg_price_krw": 15600,
     "price_tier": "budget",
     "flavor_notes": [
       "곡물",
@@ -1934,8 +1906,8 @@
     "country": "아일랜드",
     "region": "",
     "abv": 40,
-    "avg_price_krw": 22000,
-    "price_tier": "mid",
+    "avg_price_krw": 19600,
+    "price_tier": "budget",
     "flavor_notes": [
       "바닐라",
       "꿀",
@@ -2347,34 +2319,6 @@
     "price_note": "가격은 대략적 시세이며 매장별 상이"
   },
   {
-    "id": "kirkland-london-dry-gin",
-    "name_ko": "커클랜드 시그니처 런던 드라이 진",
-    "name_en": "Kirkland Signature London Dry Gin",
-    "category": "gin",
-    "subcategory": "london_dry",
-    "country": "영국",
-    "region": "",
-    "abv": 44,
-    "avg_price_krw": 12000,
-    "price_tier": "budget",
-    "flavor_notes": [
-      "주니퍼",
-      "시트러스",
-      "스파이시"
-    ],
-    "peat_level": 0,
-    "sweetness": 1,
-    "beginner_friendly": true,
-    "image_url": null,
-    "description_ko": "코스트코에서 대용량으로 파는 가성비 좋은 진토닉용 런던 드라이 진.",
-    "recommended_serve": [
-      "cocktail",
-      "highball"
-    ],
-    "open_shelf_life_months": 36,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
     "id": "tanqueray-no-ten",
     "name_ko": "탱커레이 넘버 텐",
     "name_en": "Tanqueray No. Ten",
@@ -2538,62 +2482,6 @@
     "recommended_serve": [
       "cocktail",
       "rocks"
-    ],
-    "open_shelf_life_months": 36,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
-    "id": "kirkland-american-vodka",
-    "name_ko": "커클랜드 시그니처 아메리칸 보드카",
-    "name_en": "Kirkland Signature American Vodka",
-    "category": "vodka",
-    "subcategory": "",
-    "country": "미국",
-    "region": "",
-    "abv": 40,
-    "avg_price_krw": 6600,
-    "price_tier": "budget",
-    "flavor_notes": [
-      "깔끔함",
-      "곡물",
-      "중성적"
-    ],
-    "peat_level": 0,
-    "sweetness": 1,
-    "beginner_friendly": true,
-    "image_url": null,
-    "description_ko": "코스트코 대용량으로 가장 저렴하게 즐기는 깔끔한 보드카.",
-    "recommended_serve": [
-      "cocktail",
-      "highball"
-    ],
-    "open_shelf_life_months": 36,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
-    "id": "kirkland-french-vodka",
-    "name_ko": "커클랜드 시그니처 프렌치 보드카",
-    "name_en": "Kirkland Signature French Vodka",
-    "category": "vodka",
-    "subcategory": "",
-    "country": "프랑스",
-    "region": "",
-    "abv": 40,
-    "avg_price_krw": 10400,
-    "price_tier": "budget",
-    "flavor_notes": [
-      "부드러움",
-      "곡물",
-      "깔끔함"
-    ],
-    "peat_level": 0,
-    "sweetness": 1,
-    "beginner_friendly": true,
-    "image_url": null,
-    "description_ko": "프랑스산 밀로 만들어 부드러운 목넘김을 내는 코스트코 대용량 보드카.",
-    "recommended_serve": [
-      "cocktail",
-      "neat"
     ],
     "open_shelf_life_months": 36,
     "price_note": "가격은 대략적 시세이며 매장별 상이"
@@ -2823,34 +2711,6 @@
     "price_note": "가격은 대략적 시세이며 매장별 상이"
   },
   {
-    "id": "kirkland-cognac-xo",
-    "name_ko": "커클랜드 시그니처 꼬냑 XO",
-    "name_en": "Kirkland Signature Cognac XO",
-    "category": "brandy",
-    "subcategory": "cognac",
-    "country": "프랑스",
-    "region": "코냑",
-    "abv": 40,
-    "avg_price_krw": 149000,
-    "price_tier": "luxury",
-    "flavor_notes": [
-      "건과일",
-      "오크",
-      "스파이스"
-    ],
-    "peat_level": 0,
-    "sweetness": 2,
-    "beginner_friendly": false,
-    "image_url": null,
-    "description_ko": "프렌치 오크통에서 오래 숙성해 진한 오크향과 말린 과일 풍미가 나는 코스트코 코냑.",
-    "recommended_serve": [
-      "neat",
-      "rocks"
-    ],
-    "open_shelf_life_months": 60,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
     "id": "malibu-coconut",
     "name_ko": "말리부 코코넛",
     "name_en": "Malibu Coconut",
@@ -2876,34 +2736,6 @@
       "cocktail"
     ],
     "open_shelf_life_months": 24,
-    "price_note": "가격은 대략적 시세이며 매장별 상이"
-  },
-  {
-    "id": "kirkland-irish-cream",
-    "name_ko": "커클랜드 시그니처 아이리시 크림",
-    "name_en": "Kirkland Signature Irish Cream",
-    "category": "liqueur",
-    "subcategory": "cream",
-    "country": "아일랜드",
-    "region": "",
-    "abv": 17,
-    "avg_price_krw": 16000,
-    "price_tier": "budget",
-    "flavor_notes": [
-      "크림",
-      "초콜릿",
-      "바닐라"
-    ],
-    "peat_level": 0,
-    "sweetness": 5,
-    "beginner_friendly": true,
-    "image_url": null,
-    "description_ko": "부드럽고 달콤해 커피나 얼음과 함께 마시기 좋은 대용량 크림 리큐르.",
-    "recommended_serve": [
-      "rocks",
-      "neat"
-    ],
-    "open_shelf_life_months": 6,
     "price_note": "가격은 대략적 시세이며 매장별 상이"
   },
   {
