@@ -6,7 +6,7 @@ import type { Wine } from '../../types'
 import { generate } from './providers'
 import { extractJson } from './json'
 import { loadAiKey } from './keyStore'
-import { matchLabel, LABEL_SYSTEM, LABEL_USER_TEXT, type LabelAiResult } from './label'
+import { matchLabel, parseLabelItems, LABEL_SYSTEM, LABEL_USER_TEXT, LABEL_MAX_TOKENS } from './label'
 import { matchShelf, SHELF_SYSTEM, SHELF_USER_TEXT, SHELF_MAX_TOKENS, type ShelfAiResult } from './shelf'
 import {
   MENU_SYSTEM,
@@ -92,7 +92,8 @@ export async function testAiKey(key: AiKey): Promise<void> {
   })
 }
 
-export async function scanLabel(file: Blob): Promise<ScanResult> {
+// 라벨 스캔 — 병이 여러 개 찍혀도 병마다 결과를 돌려준다(못 읽었으면 빈 배열).
+export async function scanLabel(file: Blob): Promise<ScanResult[]> {
   const key = requireKey()
   return guarded(FALLBACK.label, async () => {
     const base64 = await toBase64(file)
@@ -100,10 +101,12 @@ export async function scanLabel(file: Blob): Promise<ScanResult> {
       system: LABEL_SYSTEM,
       text: LABEL_USER_TEXT,
       image: { base64, mediaType: 'image/jpeg' },
+      maxTokens: LABEL_MAX_TOKENS,
     })
-    const result = extractJson<LabelAiResult>(text)
+    const items = parseLabelItems(extractJson(text))
+    if (items.length === 0) return []
     const [wines, spirits] = await Promise.all([data.listWines(), data.listSpirits()])
-    return matchLabel(result, wines, spirits)
+    return items.map((item) => matchLabel(item, wines, spirits))
   })
 }
 
