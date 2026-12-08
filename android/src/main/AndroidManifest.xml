@@ -56,6 +56,9 @@
                 android:value="https://barmate-chi.vercel.app/" />
         </activity>
 
+        <!-- 크롬이 TWA를 앞으로 다시 불러올 때 쓰는 PendingIntent 대상 -->
+        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
+
         <activity
             android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
             android:configChanges="orientation|screenSize" />
