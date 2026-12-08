@@ -1,4 +1,4 @@
-import { matchByName, type Named } from './menu'
+import { matchByName, normalizeName, type Named } from './menu'
 import type { ScanResult } from './types'
 
 // 라벨 스캔: 사진 속 병마다 라벨을 읽는다. 병이 여러 개 찍혀도 각각 돌려준다.
@@ -30,28 +30,40 @@ const text = (v: unknown): string | null => {
 }
 
 // "Frontera Cabernet Sauvignon 2022"처럼 연도가 붙으면 DB 이름과 단어 단위로 안 맞는다.
+// 와인에만 쓴다 — 증류주는 "Don Julio 1942"처럼 숫자가 제품명이다.
 const dropVintage = (name: string | null): string | null => {
   if (name === null) return null
   const t = name.replace(/(^|\s)(19|20)\d{2}(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim()
   return t === '' ? null : t
 }
 
+// 모델이 예전 한 병짜리 형식({name_en, ...})으로 답해도 한 병으로 받는다.
+function entries(raw: unknown): unknown[] {
+  if (typeof raw !== 'object' || raw === null) return []
+  const r = raw as Record<string, unknown>
+  if (Array.isArray(r.items)) return r.items
+  return typeof r.name_en === 'string' || typeof r.name_ko === 'string' ? [r] : []
+}
+
 export function parseLabelItems(raw: unknown): LabelItem[] {
-  const list = (raw as { items?: unknown } | null)?.items
-  if (!Array.isArray(list)) return []
   const out: LabelItem[] = []
-  const seen = new Set<string>()
-  for (const entry of list) {
+  const seenEn = new Set<string>()
+  const seenKo = new Set<string>()
+  for (const entry of entries(raw)) {
     if (out.length >= LABEL_LIMIT) break
     if (typeof entry !== 'object' || entry === null) continue
     const r = entry as Record<string, unknown>
-    const name_en = dropVintage(text(r.name_en))
-    const name_ko = dropVintage(text(r.name_ko))
+    const kind = r.kind === 'spirit' || r.kind === 'wine' ? r.kind : null
+    const clean = (v: unknown) => (kind === 'wine' ? dropVintage(text(v)) : text(v))
+    const name_en = clean(r.name_en)
+    const name_ko = clean(r.name_ko)
     if (!name_en && !name_ko) continue
-    const key = `${name_en ?? ''}|${name_ko ?? ''}`.toLowerCase()
-    if (seen.has(key)) continue
-    seen.add(key)
-    const kind = r.kind === 'spirit' ? 'spirit' : 'wine'
+    // 같은 병을 한 번은 한글 이름까지, 한 번은 영문만 읽어도 1번만
+    const en = name_en && normalizeName(name_en)
+    const ko = name_ko && normalizeName(name_ko)
+    if ((en && seenEn.has(en)) || (ko && seenKo.has(ko))) continue
+    if (en) seenEn.add(en)
+    if (ko) seenKo.add(ko)
     out.push({
       found: true,
       kind,
@@ -68,14 +80,16 @@ export function parseLabelItems(raw: unknown): LabelItem[] {
 
 // 메뉴판·매대 스캔과 같은 이름 매칭(영문·한글, 단어 단위, 종류 이름만으로는 안 붙임).
 // 브랜드만 읽혀 여러 제품에 똑같이 맞으면 고르지 않는다 — 엉뚱한 술 상세로 보내지 않기 위해.
-// AI가 종류를 잘못 볼 수 있어(포트 와인을 증류주로 등) 읽은 종류에서 못 찾으면 다른 쪽도 본다.
+// AI가 종류를 잘못 볼 수 있어(포트 와인을 증류주로 등) 읽은 종류에서 못 찾으면 다른 쪽은 이름이 똑같을 때만 붙인다.
 export function matchLabel(item: LabelItem, wines: readonly Named[], spirits: readonly Named[]): ScanResult {
   const names = [item.name_en, item.name_ko]
-  const find = (kind: 'wine' | 'spirit') =>
-    matchByName(names, kind === 'wine' ? wines : spirits, { rejectTies: true })?.id ?? null
-  const first = item.kind === 'spirit' ? 'spirit' : 'wine'
-  const firstId = find(first)
-  const secondId = firstId ? null : find(first === 'wine' ? 'spirit' : 'wine')
+  const mine = names.filter((n): n is string => !!n).map(normalizeName)
+  const rowsOf = (kind: 'wine' | 'spirit') => (kind === 'wine' ? wines : spirits)
+  const exact = (kind: 'wine' | 'spirit') =>
+    rowsOf(kind).find((r) => [r.name_en, r.name_ko].some((n) => mine.includes(normalizeName(n))))?.id ?? null
+  const first = item.kind ?? 'wine'
+  const firstId = matchByName(names, rowsOf(first), { rejectTies: true })?.id ?? null
+  const secondId = firstId ? null : exact(first === 'wine' ? 'spirit' : 'wine')
   const id = (kind: 'wine' | 'spirit') => (kind === first ? firstId : secondId)
   return { ...item, matched_wine_id: id('wine'), matched_spirit_id: id('spirit') }
 }

@@ -34,10 +34,28 @@ describe('parseLabelItems', () => {
     expect(items.map((i) => i.name_en)).toEqual(['Frontera Cabernet Sauvignon', 'Old Parr 12 Year Old'])
     expect(items[1]).toMatchObject({ kind: 'spirit', category: 'whisky', grape: null, confidence: 'low' })
   })
+  it('증류주 이름의 숫자는 연도로 보지 않는다', () => {
+    const [item] = parseLabelItems({ items: [{ kind: 'spirit', name_en: 'Don Julio 1942' }] })
+    expect(item.name_en).toBe('Don Julio 1942')
+  })
+  it('한글 이름이 있든 없든 같은 병은 1번만', () => {
+    const items = parseLabelItems({
+      items: [
+        { kind: 'spirit', name_en: 'Old Parr 12 Year Old', name_ko: '올드파 12년' },
+        { kind: 'spirit', name_en: 'old parr 12 year old', name_ko: null },
+      ],
+    })
+    expect(items).toHaveLength(1)
+  })
+  it('예전 한 병짜리 형식도 한 병으로 받고, 종류를 모르면 null', () => {
+    const items = parseLabelItems({ found: true, name_en: 'Frontera Cabernet Sauvignon', kind: 'beer', grape: 'x' })
+    expect(items).toHaveLength(1)
+    expect(items[0]).toMatchObject({ kind: null, grape: null, category: null })
+  })
   it('이름 없는 병·깨진 항목은 버리고, 최대 개수까지만', () => {
     expect(parseLabelItems({ items: [null, 3, { kind: 'wine', name_en: '  ' }] })).toEqual([])
     expect(parseLabelItems(null)).toEqual([])
-    expect(parseLabelItems({ found: true, name_en: 'X' })).toEqual([])
+    expect(parseLabelItems({ found: false })).toEqual([])
     const many = Array.from({ length: 12 }, (_, i) => ({ kind: 'wine', name_en: `Wine ${i}` }))
     expect(parseLabelItems({ items: many })).toHaveLength(LABEL_LIMIT)
   })
@@ -70,9 +88,12 @@ describe('matchLabel', () => {
       matchLabel({ ...base, name_en: 'Kirkland Signature Marlborough Sauvignon Blanc' }, wines, spirits).matched_wine_id,
     ).toBeNull()
   })
-  it('읽은 종류에 없으면 다른 종류에서 찾는다', () => {
-    expect(matchLabel({ ...base, kind: 'spirit' }, wines, spirits)).toMatchObject({
-      matched_wine_id: 'frontera-cabernet-sauvignon',
+  it('읽은 종류에 없으면 다른 종류는 이름이 똑같을 때만 붙인다', () => {
+    expect(matchLabel({ ...base, kind: 'spirit', name_en: 'Frontera Cabernet Sauvignon' }, wines, spirits))
+      .toMatchObject({ matched_wine_id: 'frontera-cabernet-sauvignon', matched_spirit_id: null })
+    // 부분일치로는 다른 종류에 붙이지 않는다 ("Suntory Kakubin Port"는 가쿠빈이 아니다)
+    expect(matchLabel({ ...base, kind: 'wine', name_en: 'Suntory Kakubin Port' }, wines, spirits)).toMatchObject({
+      matched_wine_id: null,
       matched_spirit_id: null,
     })
   })
