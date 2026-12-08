@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BarMate</string>
+    <!-- 웹의 /.well-known/assetlinks.json 과 짝. 둘이 맞아야 주소창 없이 전체 화면으로 뜬다 -->
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://barmate-chi.vercel.app\"}}]</string>
+    <!-- index.html 의 theme-color 와 같은 값 -->
+    <color name="theme_light">#6b1f2e</color>
+    <color name="theme_dark">#14100d</color>
+    <color name="icon_bg">#400c1d</color>
+</resources>
