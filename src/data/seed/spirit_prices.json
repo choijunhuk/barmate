@@ -1177,5 +1177,545 @@
     "recorded_at": "2026-07-04",
     "is_sale": false,
     "note": "대략적 시세"
+  },
+  {
+    "id": "spr-200",
+    "spirit_id": "old-parr-12",
+    "channel": "dailyshot",
+    "price_krw": 48000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-201",
+    "spirit_id": "ballantines-21",
+    "channel": "costco",
+    "price_krw": 186900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-202",
+    "spirit_id": "ballantines-masters",
+    "channel": "costco",
+    "price_krw": 48990,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-203",
+    "spirit_id": "royal-salute-21",
+    "channel": "costco",
+    "price_krw": 204900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-204",
+    "spirit_id": "royal-salute-21",
+    "channel": "dailyshot",
+    "price_krw": 189000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-205",
+    "spirit_id": "glenfiddich-15",
+    "channel": "costco",
+    "price_krw": 98900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-206",
+    "spirit_id": "macallan-12-double-cask",
+    "channel": "costco",
+    "price_krw": 96900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-207",
+    "spirit_id": "glenlivet-15",
+    "channel": "costco",
+    "price_krw": 93900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-208",
+    "spirit_id": "aberlour-12",
+    "channel": "costco",
+    "price_krw": 78900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-209",
+    "spirit_id": "royal-brackla-12",
+    "channel": "costco",
+    "price_krw": 82900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-210",
+    "spirit_id": "balvenie-14-caribbean-cask",
+    "channel": "costco",
+    "price_krw": 134900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-211",
+    "spirit_id": "lagavulin-16",
+    "channel": "costco",
+    "price_krw": 137900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-212",
+    "spirit_id": "dewars-12",
+    "channel": "costco",
+    "price_krw": 34300,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1L 환산)"
+  },
+  {
+    "id": "spr-213",
+    "spirit_id": "jameson",
+    "channel": "costco",
+    "price_krw": 26690,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-214",
+    "spirit_id": "johnnie-walker-blue",
+    "channel": "costco",
+    "price_krw": 241600,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(750ml 환산)"
+  },
+  {
+    "id": "spr-215",
+    "spirit_id": "angels-envy",
+    "channel": "costco",
+    "price_krw": 55900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(750ml 환산)"
+  },
+  {
+    "id": "spr-216",
+    "spirit_id": "russells-reserve-single-barrel",
+    "channel": "costco",
+    "price_krw": 74600,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(750ml 환산)"
+  },
+  {
+    "id": "spr-217",
+    "spirit_id": "kirkland-signature-blended-scotch",
+    "channel": "costco",
+    "price_krw": 14400,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-218",
+    "spirit_id": "kirkland-signature-12-blended-scotch",
+    "channel": "costco",
+    "price_krw": 40000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-219",
+    "spirit_id": "kirkland-signature-canadian",
+    "channel": "costco",
+    "price_krw": 16000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-220",
+    "spirit_id": "kirkland-signature-irish",
+    "channel": "costco",
+    "price_krw": 21200,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-221",
+    "spirit_id": "chivas-regal-18",
+    "channel": "dailyshot",
+    "price_krw": 103000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-222",
+    "spirit_id": "suntory-toki",
+    "channel": "dailyshot",
+    "price_krw": 45000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-223",
+    "spirit_id": "bowmore-12",
+    "channel": "dailyshot",
+    "price_krw": 65000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-224",
+    "spirit_id": "highland-park-12",
+    "channel": "dailyshot",
+    "price_krw": 70000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-225",
+    "spirit_id": "redbreast-12",
+    "channel": "dailyshot",
+    "price_krw": 95000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-226",
+    "spirit_id": "bulleit-bourbon",
+    "channel": "dailyshot",
+    "price_krw": 42000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-227",
+    "spirit_id": "four-roses-yellow",
+    "channel": "dailyshot",
+    "price_krw": 35000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-228",
+    "spirit_id": "knob-creek-9",
+    "channel": "dailyshot",
+    "price_krw": 60000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-229",
+    "spirit_id": "singleton-12",
+    "channel": "dailyshot",
+    "price_krw": 55000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-230",
+    "spirit_id": "johnnie-walker-double-black",
+    "channel": "dailyshot",
+    "price_krw": 62000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-231",
+    "spirit_id": "jack-daniels-gentleman-jack",
+    "channel": "dailyshot",
+    "price_krw": 50000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-232",
+    "spirit_id": "tullamore-dew",
+    "channel": "dailyshot",
+    "price_krw": 32000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-233",
+    "spirit_id": "bushmills-original",
+    "channel": "dailyshot",
+    "price_krw": 33000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-234",
+    "spirit_id": "nikka-coffey-grain",
+    "channel": "dailyshot",
+    "price_krw": 95000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-300",
+    "spirit_id": "kirkland-london-dry-gin",
+    "channel": "costco",
+    "price_krw": 12000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-301",
+    "spirit_id": "tanqueray-no-ten",
+    "channel": "other",
+    "price_krw": 56800,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-302",
+    "spirit_id": "sipsmith-london-dry",
+    "channel": "dailyshot",
+    "price_krw": 49000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-303",
+    "spirit_id": "kraken-black-spiced",
+    "channel": "dailyshot",
+    "price_krw": 53000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-304",
+    "spirit_id": "havana-club-7",
+    "channel": "dailyshot",
+    "price_krw": 38000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-305",
+    "spirit_id": "don-papa-7",
+    "channel": "dailyshot",
+    "price_krw": 55000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-306",
+    "spirit_id": "appleton-estate-signature",
+    "channel": "dailyshot",
+    "price_krw": 36000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-307",
+    "spirit_id": "kirkland-american-vodka",
+    "channel": "costco",
+    "price_krw": 6600,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-308",
+    "spirit_id": "kirkland-french-vodka",
+    "channel": "costco",
+    "price_krw": 10400,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-309",
+    "spirit_id": "finlandia-vodka",
+    "channel": "dailyshot",
+    "price_krw": 22000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-310",
+    "spirit_id": "belvedere-vodka",
+    "channel": "dailyshot",
+    "price_krw": 65000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-311",
+    "spirit_id": "jose-cuervo-reposado",
+    "channel": "costco",
+    "price_krw": 30700,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1L 환산)"
+  },
+  {
+    "id": "spr-312",
+    "spirit_id": "espolon-blanco",
+    "channel": "dailyshot",
+    "price_krw": 42000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-313",
+    "spirit_id": "casamigos-blanco",
+    "channel": "dailyshot",
+    "price_krw": 98000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-314",
+    "spirit_id": "hennessy-vs",
+    "channel": "dailyshot",
+    "price_krw": 62000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-315",
+    "spirit_id": "hennessy-vsop",
+    "channel": "costco",
+    "price_krw": 87900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-316",
+    "spirit_id": "hennessy-vsop",
+    "channel": "dailyshot",
+    "price_krw": 78000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-317",
+    "spirit_id": "remy-martin-vsop",
+    "channel": "dailyshot",
+    "price_krw": 77000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-318",
+    "spirit_id": "remy-martin-vsop",
+    "channel": "cu",
+    "price_krw": 92900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-319",
+    "spirit_id": "kirkland-cognac-xo",
+    "channel": "costco",
+    "price_krw": 149000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(750ml 환산)"
+  },
+  {
+    "id": "spr-320",
+    "spirit_id": "malibu-coconut",
+    "channel": "costco",
+    "price_krw": 22400,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1L 환산)"
+  },
+  {
+    "id": "spr-321",
+    "spirit_id": "kirkland-irish-cream",
+    "channel": "costco",
+    "price_krw": 16000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(1.75L 환산)"
+  },
+  {
+    "id": "spr-322",
+    "spirit_id": "midori-melon",
+    "channel": "dailyshot",
+    "price_krw": 28000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-323",
+    "spirit_id": "grand-marnier-cordon-rouge",
+    "channel": "dailyshot",
+    "price_krw": 58000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-324",
+    "spirit_id": "martini-rosso",
+    "channel": "dailyshot",
+    "price_krw": 17000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
   }
 ]
