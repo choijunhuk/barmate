@@ -123,22 +123,23 @@ describe('AI 공개 API', () => {
     )
   })
 
-  it('scanLabel: AI 응답을 DB와 매칭', async () => {
+  it('scanLabel: 병마다 DB와 매칭하고, 못 읽었으면 빈 배열', async () => {
     saveAiKey({ provider: 'claude', apiKey: 'k' }, true)
     vi.mocked(generate).mockResolvedValue(
       JSON.stringify({
-        found: true,
-        kind: 'wine',
-        name_en: 'Frontera Cabernet Sauvignon',
-        name_ko: null,
-        grape: null,
-        category: null,
-        country: null,
-        confidence: 'high',
+        items: [
+          { kind: 'wine', name_en: 'Frontera Cabernet Sauvignon 2022', confidence: 'high' },
+          { kind: 'spirit', name_en: 'Old Parr 12 Year Old', category: 'whisky', confidence: 'medium' },
+        ],
       }),
     )
     const r = await scanLabel(photo())
-    expect(r.matched_wine_id).toBe('frontera-cabernet-sauvignon')
+    expect(r.map((x) => [x.matched_wine_id, x.matched_spirit_id])).toEqual([
+      ['frontera-cabernet-sauvignon', null],
+      [null, null],
+    ])
+    vi.mocked(generate).mockResolvedValue('{"items": []}')
+    expect(await scanLabel(photo())).toEqual([])
   })
 
   it('aiErrorView: 키 오류면 설정 링크', () => {
