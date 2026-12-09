@@ -223,3 +223,19 @@ describe('rankAisle', () => {
     expect(rows[0].compare?.verdict).toBe('pricier')
   })
 })
+
+describe('병 용량이 정해진 상품 (소주 360ml)', () => {
+  const sojuDb: AisleDb = {
+    ...db,
+    spirits: [
+      ...db.spirits,
+      { id: 'chamisul-fresh', name_ko: '참이슬 후레쉬', name_en: 'Chamisul Fresh', sweetness: 2, category: 'soju_premium', volume_ml: 360 },
+    ],
+  }
+  const sojuPrices = new Map([[productKey('spirit', 'chamisul-fresh'), [rec('emart', 1350)]]])
+
+  it('시세를 그 병 용량 기준으로 비교한다 — 700ml로 환산하지 않는다', () => {
+    const { rows } = rankAisle([item('Chamisul Fresh', 1500, { volume_ml: 360 })], ctx({ db: sojuDb, prices: sojuPrices }))
+    expect(rows[0].compare).toMatchObject({ refMl: 360, refPrice: 1500, converted: false, verdict: 'pricier' })
+  })
+})

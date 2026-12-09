@@ -103,6 +103,12 @@ const sBy = {}
 for (const s of spirits) sBy[s.category] = (sBy[s.category] ?? 0) + 1
 assert2(sBy.whisky >= 25, `whisky ${sBy.whisky} < 25`)
 const spiritIds = new Set(spirits.map((s) => s.id))
+for (const s of spirits) {
+  // 병 용량·일 단위 기한은 선택 필드 — 있으면 상식적인 범위여야 한다
+  if (s.volume_ml !== undefined) assert2(Number.isInteger(s.volume_ml) && s.volume_ml >= 100 && s.volume_ml <= 3000, `${s.id} volume_ml ${s.volume_ml}`)
+  if (s.open_shelf_life_days !== undefined)
+    assert2(Number.isInteger(s.open_shelf_life_days) && s.open_shelf_life_days >= 1 && s.open_shelf_life_days <= 60, `${s.id} open_shelf_life_days ${s.open_shelf_life_days}`)
+}
 assert2(spiritIds.size === spirits.length, 'spirit id 중복')
 for (const p of spiritPrices) assert2(spiritIds.has(p.spirit_id), `spirit_price → 없는 ${p.spirit_id}`)
 for (const iv of spiritInv) {

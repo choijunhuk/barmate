@@ -9,7 +9,7 @@ import { formatKrw } from '../../components/ui/WineCard'
 import { compressImage } from '../../lib/cellar'
 import { computeMenuTaste } from '../../lib/menuPick'
 import { aisleMatch, productKey, rankAisle, type AisleDb, type AisleRow } from '../../lib/aisle/pick'
-import { REF_ML, ageLabel, placeLabel, verdictText, type PricePoint } from '../../lib/aisle/compare'
+import { ageLabel, placeLabel, verdictText, type PricePoint } from '../../lib/aisle/compare'
 import {
   clearSeenPrices,
   loadSeenPrices,
@@ -137,7 +137,7 @@ function PickCard({ row, now }: { row: AisleRow; now: Date }) {
           <span aria-hidden="true">💰</span> {row.valueReason}{' '}
           {compare.converted && match && isProduct(match.kind) && (
             <span className="nums text-xs font-normal text-muted">
-              ({REF_ML[match.kind]}ml 환산 {formatKrw(compare.refPrice)})
+              ({compare.refMl}ml 환산 {formatKrw(compare.refPrice)})
             </span>
           )}
         </p>
@@ -185,7 +185,7 @@ function RowDetails({ row, now }: { row: AisleRow; now: Date }) {
     <div className="px-3 pb-3 text-xs">
       {compare.converted && isProduct(match.kind) && (
         <p className="text-muted">
-          {REF_ML[match.kind]}ml로 환산한 {formatKrw(compare.refPrice)}으로 비교해요
+          {compare.refMl}ml로 환산한 {formatKrw(compare.refPrice)}으로 비교해요
         </p>
       )}
       {!compare.volumeKnown && <p className="text-muted">용량이 다르면 비교가 맞지 않을 수 있어요</p>}

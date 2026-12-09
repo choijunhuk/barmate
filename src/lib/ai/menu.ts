@@ -32,11 +32,11 @@ export interface MenuDb {
 }
 
 export const MENU_SYSTEM = `너는 바 메뉴판 판독기다. 사진에 적힌 술 메뉴를 모두 찾아 JSON만 출력한다.
-형식: {"items": [{"name": string, "name_ko": string|null, "kind": "cocktail"|"wine"|"spirit"|"beer"|"non_alcoholic"|"other", "base": "whisky"|"gin"|"rum"|"vodka"|"tequila"|"liqueur"|"brandy"|"soju_premium"|"other"|null, "sweetness": 1-5|null, "strength": "light"|"medium"|"strong"|null, "price_krw": number|null, "desc": string|null}]}
+형식: {"items": [{"name": string, "name_ko": string|null, "kind": "cocktail"|"wine"|"spirit"|"beer"|"non_alcoholic"|"other", "base": "whisky"|"gin"|"rum"|"vodka"|"tequila"|"liqueur"|"brandy"|"soju_premium"|"traditional"|"other"|null, "sweetness": 1-5|null, "strength": "light"|"medium"|"strong"|null, "price_krw": number|null, "desc": string|null}]}
 - 술 항목만. 음식·안주·디저트는 제외
 - name은 메뉴판에 적힌 그대로. 한글 표기가 따로 있으면 name_ko, 없으면 null
 - sweetness(단맛 1–5)와 strength(도수감)는 설명이나 잘 알려진 레시피로 추정하고, 모르면 null
-- base는 칵테일·스피릿의 베이스 술 종류. 위 목록에 없거나 모르면 null
+- base는 칵테일·스피릿의 베이스 술 종류. 소주는 "soju_premium", 막걸리·약주·청주·복분자주 같은 전통주는 "traditional"(kind는 "spirit"). 위 목록에 없거나 모르면 null
 - price_krw는 원 단위 정수. 가격이 천 원 단위로 보이면(예: 18) ×1000, 애매하면 null
 - desc는 메뉴판에 적힌 짧은 설명. 없으면 null
 - 최대 40개
@@ -52,7 +52,7 @@ export const MENU_TOTAL_LIMIT = 80
 
 const TEXT_MAX = 60
 const KINDS: readonly MenuKind[] = ['cocktail', 'wine', 'spirit', 'beer', 'non_alcoholic', 'other']
-const BASES: readonly SpiritCategory[] = ['whisky', 'gin', 'rum', 'vodka', 'tequila', 'liqueur', 'brandy', 'soju_premium', 'other']
+const BASES: readonly SpiritCategory[] = ['whisky', 'gin', 'rum', 'vodka', 'tequila', 'liqueur', 'brandy', 'soju_premium', 'traditional', 'other']
 const STRENGTHS: readonly MenuStrength[] = ['light', 'medium', 'strong']
 const MIN_MATCH_LEN = 3
 

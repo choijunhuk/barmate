@@ -79,7 +79,11 @@ export default function SpiritDetailPage() {
         <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
         <p className="text-sm text-faint">{spirit.name_en}</p>
         <p className="mt-1 text-xs text-muted">
-          {spirit.country} {spirit.region} · {spirit.abv}% · 오픈 후 {spirit.open_shelf_life_months}개월 이내 권장
+          {spirit.country} {spirit.region} · {spirit.abv}%{spirit.volume_ml && ` · ${spirit.volume_ml}ml`} · 오픈 후{' '}
+          {spirit.open_shelf_life_days
+            ? `${spirit.open_shelf_life_days}일`
+            : `${spirit.open_shelf_life_months}개월`}{' '}
+          이내 권장
         </p>
         <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>
 

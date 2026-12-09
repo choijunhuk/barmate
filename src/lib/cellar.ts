@@ -43,11 +43,16 @@ export function learnTasteFromCellar(
 }
 
 // 오픈 타이머: 남은 일수 (0 = 오늘까지, 음수 = 지남). opened_at 없으면 null
-export function openDaysLeft(entry: CellarEntry, wine: Wine | null, today: Date): number | null {
-  if (!entry.opened_at || !wine) return null
+// 와인, 또는 막걸리처럼 일 단위 기한이 있는 스피릿
+export function openDaysLeft(
+  entry: CellarEntry,
+  item: { open_shelf_life_days?: number } | null,
+  today: Date,
+): number | null {
+  if (!entry.opened_at || item?.open_shelf_life_days == null) return null
   const opened = new Date(entry.opened_at + 'T00:00:00')
   const deadline = new Date(opened)
-  deadline.setDate(deadline.getDate() + wine.open_shelf_life_days)
+  deadline.setDate(deadline.getDate() + item.open_shelf_life_days)
   const t = new Date(today.getFullYear(), today.getMonth(), today.getDate())
   return Math.round((deadline.getTime() - t.getTime()) / 86400000)
 }

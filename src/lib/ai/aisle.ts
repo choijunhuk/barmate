@@ -17,7 +17,7 @@ export const AISLE_SYSTEM = `너는 주류 매장 진열대 판독기다. 사진
 형식: {"items": [{"name": string, "name_ko": string|null, "kind": "wine"|"spirit"|"beer"|"other", "price_krw": number|null, "volume_ml": number|null}]}
 - 술 상품만. 안주·음료수·잔은 제외
 - name은 라벨이나 가격표에 적힌 제품명 그대로. 한글 표기가 따로 보이면 name_ko, 없으면 null
-- kind: 와인(스파클링·샴페인 포함)은 "wine", 위스키·진·럼·보드카·데킬라·브랜디·리큐르·소주 같은 증류주는 "spirit"
+- kind: 와인(스파클링·샴페인 포함)은 "wine", 위스키·진·럼·보드카·데킬라·브랜디·리큐르·소주 같은 증류주와 막걸리·약주·청주·복분자주 같은 전통주는 "spirit"
 - price_krw는 그 상품 바로 아래나 옆 가격표의 판매가(원 단위 정수). 할인가와 정가가 같이 있으면 할인가. 어느 상품의 가격표인지 확실하지 않으면 null. 100ml당 같은 단위가격은 쓰지 않는다
 - volume_ml은 라벨·가격표에 적힌 용량(1L는 1000). 안 보이면 null
 - 같은 상품이 여러 병 보여도 1번만

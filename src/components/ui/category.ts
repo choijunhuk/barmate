@@ -18,6 +18,7 @@ export const SPIRIT_CAT_COLOR: Record<SpiritCategory, string> = {
   liqueur: '#b8434f',
   brandy: '#8a4436',
   soju_premium: '#6b8f7a',
+  traditional: '#a08a5c',
   other: '#7d7060',
 }
 

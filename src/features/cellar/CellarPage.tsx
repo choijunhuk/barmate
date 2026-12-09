@@ -180,9 +180,10 @@ function CellarList() {
                 : cocktail
                   ? '칵테일'
                   : null
-            // 오픈 타이머: 와인은 일 단위, 스피릿은 월 단위 (E4 게이트)
-            const dday = openDaysLeft(e, wine, new Date())
-            const monthsLeft = spirit ? spiritMonthsLeft(e.opened_at, spirit, new Date()) : null
+            // 오픈 타이머: 와인과 막걸리 같은 일 단위 스피릿은 D-day, 나머지 스피릿은 월 단위 (E4 게이트)
+            const dday = openDaysLeft(e, wine ?? spirit, new Date())
+            const monthsLeft =
+              spirit && spirit.open_shelf_life_days == null ? spiritMonthsLeft(e.opened_at, spirit, new Date()) : null
             return (
               <div key={e.id} className="rounded-2xl bg-surface p-4 shadow-sm">
                 <div className="flex items-start gap-3">

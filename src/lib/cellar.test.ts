@@ -72,6 +72,12 @@ describe('openDaysLeft', () => {
   it('오픈 안 함 → null', () => {
     expect(openDaysLeft(entry({ id: 'e' }), w, new Date())).toBeNull()
   })
+  it('일 단위 기한이 있는 스피릿(막걸리)도 D-day', () => {
+    expect(openDaysLeft(entry({ id: 'e', opened_at: '2026-07-15' }), { open_shelf_life_days: 3 }, new Date(2026, 6, 15))).toBe(3)
+  })
+  it('일 단위 기한이 없는 스피릿 → null (월 단위 타이머가 맡는다)', () => {
+    expect(openDaysLeft(entry({ id: 'e', opened_at: '2026-07-15' }), {}, new Date(2026, 6, 15))).toBeNull()
+  })
 })
 
 describe('cellarStats', () => {

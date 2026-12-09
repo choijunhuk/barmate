@@ -154,7 +154,8 @@ export type SpiritCategory =
   | 'tequila'
   | 'liqueur'
   | 'brandy'
-  | 'soju_premium'
+  | 'soju_premium' // 라벨은 '소주' — 희석식·증류식 모두(subcategory로 구분)
+  | 'traditional' // 전통주: 막걸리·약주·청주·과실주·전통 리큐르
   | 'other'
 export type IngredientType =
   | 'spirit'
@@ -190,7 +191,9 @@ export interface Spirit {
   description_ko: string
   recommended_serve: ServeStyle[]
   open_shelf_life_months: number // 와인(days)과 달리 월 단위
+  open_shelf_life_days?: number // 막걸리·약주처럼 몇 주 안에 상하는 술은 일 단위(있으면 월 대신 이것)
   price_note: string
+  volume_ml?: number // 시세가 가리키는 병 용량. 없으면 표준 700ml (소주 360ml, 막걸리 750ml 등)
 }
 
 export interface Ingredient {
