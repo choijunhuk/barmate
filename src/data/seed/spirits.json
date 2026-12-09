@@ -2821,5 +2821,994 @@
     ],
     "open_shelf_life_months": 2,
     "price_note": "가격은 대략적 시세이며 매장별 상이"
+  },
+  {
+    "id": "chamisul-fresh",
+    "name_ko": "참이슬 후레쉬",
+    "name_en": "Chamisul Fresh",
+    "category": "soju_premium",
+    "subcategory": "희석식",
+    "country": "한국",
+    "region": "서울(하이트진로)",
+    "abv": 15.7,
+    "avg_price_krw": 1900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "깔끔함",
+      "청량함",
+      "약간 쌉쌀함"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "국내 점유율 1위 희석식 소주로, 2026년 리뉴얼로 도수가 15.7도로 낮아졌다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "chamisul-original",
+    "name_ko": "참이슬 오리지널",
+    "name_en": "Chamisul Original",
+    "category": "soju_premium",
+    "subcategory": "희석식",
+    "country": "한국",
+    "region": "서울(하이트진로)",
+    "abv": 20.1,
+    "avg_price_krw": 1900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "진함",
+      "알싸함",
+      "깔끔함"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "대나무 숯 여과의 전통적인 맛을 유지한 20도대 희석식 소주다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "jinro-is-back",
+    "name_ko": "진로(진로이즈백)",
+    "name_en": "Jinro Is Back",
+    "category": "soju_premium",
+    "subcategory": "희석식",
+    "country": "한국",
+    "region": "서울(하이트진로)",
+    "abv": 15.7,
+    "avg_price_krw": 1900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "부드러움",
+      "은은한 단맛",
+      "깔끔함"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "옛 진로 병 디자인을 되살린 부드러운 희석식 소주로, 2026년 2월 15.7도로 조정됐다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "chum-churum",
+    "name_ko": "처음처럼",
+    "name_en": "Chum Churum",
+    "category": "soju_premium",
+    "subcategory": "희석식",
+    "country": "한국",
+    "region": "서울(롯데칠성)",
+    "abv": 15.7,
+    "avg_price_krw": 1900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "부드러움",
+      "순함",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "알칼리 환원수를 쓰는 롯데칠성의 희석식 소주로, 2026년 9월 15.7도로 낮아졌다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "saero",
+    "name_ko": "새로",
+    "name_en": "Saero",
+    "category": "soju_premium",
+    "subcategory": "희석식",
+    "country": "한국",
+    "region": "서울(롯데칠성)",
+    "abv": 15.7,
+    "avg_price_krw": 1900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "깔끔함",
+      "무당",
+      "가벼움"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "설탕 대신 감미료를 쓴 제로슈거 소주로, 2026년 초 도수가 15.7도로 내려갔다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "hwayo-17",
+    "name_ko": "화요 17",
+    "name_en": "Hwayo 17",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 17,
+    "avg_price_krw": 10500,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "부드러움",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "화요 라인 중 가장 도수가 낮은 17도 증류식 소주로 가볍게 마시기 좋다.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "hwayo-25",
+    "name_ko": "화요 25",
+    "name_en": "Hwayo 25",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 25,
+    "avg_price_krw": 13000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "깔끔함",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "쌀을 단식 증류해 만든 25도 증류식 소주로 화요 중 가장 널리 팔린다.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "hwayo-41",
+    "name_ko": "화요 41",
+    "name_en": "Hwayo 41",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 41,
+    "avg_price_krw": 25000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "쌀",
+      "진함",
+      "깊은 여운"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "오크가 아닌 옹기 숙성 쌀 증류주로, 도수가 높아 스트레이트나 온더록스로 마신다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "hwayo-xp",
+    "name_ko": "화요 XP",
+    "name_en": "Hwayo XP",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 41,
+    "avg_price_krw": 90000,
+    "price_tier": "premium",
+    "flavor_notes": [
+      "쌀",
+      "강렬함",
+      "묵직함"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "41도의 고도수 쌀 증류주로, 5년 이상 오크통 숙성한 화요 라인 최고급 제품이며 선물용으로도 나온다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 500
+  },
+  {
+    "id": "iltum-jinro-25",
+    "name_ko": "일품진로 25",
+    "name_en": "Iltum Jinro 25",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "서울(하이트진로)",
+    "abv": 25,
+    "avg_price_krw": 12000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "부드러움",
+      "은은한 향"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "쌀 증류 원액을 쓴 25도 프리미엄 소주로 하이트진로가 만든다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "andong-soju-22",
+    "name_ko": "안동소주 22도 (박재서 명인)",
+    "name_en": "Andong Soju 22",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경북 안동",
+    "abv": 22,
+    "avg_price_krw": 5500,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "곡물",
+      "깔끔함",
+      "은은한 향"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "안동 지역 전통 방식의 증류식 소주로, 22도 저도수 제품은 가격 부담이 적다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 360
+  },
+  {
+    "id": "andong-soju-45",
+    "name_ko": "안동소주 45도 (조옥화 명인)",
+    "name_en": "Andong Soju 45",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경북 안동",
+    "abv": 45,
+    "avg_price_krw": 28000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "곡물",
+      "묵직함",
+      "깊은 여운"
+    ],
+    "peat_level": 0,
+    "sweetness": 1,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "무형문화재 조옥화 명인의 45도 전통 안동소주로, 도수가 높아 한 모금씩 마신다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 400
+  },
+  {
+    "id": "ryeo-25",
+    "name_ko": "려 25",
+    "name_en": "Ryeo 25",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 25,
+    "avg_price_krw": 11800,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "고구마",
+      "부드러움",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "고구마로 빚은 25도 증류식 소주로, 고구마 향은 은은한 편이다.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "ryeo-40",
+    "name_ko": "려 40",
+    "name_en": "Ryeo 40",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 여주",
+    "abv": 40,
+    "avg_price_krw": 21900,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "고구마",
+      "진함",
+      "깊은 향"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "고구마 증류 원액을 40도로 맞춘 제품으로, 25도보다 향과 무게감이 뚜렷하다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "wonsoju-classic",
+    "name_ko": "원소주 클래식",
+    "name_en": "Wonsoju Classic",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "강원 원주",
+    "abv": 28,
+    "avg_price_krw": 22000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "쌀",
+      "깔끔함",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "원주에서 만든 쌀 증류식 소주로 375ml 28도 제품이며 원소주 온라인몰과 주류 전문점에서 구할 수 있다.",
+    "recommended_serve": [
+      "neat",
+      "rocks",
+      "highball"
+    ],
+    "open_shelf_life_months": 12,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "moonbae-25",
+    "name_ko": "문배주 25도",
+    "name_en": "Moonbae Ju 25",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "경기 김포",
+    "abv": 25,
+    "avg_price_krw": 13000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "수수",
+      "배 향",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "국가무형문화재 문배주로, 수수와 누룩을 쓰며 은은한 배 향이 특징이다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "jindo-hongju",
+    "name_ko": "진도홍주 루비콘",
+    "name_en": "Jindo Hongju Rubicon",
+    "category": "soju_premium",
+    "subcategory": "증류식",
+    "country": "한국",
+    "region": "전남 진도",
+    "abv": 40,
+    "avg_price_krw": 24000,
+    "price_tier": "mid",
+    "flavor_notes": [
+      "지초",
+      "진함",
+      "붉은 빛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "진도의 지초(지치) 뿌리로 붉은 색을 내는 40도 전통 증류주다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 24,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 700
+  },
+  {
+    "id": "jangsu-saeng-makgeolli",
+    "name_ko": "장수 생막걸리",
+    "name_en": "Jangsu Saeng Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "서울",
+    "abv": 6,
+    "avg_price_krw": 1800,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "새콤함",
+      "탄산"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "서울장수에서 만드는 대표적인 생막걸리로, 가볍고 새콤한 맛에 탄산감이 있다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 750,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "jipyeong-saengssal-makgeolli",
+    "name_ko": "지평 생쌀막걸리",
+    "name_en": "Jipyeong Saengssal Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "경기",
+    "abv": 5,
+    "avg_price_krw": 2300,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "단맛",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "경기 양평 지평주조의 쌀 막걸리로, 부드럽고 단맛이 은은해 입문용으로 무난하다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 750,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "kooksoondang-saeng-makgeolli",
+    "name_ko": "국순당 생막걸리",
+    "name_en": "Kooksoondang Saeng Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "강원",
+    "abv": 6,
+    "avg_price_krw": 1850,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "단맛",
+      "탄산"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "국순당의 생막걸리로, 단맛과 산미가 균형을 이루고 탄산이 있다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 750,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "neurinmaeul-makgeolli",
+    "name_ko": "느린마을 막걸리",
+    "name_en": "Neurinmaeul Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "경기",
+    "abv": 6,
+    "avg_price_krw": 3400,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "누룩",
+      "고소함",
+      "단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "배상면주가의 무감미료 생막걸리로, 누룩 향과 고소한 맛이 비교적 진한 편이다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 750,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "boksoondoga-son-makgeolli",
+    "name_ko": "복순도가 손막걸리",
+    "name_en": "Boksoondoga Son Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "울산",
+    "abv": 6.5,
+    "avg_price_krw": 12000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "새콤함",
+      "강한 탄산",
+      "크리미함"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "병을 열면 샴페인처럼 기포가 올라오는 탄산이 특징인 프리미엄 생막걸리다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 935,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "haechang-makgeolli-9",
+    "name_ko": "해창 막걸리 9도",
+    "name_en": "Haechang Makgeolli 9",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "전남",
+    "abv": 9,
+    "avg_price_krw": 10000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "진함",
+      "단맛",
+      "묵직함"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "해남 해창주조장의 찹쌀 생막걸리 9도로, 걸쭉하고 묵직한 질감이 특징이다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 900,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "idong-saeng-makgeolli",
+    "name_ko": "이동 생막걸리",
+    "name_en": "Idong Saeng Makgeolli",
+    "category": "traditional",
+    "subcategory": "생막걸리",
+    "country": "한국",
+    "region": "경기",
+    "abv": 6,
+    "avg_price_krw": 2000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "부드러움",
+      "단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "포천 이동지역에서 유래한 생막걸리로, 부드럽고 달큰한 편이다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 750,
+    "open_shelf_life_days": 3
+  },
+  {
+    "id": "baekseju",
+    "name_ko": "백세주",
+    "name_en": "Baekseju",
+    "category": "traditional",
+    "subcategory": "약주",
+    "country": "한국",
+    "region": "강원",
+    "abv": 13,
+    "avg_price_krw": 5000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "한약재",
+      "단맛",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "찹쌀에 인삼 등 한약재를 넣어 빚은 약주로, 순하고 달큰해 입문하기 좋다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375,
+    "open_shelf_life_days": 10
+  },
+  {
+    "id": "gyeongju-beobju",
+    "name_ko": "경주법주",
+    "name_en": "Gyeongju Beobju",
+    "category": "traditional",
+    "subcategory": "청주",
+    "country": "한국",
+    "region": "경북",
+    "abv": 13,
+    "avg_price_krw": 8000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "깔끔함",
+      "쌀",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "경주법주에서 만드는 대표적인 청주로, 맑고 깔끔한 맛이다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 700,
+    "open_shelf_life_days": 10
+  },
+  {
+    "id": "hwarang-cheongju",
+    "name_ko": "화랑",
+    "name_en": "Hwarang",
+    "category": "traditional",
+    "subcategory": "청주",
+    "country": "한국",
+    "region": "경북",
+    "abv": 13,
+    "avg_price_krw": 4700,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "쌀",
+      "순함",
+      "단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "경주법주의 청주 제품으로, 쌀 향이 은은하고 순한 편이다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375,
+    "open_shelf_life_days": 10
+  },
+  {
+    "id": "cheongha",
+    "name_ko": "청하",
+    "name_en": "Cheongha",
+    "category": "traditional",
+    "subcategory": "청주",
+    "country": "한국",
+    "region": "경북",
+    "abv": 13,
+    "avg_price_krw": 2800,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "과일향",
+      "깔끔함",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "과일 향이 은은한 청주로, 차게 마시면 깔끔하다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 300,
+    "open_shelf_life_days": 10
+  },
+  {
+    "id": "hansan-sogokju",
+    "name_ko": "한산소곡주",
+    "name_en": "Hansan Sogokju",
+    "category": "traditional",
+    "subcategory": "약주",
+    "country": "한국",
+    "region": "충남",
+    "abv": 18,
+    "avg_price_krw": 15000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "단맛",
+      "찹쌀",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "충남 한산의 전통 약주로, 찹쌀의 단맛이 진하고 잔이 술술 넘어가 '앉은뱅이술'로 불린다.",
+    "recommended_serve": [
+      "neat"
+    ],
+    "open_shelf_life_months": 1,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 700,
+    "open_shelf_life_days": 14
+  },
+  {
+    "id": "bohae-bokbunja-ju",
+    "name_ko": "보해 복분자주",
+    "name_en": "Bohae Bokbunja Ju",
+    "category": "traditional",
+    "subcategory": "과실주",
+    "country": "한국",
+    "region": "전남",
+    "abv": 15,
+    "avg_price_krw": 8600,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "복분자",
+      "새콤달콤",
+      "진한 과일향"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "전북·전남산 복분자로 빚은 달콤한 과실주로, 디저트 와인처럼 마신다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "maechwisun",
+    "name_ko": "매취순",
+    "name_en": "Maechwisun",
+    "category": "traditional",
+    "subcategory": "과실주",
+    "country": "한국",
+    "region": "전남",
+    "abv": 14,
+    "avg_price_krw": 4500,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "매실",
+      "새콤달콤",
+      "부드러움"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "보해양조의 매실 과실주로, 새콤달콤해 부담 없이 마시기 좋다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
+  },
+  {
+    "id": "sansachun",
+    "name_ko": "산사춘",
+    "name_en": "Sansachun",
+    "category": "traditional",
+    "subcategory": "과실주",
+    "country": "한국",
+    "region": "경기",
+    "abv": 13,
+    "avg_price_krw": 3900,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "산사",
+      "새콤함",
+      "단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 3,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "배상면주가의 산사 열매 약주로, 새콤하고 은은한 단맛이 난다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 300
+  },
+  {
+    "id": "maehwasu",
+    "name_ko": "매화수",
+    "name_en": "Maehwasu",
+    "category": "traditional",
+    "subcategory": "과실주",
+    "country": "한국",
+    "region": "서울",
+    "abv": 9,
+    "avg_price_krw": 2500,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "매실",
+      "달콤함",
+      "청량함"
+    ],
+    "peat_level": 0,
+    "sweetness": 4,
+    "beginner_friendly": true,
+    "image_url": null,
+    "description_ko": "매실 향이 도드라지는 달콤한 과실주로, 얼음이나 차게 마시기 좋다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 300
+  },
+  {
+    "id": "leegangju",
+    "name_ko": "이강주",
+    "name_en": "Leegangju",
+    "category": "traditional",
+    "subcategory": "리큐르",
+    "country": "한국",
+    "region": "전북",
+    "abv": 25,
+    "avg_price_krw": 13000,
+    "price_tier": "budget",
+    "flavor_notes": [
+      "배",
+      "생강",
+      "은은한 단맛"
+    ],
+    "peat_level": 0,
+    "sweetness": 2,
+    "beginner_friendly": false,
+    "image_url": null,
+    "description_ko": "전주 이강주는 배와 생강, 울금, 꿀을 넣어 만든 증류식 리큐르로 향이 부드럽다.",
+    "recommended_serve": [
+      "neat",
+      "rocks"
+    ],
+    "open_shelf_life_months": 6,
+    "price_note": "가격은 대략적 시세이며 매장별 상이",
+    "volume_ml": 375
   }
 ]
