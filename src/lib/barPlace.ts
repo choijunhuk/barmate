@@ -38,6 +38,8 @@ export function isBarPlace(value: unknown): value is BarPlace {
   )
 }
 
-export function kindForSpiritCategory(category: SpiritCategory): BarKind {
+// 전통주는 맞는 바 종류가 없다 — 막걸리를 칵테일 바로 보내지 않도록 null(링크를 숨긴다)
+export function kindForSpiritCategory(category: SpiritCategory): BarKind | null {
+  if (category === 'traditional') return null
   return category === 'whisky' || category === 'brandy' ? 'whisky' : 'cocktail'
 }

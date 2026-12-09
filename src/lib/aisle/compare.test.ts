@@ -152,6 +152,17 @@ describe('상품마다 다른 기준 병 용량', () => {
     })
   })
 
+  it('내가 본 가격도 상품 기준 용량으로 환산한다', () => {
+    const seen: SeenPrice[] = [
+      { kind: 'spirit', id: 'jw-red', channel: 'traders', price_krw: 3600, volume_ml: 1080, seen_at: '2026-12-01' },
+      { kind: 'spirit', id: 'jw-red', channel: 'lotte', price_krw: 1400, volume_ml: null, seen_at: '2026-12-02' },
+    ]
+    const c = compareShelfPrice(input({ price: 1500, volumeMl: 360, refMl: 360, records: soju, seen }))
+    expect(c.others.find((p) => p.channel === 'traders')).toMatchObject({ price: 1200, mine: true })
+    expect(c.others.find((p) => p.channel === 'lotte')).toMatchObject({ price: 1400, mine: true })
+    expect(c.cheapest?.channel).toBe('traders')
+  })
+
   it('refMl이 없으면 종류별 표준 용량(스피릿 700ml)', () => {
     expect(compareShelfPrice(input({ volumeMl: 700 }))).toMatchObject({ refMl: 700, converted: false })
   })

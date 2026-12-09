@@ -56,7 +56,7 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
           <h3 className="mt-1.5 truncate font-semibold">{spirit.name_ko}</h3>
           <p className="truncate text-xs text-faint">
             {spirit.name_en} · {spirit.abv}%
-            {spirit.volume_ml && ` · ${spirit.volume_ml}ml`}
+            {spirit.volume_ml != null && ` · ${spirit.volume_ml}ml`}
           </p>
         </div>
         <div className="shrink-0 text-right">

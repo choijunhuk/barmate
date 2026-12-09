@@ -19,6 +19,10 @@ describe('parseMenuItems', () => {
     const [i] = parseMenuItems({ items: [{ name: 'A', name_ko: ' ', kind: 'shot', base: 'sake', strength: 'xx' }] })
     expect(i).toEqual({ name: 'A', name_ko: null, kind: 'other', base: null, sweetness: null, strength: null, price_krw: null, desc: null })
   })
+  it('소주·전통주 base를 그대로 받는다', () => {
+    const r = parseMenuItems({ items: [{ name: '장수 생막걸리', kind: 'spirit', base: 'traditional' }, { name: '화요 25', kind: 'spirit', base: 'soju_premium' }] })
+    expect(r.map((i) => i.base)).toEqual(['traditional', 'soju_premium'])
+  })
   it('sweetness는 숫자를 반올림해 1–5만', () => {
     const s = (v: unknown) => parseMenuItems({ items: [{ name: 'A', sweetness: v }] })[0].sweetness
     expect(s(3.6)).toBe(4)
