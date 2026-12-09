@@ -882,5 +882,83 @@
     "spirit_category": "whisky",
     "match_score": 4,
     "reason_ko": "위스키의 쌉싸름함이 짭짤한 먹태와 잘 어울려요"
+  },
+  {
+    "id": "sp-069",
+    "food_name_ko": "삼겹살",
+    "food_category": "한식",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "soju_premium",
+    "match_score": 5,
+    "reason_ko": "깔끔한 소주가 삼겹살의 기름기를 씻어줘서 계속 손이 가요"
+  },
+  {
+    "id": "sp-070",
+    "food_name_ko": "모둠회",
+    "food_category": "일식",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "soju_premium",
+    "match_score": 4,
+    "reason_ko": "맑고 깨끗한 소주가 회의 담백한 단맛을 가리지 않아요"
+  },
+  {
+    "id": "sp-071",
+    "food_name_ko": "김치찌개",
+    "food_category": "한식",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "soju_premium",
+    "match_score": 4,
+    "reason_ko": "얼큰하고 짭짤한 찌개를 소주의 깔끔한 끝맛이 정리해줘요"
+  },
+  {
+    "id": "sp-072",
+    "food_name_ko": "해물파전",
+    "food_category": "한식",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "traditional",
+    "match_score": 5,
+    "reason_ko": "전통주의 새콤달콤함이 기름진 전을 개운하게 잡아줘요"
+  },
+  {
+    "id": "sp-073",
+    "food_name_ko": "보쌈",
+    "food_category": "한식",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "traditional",
+    "match_score": 4,
+    "reason_ko": "쌀로 빚은 술의 부드러운 단맛이 수육과 김치 맛을 함께 살려줘요"
+  },
+  {
+    "id": "sp-074",
+    "food_name_ko": "두부김치",
+    "food_category": "안주",
+    "match_level": "category",
+    "wine_type": null,
+    "wine_id": null,
+    "spirit_id": null,
+    "cocktail_id": null,
+    "spirit_category": "traditional",
+    "match_score": 4,
+    "reason_ko": "은은한 곡물 향이 고소한 두부와 새콤한 김치 사이를 이어줘요"
   }
 ]

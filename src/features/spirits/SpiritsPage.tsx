@@ -15,6 +15,8 @@ const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
   { label: '보드카', value: 'vodka' },
   { label: '데킬라', value: 'tequila' },
   { label: '리큐르', value: 'liqueur' },
+  { label: '소주', value: 'soju_premium' },
+  { label: '전통주', value: 'traditional' },
 ]
 
 export function SpiritCard({ spirit }: { spirit: Spirit }) {
@@ -54,6 +56,7 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
           <h3 className="mt-1.5 truncate font-semibold">{spirit.name_ko}</h3>
           <p className="truncate text-xs text-faint">
             {spirit.name_en} · {spirit.abv}%
+            {spirit.volume_ml != null && ` · ${spirit.volume_ml}ml`}
           </p>
         </div>
         <div className="shrink-0 text-right">

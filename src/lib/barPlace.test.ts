@@ -83,4 +83,7 @@ describe('kindForSpiritCategory', () => {
       expect(kindForSpiritCategory(c)).toBe('cocktail')
     },
   )
+  it('traditional은 null — 맞는 바 종류가 없다', () => {
+    expect(kindForSpiritCategory('traditional')).toBeNull()
+  })
 })

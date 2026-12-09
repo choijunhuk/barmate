@@ -10,7 +10,8 @@ export const SPIRIT_CATEGORY_LABEL: Record<SpiritCategory, string> = {
   tequila: '데킬라',
   liqueur: '리큐르',
   brandy: '브랜디',
-  soju_premium: '프리미엄 소주',
+  soju_premium: '소주',
+  traditional: '전통주',
   other: '기타',
 }
 

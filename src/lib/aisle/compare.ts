@@ -6,14 +6,14 @@ import { localDate, type ProductKind, type SeenPrice } from './seenPrices'
 // 실시간 시세가 아니라 기록된 시세(DB)와 이 기기에 기억한 "내가 본 가격"으로만 비교한다.
 
 // 표준 병 용량. 기록된 시세는 이 용량 기준이라고 본다(코스트코 1L 같은 병은 환산해서 비교).
+// 소주 360ml처럼 병이 따로 정해진 상품은 그 상품의 volume_ml이 기준이 된다(CompareInput.refMl).
 export const REF_ML: Record<ProductKind, number> = { wine: 750, spirit: 700 }
 export const FAIR_PCT = 5 // 최저가보다 이만큼(%)까지 비싸면 "비슷해요"
 export const STALE_DAYS = 90 // 이보다 오래된 시세는 "오래됨" 표시(비교에서는 빼지 않는다)
 
-export function toRefPrice(price: number, volumeMl: number | null, kind: ProductKind): number {
-  const ref = REF_ML[kind]
-  if (volumeMl === null || volumeMl === ref) return price
-  return Math.round((price * ref) / volumeMl)
+export function toRefPrice(price: number, volumeMl: number | null, refMl: number): number {
+  if (volumeMl === null || volumeMl === refMl) return price
+  return Math.round((price * refMl) / volumeMl)
 }
 
 export interface PricePoint {
@@ -28,6 +28,7 @@ export type Verdict = 'best' | 'fair' | 'pricier' | 'unknown'
 
 export interface ShelfComparison {
   refPrice: number
+  refMl: number // 비교 기준 병 용량
   converted: boolean // 용량이 달라 환산했는지
   volumeKnown: boolean // 용량을 읽었는지 — 모르면 화면에서 "용량이 다르면…" 안내
   verdict: Verdict
@@ -41,6 +42,7 @@ export interface CompareInput {
   price: number // 가격표 가격
   volumeMl: number | null
   kind: ProductKind
+  refMl?: number // 이 상품의 기준 병 용량(소주 360ml 등). 없으면 REF_ML[kind]
   here: Channel | null // 지금 있는 매장의 채널. 고르지 않았으면 null
   records: PriceRecord[] // 이 상품의 기록 시세
   seen: SeenPrice[] // 이 상품의 내가 본 가격
@@ -59,6 +61,7 @@ function daysSince(date: string, now: Date): number {
 
 export function compareShelfPrice(input: CompareInput): ShelfComparison {
   const { price, volumeMl, kind, here, records, seen, now } = input
+  const refMl = input.refMl ?? REF_ML[kind]
   const point = (channel: Channel, p: number, date: string, mine: boolean): PricePoint => ({
     channel,
     price: p,
@@ -77,17 +80,18 @@ export function compareShelfPrice(input: CompareInput): ShelfComparison {
   for (const s of seen) {
     const cur = latest.get(s.channel)
     if (!cur || s.seen_at >= cur.date) {
-      latest.set(s.channel, point(s.channel, toRefPrice(s.price_krw, s.volume_ml, kind), s.seen_at, true))
+      latest.set(s.channel, point(s.channel, toRefPrice(s.price_krw, s.volume_ml, refMl), s.seen_at, true))
     }
   }
 
   const sameChannel = here ? (latest.get(here) ?? null) : null
   const others = [...latest.values()].filter((p) => p.channel !== here).sort((a, b) => a.price - b.price)
-  const refPrice = toRefPrice(price, volumeMl, kind)
+  const refPrice = toRefPrice(price, volumeMl, refMl)
   const cheapest = others[0] ?? null
   const base = {
     refPrice,
-    converted: volumeMl !== null && volumeMl !== REF_ML[kind],
+    refMl,
+    converted: volumeMl !== null && volumeMl !== refMl,
     volumeKnown: volumeMl !== null,
     others,
     sameChannel,

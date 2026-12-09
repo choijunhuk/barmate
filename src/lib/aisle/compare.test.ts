@@ -38,12 +38,12 @@ const input = (extra: Partial<CompareInput>): CompareInput => ({
 
 describe('toRefPrice', () => {
   it('용량이 다르면 표준 병(스피릿 700ml·와인 750ml)으로 환산', () => {
-    expect(toRefPrice(36900, 1000, 'spirit')).toBe(25830)
-    expect(toRefPrice(19900, 1500, 'wine')).toBe(9950)
+    expect(toRefPrice(36900, 1000, 700)).toBe(25830)
+    expect(toRefPrice(19900, 1500, 750)).toBe(9950)
   })
   it('용량을 모르거나 같으면 그대로', () => {
-    expect(toRefPrice(36900, null, 'spirit')).toBe(36900)
-    expect(toRefPrice(36900, 700, 'spirit')).toBe(36900)
+    expect(toRefPrice(36900, null, 700)).toBe(36900)
+    expect(toRefPrice(36900, 700, 700)).toBe(36900)
   })
 })
 
@@ -133,5 +133,37 @@ describe('hasBatchim', () => {
     expect(hasBatchim('GS25')).toBe(false)
     expect(hasBatchim('CU')).toBe(false)
     expect(hasBatchim('다른 매장')).toBe(true)
+  })
+})
+
+describe('상품마다 다른 기준 병 용량', () => {
+  const soju = [rec('cu', 1900, '2026-11-01'), rec('emart', 1350, '2026-11-01')]
+
+  it('refMl이 있으면 그 용량이 기준 — 같은 용량이면 환산하지 않는다', () => {
+    const c = compareShelfPrice(input({ price: 1500, volumeMl: 360, refMl: 360, records: soju }))
+    expect(c).toMatchObject({ refMl: 360, refPrice: 1500, converted: false, verdict: 'pricier' })
+    expect(c.cheapest?.channel).toBe('emart')
+  })
+
+  it('다른 용량은 상품 기준 용량으로 환산한다 (1.08L → 360ml)', () => {
+    expect(compareShelfPrice(input({ price: 5400, volumeMl: 1080, refMl: 360, records: soju }))).toMatchObject({
+      refPrice: 1800,
+      converted: true,
+    })
+  })
+
+  it('내가 본 가격도 상품 기준 용량으로 환산한다', () => {
+    const seen: SeenPrice[] = [
+      { kind: 'spirit', id: 'jw-red', channel: 'traders', price_krw: 3600, volume_ml: 1080, seen_at: '2026-12-01' },
+      { kind: 'spirit', id: 'jw-red', channel: 'lotte', price_krw: 1400, volume_ml: null, seen_at: '2026-12-02' },
+    ]
+    const c = compareShelfPrice(input({ price: 1500, volumeMl: 360, refMl: 360, records: soju, seen }))
+    expect(c.others.find((p) => p.channel === 'traders')).toMatchObject({ price: 1200, mine: true })
+    expect(c.others.find((p) => p.channel === 'lotte')).toMatchObject({ price: 1400, mine: true })
+    expect(c.cheapest?.channel).toBe('traders')
+  })
+
+  it('refMl이 없으면 종류별 표준 용량(스피릿 700ml)', () => {
+    expect(compareShelfPrice(input({ volumeMl: 700 }))).toMatchObject({ refMl: 700, converted: false })
   })
 })

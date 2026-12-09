@@ -1,4 +1,4 @@
-import type { Channel, PriceRecord, UserProfile, Wine } from '../../types'
+import type { Channel, PriceRecord, Spirit, UserProfile, Wine } from '../../types'
 import type { AisleItem } from '../ai/aisle'
 import { matchMenuItem, type MenuDb, type MenuItem, type MenuMatch } from '../ai/menu'
 import { rankMenu, type MenuTaste } from '../menuPick'
@@ -20,6 +20,7 @@ const VALUE_SCORE = { best: 3, fair: 1, pricier: -2, unknown: 0 } as const
 // 취향 테스트 거리 계산에 와인 속성 전체가 필요하다.
 export interface AisleDb extends MenuDb {
   wines: Wine[]
+  spirits: (MenuDb['spirits'][number] & Pick<Spirit, 'volume_ml'>)[] // 병 용량(시세 비교 기준)
 }
 
 export interface AisleContext {
@@ -111,6 +112,7 @@ export function rankAisle(items: AisleItem[], ctx: AisleContext): { rows: AisleR
             price: item.price_krw,
             volumeMl: item.volume_ml,
             kind: match.kind,
+            refMl: match.kind === 'spirit' ? ctx.db.spirits.find((s) => s.id === match.id)?.volume_ml : undefined,
             here: ctx.here,
             records: ctx.prices.get(productKey(match.kind, match.id)) ?? [],
             seen: ctx.seen.filter((s) => s.kind === match.kind && s.id === match.id),

@@ -61,6 +61,7 @@ export default function SpiritDetailPage() {
 
   if (!bar.loaded) return <DetailSkeleton />
   if (!spirit) return <ErrorState message="스피릿을 찾을 수 없어요" />
+  const barKind = kindForSpiritCategory(spirit.category)
 
   async function setRestockAlert() {
     if (!spirit) return
@@ -79,7 +80,11 @@ export default function SpiritDetailPage() {
         <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
         <p className="text-sm text-faint">{spirit.name_en}</p>
         <p className="mt-1 text-xs text-muted">
-          {spirit.country} {spirit.region} · {spirit.abv}% · 오픈 후 {spirit.open_shelf_life_months}개월 이내 권장
+          {spirit.country} {spirit.region} · {spirit.abv}%{spirit.volume_ml != null && ` · ${spirit.volume_ml}ml`} · 오픈 후{' '}
+          {spirit.open_shelf_life_days
+            ? `${spirit.open_shelf_life_days}일`
+            : `${spirit.open_shelf_life_months}개월`}{' '}
+          이내 권장
         </p>
         <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>
 
@@ -237,12 +242,14 @@ export default function SpiritDetailPage() {
         >
           🧰 내 바에 추가
         </Link>
-        <Link
-          to={`/bars?kind=${kindForSpiritCategory(spirit.category)}`}
-          className="col-span-2 rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
-        >
-          <span aria-hidden="true">🥃</span> 바에서 마시기
-        </Link>
+        {barKind && (
+          <Link
+            to={`/bars?kind=${barKind}`}
+            className="col-span-2 rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
+          >
+            <span aria-hidden="true">🥃</span> 바에서 마시기
+          </Link>
+        )}
       </div>
     </div>
   )

@@ -1663,5 +1663,545 @@
     "recorded_at": "2026-12-09",
     "is_sale": false,
     "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k001",
+    "spirit_id": "chamisul-fresh",
+    "channel": "cu",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k002",
+    "spirit_id": "chamisul-fresh",
+    "channel": "emart",
+    "price_krw": 1330,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k003",
+    "spirit_id": "chamisul-original",
+    "channel": "cu",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k004",
+    "spirit_id": "chamisul-original",
+    "channel": "emart",
+    "price_krw": 1350,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k005",
+    "spirit_id": "jinro-is-back",
+    "channel": "gs25",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k006",
+    "spirit_id": "jinro-is-back",
+    "channel": "emart",
+    "price_krw": 1350,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k007",
+    "spirit_id": "chum-churum",
+    "channel": "cu",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k008",
+    "spirit_id": "chum-churum",
+    "channel": "emart",
+    "price_krw": 1350,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k009",
+    "spirit_id": "saero",
+    "channel": "gs25",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k010",
+    "spirit_id": "saero",
+    "channel": "emart",
+    "price_krw": 1350,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k012",
+    "spirit_id": "hwayo-17",
+    "channel": "other",
+    "price_krw": 10500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k013",
+    "spirit_id": "hwayo-17",
+    "channel": "cu",
+    "price_krw": 11000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k014",
+    "spirit_id": "hwayo-25",
+    "channel": "other",
+    "price_krw": 12900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k015",
+    "spirit_id": "hwayo-25",
+    "channel": "cu",
+    "price_krw": 14500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k016",
+    "spirit_id": "hwayo-41",
+    "channel": "cu",
+    "price_krw": 24000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k017",
+    "spirit_id": "hwayo-41",
+    "channel": "other",
+    "price_krw": 27000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k018",
+    "spirit_id": "hwayo-xp",
+    "channel": "other",
+    "price_krw": 88900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k019",
+    "spirit_id": "iltum-jinro-25",
+    "channel": "other",
+    "price_krw": 12150,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k020",
+    "spirit_id": "iltum-jinro-25",
+    "channel": "emart",
+    "price_krw": 13000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k021",
+    "spirit_id": "andong-soju-22",
+    "channel": "other",
+    "price_krw": 4800,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k022",
+    "spirit_id": "andong-soju-22",
+    "channel": "gs25",
+    "price_krw": 5500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-k023",
+    "spirit_id": "andong-soju-45",
+    "channel": "other",
+    "price_krw": 28000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k024",
+    "spirit_id": "ryeo-25",
+    "channel": "dailyshot",
+    "price_krw": 11800,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k025",
+    "spirit_id": "ryeo-40",
+    "channel": "dailyshot",
+    "price_krw": 21900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k026",
+    "spirit_id": "wonsoju-classic",
+    "channel": "dailyshot",
+    "price_krw": 23000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k027",
+    "spirit_id": "moonbae-25",
+    "channel": "other",
+    "price_krw": 12965,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-k028",
+    "spirit_id": "jindo-hongju",
+    "channel": "other",
+    "price_krw": 24000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t001",
+    "spirit_id": "jangsu-saeng-makgeolli",
+    "channel": "cu",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t002",
+    "spirit_id": "jangsu-saeng-makgeolli",
+    "channel": "emart",
+    "price_krw": 1700,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t003",
+    "spirit_id": "jipyeong-saengssal-makgeolli",
+    "channel": "cu",
+    "price_krw": 2300,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t004",
+    "spirit_id": "jipyeong-saengssal-makgeolli",
+    "channel": "emart",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t005",
+    "spirit_id": "kooksoondang-saeng-makgeolli",
+    "channel": "cu",
+    "price_krw": 1800,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t006",
+    "spirit_id": "kooksoondang-saeng-makgeolli",
+    "channel": "emart",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t007",
+    "spirit_id": "neurinmaeul-makgeolli",
+    "channel": "cu",
+    "price_krw": 3400,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t008",
+    "spirit_id": "neurinmaeul-makgeolli",
+    "channel": "emart",
+    "price_krw": 2600,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t009",
+    "spirit_id": "boksoondoga-son-makgeolli",
+    "channel": "other",
+    "price_krw": 12000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t010",
+    "spirit_id": "boksoondoga-son-makgeolli",
+    "channel": "dailyshot",
+    "price_krw": 13400,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t011",
+    "spirit_id": "haechang-makgeolli-9",
+    "channel": "other",
+    "price_krw": 10200,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t012",
+    "spirit_id": "haechang-makgeolli-9",
+    "channel": "dailyshot",
+    "price_krw": 11000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t015",
+    "spirit_id": "idong-saeng-makgeolli",
+    "channel": "cu",
+    "price_krw": 2300,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t016",
+    "spirit_id": "idong-saeng-makgeolli",
+    "channel": "emart",
+    "price_krw": 1900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t017",
+    "spirit_id": "baekseju",
+    "channel": "other",
+    "price_krw": 5900,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t018",
+    "spirit_id": "baekseju",
+    "channel": "cu",
+    "price_krw": 4500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t019",
+    "spirit_id": "gyeongju-beobju",
+    "channel": "traders",
+    "price_krw": 7740,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t020",
+    "spirit_id": "gyeongju-beobju",
+    "channel": "other",
+    "price_krw": 8500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t021",
+    "spirit_id": "hwarang-cheongju",
+    "channel": "emart",
+    "price_krw": 4650,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t022",
+    "spirit_id": "hwarang-cheongju",
+    "channel": "lotte",
+    "price_krw": 4680,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t023",
+    "spirit_id": "cheongha",
+    "channel": "emart",
+    "price_krw": 2700,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t024",
+    "spirit_id": "cheongha",
+    "channel": "cu",
+    "price_krw": 3000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t025",
+    "spirit_id": "hansan-sogokju",
+    "channel": "other",
+    "price_krw": 14120,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t026",
+    "spirit_id": "hansan-sogokju",
+    "channel": "emart",
+    "price_krw": 15750,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t027",
+    "spirit_id": "bohae-bokbunja-ju",
+    "channel": "cu",
+    "price_krw": 9500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t028",
+    "spirit_id": "bohae-bokbunja-ju",
+    "channel": "emart",
+    "price_krw": 7780,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t029",
+    "spirit_id": "maechwisun",
+    "channel": "emart",
+    "price_krw": 4200,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t030",
+    "spirit_id": "maechwisun",
+    "channel": "cu",
+    "price_krw": 4800,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세(추정)"
+  },
+  {
+    "id": "spr-t031",
+    "spirit_id": "sansachun",
+    "channel": "other",
+    "price_krw": 3590,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t032",
+    "spirit_id": "sansachun",
+    "channel": "gs25",
+    "price_krw": 4100,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t034",
+    "spirit_id": "maehwasu",
+    "channel": "gs25",
+    "price_krw": 2500,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t035",
+    "spirit_id": "leegangju",
+    "channel": "emart",
+    "price_krw": 13000,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
+  },
+  {
+    "id": "spr-t036",
+    "spirit_id": "leegangju",
+    "channel": "other",
+    "price_krw": 12350,
+    "recorded_at": "2026-12-09",
+    "is_sale": false,
+    "note": "대략적 시세"
   }
 ]
