@@ -11,6 +11,8 @@ import { DetailHeader } from '../../components/ui/DetailHeader'
 import PersonalRating from '../../components/ui/PersonalRating'
 import { Button } from '../../components/ui/primitives'
 import PriceHistoryChart from '../../components/ui/PriceHistoryChart'
+import BeverageImage from '../../components/ui/BeverageImage'
+import ImageAttribution, { useBeverageImage } from '../../components/ui/ImageAttribution'
 import { kindForSpiritCategory } from '../../lib/barPlace'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
@@ -22,6 +24,7 @@ export default function SpiritDetailPage() {
   const [prices, setPrices] = useState<PriceRecord[]>([])
   const [inventory, setInventory] = useState<StoreInventory[]>([])
   const [alertSet, setAlertSet] = useState(false)
+  const heroImage = useBeverageImage(id ? { kind: 'spirit', id } : null)
 
   useEffect(() => {
     void bar.load()
@@ -62,6 +65,19 @@ export default function SpiritDetailPage() {
         </span>
         <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
         {spirit.name_en !== spirit.name_ko && <p className="text-sm text-faint">{spirit.name_en}</p>}
+        {(heroImage?.url || spirit.image_url) && (
+          <>
+            <BeverageImage
+              id={spirit.id}
+              kind="spirit"
+              category={spirit.category}
+              name={spirit.name_ko}
+              imageUrl={heroImage?.url ?? spirit.image_url}
+              className="mt-3 h-48 w-full rounded-2xl"
+            />
+            <ImageAttribution image={heroImage} />
+          </>
+        )}
         <p className="mt-1 text-xs text-muted">
           {[spirit.country, spirit.region, `${spirit.abv}%`, spirit.volume_ml != null && `${spirit.volume_ml}ml`,
             shelfLife && `오픈 후 ${shelfLife} 이내 권장`].filter(Boolean).join(' · ')}
