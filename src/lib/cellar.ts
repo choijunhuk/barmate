@@ -24,7 +24,8 @@ export function learnTasteFromCellar(
   const liked = entries
     .filter((e) => e.rating >= 4 && e.wine_id)
     .map((e) => wineById.get(e.wine_id!))
-    .filter((w): w is Wine => Boolean(w))
+    .filter((w): w is Wine & { sweetness: number; acidity: number; body: number } =>
+      w != null && w.sweetness != null && w.acidity != null && w.body != null)
 
   if (liked.length === 0) return profile
 
@@ -46,7 +47,7 @@ export function learnTasteFromCellar(
 // 와인, 또는 막걸리처럼 일 단위 기한이 있는 스피릿
 export function openDaysLeft(
   entry: CellarEntry,
-  item: { open_shelf_life_days?: number } | null,
+  item: { open_shelf_life_days?: number | null } | null,
   today: Date,
 ): number | null {
   if (!entry.opened_at || item?.open_shelf_life_days == null) return null
@@ -85,7 +86,7 @@ export function cellarStats(
     const type = wine?.type ?? (spirit ? 'spirit' : e.cocktail_id && cocktailIds.has(e.cocktail_id) ? 'cocktail' : 'custom')
     byType[type] = (byType[type] ?? 0) + 1
     const price = wine?.avg_price_krw ?? spirit?.avg_price_krw
-    if (price !== undefined) {
+    if (price != null) {
       priceSum += price
       priceCount++
     }

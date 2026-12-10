@@ -16,17 +16,12 @@ import type {
   RestockAlert,
 } from '../../types'
 import type { DataProvider } from './types'
-import winesJson from '../../data/seed/wines.json'
 import priceRecordsJson from '../../data/seed/price_records.json'
 import storesJson from '../../data/seed/stores.json'
 import storeInventoryJson from '../../data/seed/store_inventory.json'
 import pairingsJson from '../../data/seed/pairings.json'
-import spiritsJson from '../../data/seed/spirits.json'
 import spiritPricesJson from '../../data/seed/spirit_prices.json'
 import spiritStoreInventoryJson from '../../data/seed/spirit_store_inventory.json'
-import ingredientsJson from '../../data/seed/ingredients.json'
-import cocktailsJson from '../../data/seed/cocktails.json'
-import cocktailIngredientsJson from '../../data/seed/cocktail_ingredients.json'
 import substitutionsJson from '../../data/seed/substitutions.json'
 import spiritPairingsJson from '../../data/seed/spirit_pairings.json'
 
@@ -52,28 +47,23 @@ function save(key: string, value: unknown) {
   localStorage.setItem(key, JSON.stringify(value))
 }
 
-const wines = winesJson as Wine[]
 const priceRecords = priceRecordsJson as PriceRecord[]
 const stores = storesJson as Store[]
 const storeInventory = storeInventoryJson as StoreInventory[]
 // 와인 페어링 + 스피릿/칵테일 안주 페어링 병합 (파일 분리 — 기존 시드 무수정)
 const pairings = [...(pairingsJson as Pairing[]), ...(spiritPairingsJson as Pairing[])]
-const spirits = spiritsJson as Spirit[]
 const spiritPrices = spiritPricesJson as PriceRecord[]
 const spiritStoreInventory = spiritStoreInventoryJson as StoreInventory[]
-const ingredients = ingredientsJson as Ingredient[]
-const cocktails = cocktailsJson as Cocktail[]
-const cocktailIngredients = cocktailIngredientsJson as CocktailIngredient[]
 const substitutions = substitutionsJson as IngredientSubstitution[]
 
 export const localProvider: DataProvider = {
   mode: 'local',
 
   async listWines() {
-    return wines
+    return (await import('../../data/seed/wines.json')).default as Wine[]
   },
   async getWine(id) {
-    return wines.find((w) => w.id === id) ?? null
+    return (await localProvider.listWines()).find((w) => w.id === id) ?? null
   },
   async listPriceRecords(wineId) {
     return priceRecords.filter((p) => p.wine_id === wineId)
@@ -134,22 +124,22 @@ export const localProvider: DataProvider = {
 
   // ===== BarMate 확장 =====
   async listSpirits() {
-    return spirits
+    return (await import('../../data/seed/spirits.json')).default as Spirit[]
   },
   async getSpirit(id) {
-    return spirits.find((s) => s.id === id) ?? null
+    return (await localProvider.listSpirits()).find((s) => s.id === id) ?? null
   },
   async listCocktails() {
-    return cocktails
+    return (await import('../../data/seed/cocktails.json')).default as Cocktail[]
   },
   async getCocktail(id) {
-    return cocktails.find((c) => c.id === id) ?? null
+    return (await localProvider.listCocktails()).find((c) => c.id === id) ?? null
   },
   async listCocktailIngredients() {
-    return cocktailIngredients
+    return (await import('../../data/seed/cocktail_ingredients.json')).default as CocktailIngredient[]
   },
   async listIngredients() {
-    return ingredients
+    return (await import('../../data/seed/ingredients.json')).default as Ingredient[]
   },
   async listSubstitutions() {
     return substitutions

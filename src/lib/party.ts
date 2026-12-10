@@ -14,7 +14,7 @@ export interface PartyInput {
 
 export interface PartySlot {
   role: '식전 스파클링' | '메인' | '디저트'
-  wine: Wine
+  wine: PricedWine
   reason: string
 }
 
@@ -32,11 +32,15 @@ export interface PartyFail {
   minBudget: number // 이 예산이면 최소 구성 가능
 }
 
-function cheapest(wines: Wine[]): Wine | undefined {
+type PricedWine = Wine & { avg_price_krw: number }
+
+const hasPrice = (wine: Wine): wine is PricedWine => wine.avg_price_krw != null
+
+function cheapest(wines: PricedWine[]): PricedWine | undefined {
   return [...wines].sort((a, b) => a.avg_price_krw - b.avg_price_krw)[0]
 }
 
-function bestUnder(wines: Wine[], max: number): Wine | undefined {
+function bestUnder(wines: PricedWine[], max: number): PricedWine | undefined {
   // 예산 내 가장 비싼 것 = 슬롯 예산을 최대한 활용 (입문자 친화 우선)
   const pool = wines.filter((w) => w.avg_price_krw <= max)
   return [...pool].sort(
@@ -52,22 +56,22 @@ export function planParty(
   input: PartyInput,
 ): PartyPlan | PartyFail {
   const { people, menus, budget } = input
-  const sparklings = wines.filter((w) => w.type === 'sparkling')
-  const desserts = wines.filter((w) => w.type === 'dessert')
+  const sparklings = wines.filter((w): w is PricedWine => w.type === 'sparkling' && hasPrice(w))
+  const desserts = wines.filter((w): w is PricedWine => w.type === 'dessert' && hasPrice(w))
 
   // 메뉴별 페어링 후보 (specific 우선, 없으면 category 타입 전체)
-  const mainCandidates: { wine: Wine; reason: string }[] = []
+  const mainCandidates: { wine: PricedWine; reason: string }[] = []
   const seen = new Set<string>()
   for (const menu of menus) {
     const r = findPairingsForFood(pairings, wines, menu)
     for (const s of r.specific) {
-      if (!seen.has(s.wine.id)) {
+      if (!seen.has(s.wine.id) && hasPrice(s.wine)) {
         seen.add(s.wine.id)
         mainCandidates.push({ wine: s.wine, reason: `${menu}: ${s.pairing.reason_ko}` })
       }
     }
     for (const c of r.category) {
-      for (const w of wines.filter((w) => w.type === c.wine_type)) {
+      for (const w of wines.filter((w): w is PricedWine => w.type === c.wine_type && hasPrice(w))) {
         if (!seen.has(w.id)) {
           seen.add(w.id)
           mainCandidates.push({ wine: w, reason: `${menu}: ${c.reason_ko}` })
@@ -77,7 +81,7 @@ export function planParty(
   }
   if (mainCandidates.length === 0) {
     // 메뉴 매칭 실패 → 무난한 레드/화이트 전체를 후보로
-    for (const w of wines.filter((w) => w.type === 'red' || w.type === 'white')) {
+    for (const w of wines.filter((w): w is PricedWine => (w.type === 'red' || w.type === 'white') && hasPrice(w))) {
       mainCandidates.push({ wine: w, reason: '두루 무난한 선택' })
     }
   }

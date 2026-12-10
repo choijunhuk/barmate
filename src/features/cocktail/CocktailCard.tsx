@@ -9,6 +9,8 @@ export const TECHNIQUE_ICON: Record<Cocktail['technique'], string> = {
   shake: '🍸',
   stir: '🥄',
   blend: '🌀',
+  muddle: '🌿',
+  layer: '🥄',
 }
 
 export const TECHNIQUE_LABEL: Record<Cocktail['technique'], string> = {
@@ -16,6 +18,8 @@ export const TECHNIQUE_LABEL: Record<Cocktail['technique'], string> = {
   shake: '셰이크',
   stir: '스터',
   blend: '블렌드',
+  muddle: '머들',
+  layer: '레이어',
 }
 
 // match 없이 카탈로그 카드로도, match와 함께 "만들 수 있음" 카드로도 사용
@@ -63,7 +67,7 @@ export default function CocktailCard({
           </div>
           <h3 className="mt-1.5 truncate font-semibold">{c.name_ko}</h3>
           <p className="truncate text-xs text-faint">
-            {c.name_en} · {c.abv_estimate}%
+            {[c.name_en !== c.name_ko && c.name_en, `도수 약 ${c.abv_estimate}%`].filter(Boolean).join(' · ')}
           </p>
         </div>
       </div>

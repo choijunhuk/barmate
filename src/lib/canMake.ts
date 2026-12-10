@@ -83,7 +83,15 @@ function coverIngredient(
 export function matchCocktail(cocktail: Cocktail, ctx: CanMakeContext): CocktailMatch {
   const ingredientById = new Map(ctx.ingredients.map((i) => [i.id, i]))
   const required = ctx.recipes.filter((r) => r.cocktail_id === cocktail.id && !r.is_optional)
+  return matchRequired(cocktail, required, ctx, ingredientById)
+}
 
+function matchRequired(
+  cocktail: Cocktail,
+  required: CocktailIngredient[],
+  ctx: CanMakeContext,
+  ingredientById: Map<string, Ingredient>,
+): CocktailMatch {
   const subs: SubUse[] = []
   const missing: CocktailMatch['missing'] = []
 
@@ -138,8 +146,16 @@ const STATUS_RANK: Record<MakeStatus, number> = {
 
 // 전체 매칭 — ready → emergency → one_more(싼 것부터) 순 정렬, missing_many 제외
 export function matchAll(ctx: CanMakeContext, includeMissingMany = false): CocktailMatch[] {
+  const ingredientById = new Map(ctx.ingredients.map((i) => [i.id, i]))
+  const requiredByCocktail = new Map<string, CocktailIngredient[]>()
+  for (const row of ctx.recipes) {
+    if (row.is_optional) continue
+    const required = requiredByCocktail.get(row.cocktail_id)
+    if (required) required.push(row)
+    else requiredByCocktail.set(row.cocktail_id, [row])
+  }
   return ctx.cocktails
-    .map((c) => matchCocktail(c, ctx))
+    .map((c) => matchRequired(c, requiredByCocktail.get(c.id) ?? [], ctx, ingredientById))
     .filter((m) => includeMissingMany || m.status !== 'missing_many')
     .sort(
       (a, b) =>

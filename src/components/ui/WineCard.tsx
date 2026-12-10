@@ -54,8 +54,8 @@ export default function WineCard({ wine, reason }: { wine: Wine; reason?: string
             <p className="truncate text-xs text-faint">{wine.name_en}</p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="nums font-bold text-wine-700">{formatKrw(wine.avg_price_krw)}</p>
-            <p className="text-[10px] text-faint">대략 시세</p>
+            <p className="nums font-bold text-wine-700">{wine.avg_price_krw == null ? '시세 미집계' : formatKrw(wine.avg_price_krw)}</p>
+            {wine.avg_price_krw != null && <p className="text-[10px] text-faint">대략 시세</p>}
           </div>
         </div>
       </div>
@@ -63,10 +63,12 @@ export default function WineCard({ wine, reason }: { wine: Wine; reason?: string
       {reason && (
         <p className="mt-2 rounded-lg bg-wine-50 px-3 py-2 text-xs text-wine-800">💡 {reason}</p>
       )}
-      <div className="mt-2 flex gap-3 text-[11px] text-faint">
-        <span>단맛 {'●'.repeat(wine.sweetness)}{'○'.repeat(5 - wine.sweetness)}</span>
-        <span>바디 {'●'.repeat(wine.body)}{'○'.repeat(5 - wine.body)}</span>
-      </div>
+      {(wine.sweetness != null || wine.body != null) && (
+        <div className="mt-2 flex gap-3 text-[11px] text-faint">
+          {wine.sweetness != null && <span>단맛 {'●'.repeat(wine.sweetness)}{'○'.repeat(5 - wine.sweetness)}</span>}
+          {wine.body != null && <span>바디 {'●'.repeat(wine.body)}{'○'.repeat(5 - wine.body)}</span>}
+        </div>
+      )}
     </Link>
   )
 }

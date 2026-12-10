@@ -26,9 +26,9 @@ export interface MenuMatch {
 export type Named = { id: string; name_ko: string; name_en: string }
 
 export interface MenuDb {
-  wines: (Named & { sweetness: number })[]
-  spirits: (Named & { sweetness: number; category: SpiritCategory })[]
-  cocktails: (Named & { sweetness: number; base_spirit_category: SpiritCategory })[]
+  wines: (Named & { sweetness: number | null })[]
+  spirits: (Named & { sweetness: number | null; category: SpiritCategory })[]
+  cocktails: (Named & { sweetness: number | null; base_spirit_category: SpiritCategory })[]
 }
 
 export const MENU_SYSTEM = `너는 바 메뉴판 판독기다. 사진에 적힌 술 메뉴를 모두 찾아 JSON만 출력한다.

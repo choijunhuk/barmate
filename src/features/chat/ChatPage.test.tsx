@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import ChatPage from './ChatPage'
@@ -26,6 +26,7 @@ beforeEach(() => {
   saveAiKey({ provider: 'gemini', apiKey: 'k' }, true)
 })
 afterEach(() => {
+  cleanup()
   useWineStore.setState(wineInitial, true)
   useBarStore.setState(barInitial, true)
   vi.clearAllMocks()

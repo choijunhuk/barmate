@@ -32,8 +32,9 @@ const ids = new Set(wines.map((w) => w.id))
 assert(ids.size === wines.length, 'wine id 중복')
 for (const w of wines) {
   for (const k of ['sweetness', 'acidity', 'body', 'tannin'])
-    assert(Number.isInteger(w[k]) && w[k] >= 1 && w[k] <= 5, `${w.id}.${k} 범위 오류`)
-  assert(w.price_note?.includes('대략'), `${w.id} price_note에 대략적 시세 문구 없음`)
+    assert((w.id.startsWith('xwines-') && w[k] === null) || (Number.isInteger(w[k]) && w[k] >= 1 && w[k] <= 5), `${w.id}.${k} 범위 오류`)
+  assert(w.avg_price_krw === null ? w.price_note === '국내 시세 미집계' : w.price_note?.includes('대략'),
+    `${w.id} price_note와 시세 상태 불일치`)
 }
 assert(count(wines, (w) => w.beginner_friendly) >= 25, 'beginner_friendly < 25')
 
@@ -41,7 +42,8 @@ assert(count(wines, (w) => w.beginner_friendly) >= 25, 'beginner_friendly < 25')
 assert(prices.length >= 150, `price_records ${prices.length} < 150`)
 for (const p of prices) assert(ids.has(p.wine_id), `price ${p.id} → 없는 wine_id ${p.wine_id}`)
 const covered = new Set(prices.map((p) => p.wine_id))
-assert(covered.size === wines.length, `시세 없는 와인 ${wines.length - covered.size}종`)
+const uncoveredPricedWines = wines.filter((w) => w.avg_price_krw != null && !covered.has(w.id))
+assert(uncoveredPricedWines.length === 0, `시세 기록 없는 가격 등록 와인 ${uncoveredPricedWines.length}종`)
 
 // --- stores / inventory ---
 assert(stores.length >= 20, `stores ${stores.length} < 20`)
@@ -98,12 +100,16 @@ const errors2 = []
 const assert2 = (cond, msg) => { if (!cond) errors2.push(msg) }
 
 // spirits
-assert2(spirits.length >= 50, `spirits ${spirits.length} < 50`)
+assert2(spirits.length + wines.length >= 2540, '주류 카탈로그 2,540종 미만')
 const sBy = {}
 for (const s of spirits) sBy[s.category] = (sBy[s.category] ?? 0) + 1
 assert2(sBy.whisky >= 25, `whisky ${sBy.whisky} < 25`)
 const spiritIds = new Set(spirits.map((s) => s.id))
 for (const s of spirits) {
+  if (s.id.startsWith('open-')) {
+    assert2(/^https:\/\//.test(s.source_url ?? '') && s.abv > 0 && s.abv <= 100, `${s.id} 제품 출처/도수 오류`)
+    assert2(s.avg_price_krw === null && s.price_tier === null, `${s.id} 미집계 가격 오류`)
+  }
   // 병 용량·일 단위 기한은 선택 필드 — 있으면 상식적인 범위여야 한다
   if (s.volume_ml !== undefined) assert2(Number.isInteger(s.volume_ml) && s.volume_ml >= 100 && s.volume_ml <= 3000, `${s.id} volume_ml ${s.volume_ml}`)
   if (s.open_shelf_life_days !== undefined)
@@ -123,21 +129,34 @@ assert2(ingIds.size === ingredients.length, 'ingredient id 중복')
 for (const i of ingredients)
   if (i.spirit_id) assert2(spiritIds.has(i.spirit_id), `ingredient ${i.id} → 없는 spirit ${i.spirit_id}`)
 
-assert2(cocktails.length >= 40, `cocktails ${cocktails.length} < 40`)
+assert2(cocktails.length >= 400, `cocktails ${cocktails.length} < 400`)
 const cocktailIds = new Set(cocktails.map((c) => c.id))
+assert2(cocktailIds.size === cocktails.length, 'cocktail id 중복')
 const requiredCocktails = ['gin-tonic','whisky-highball','negroni','old-fashioned','mojito','margarita','daiquiri','manhattan','whiskey-sour','moscow-mule','cuba-libre','aperol-spritz']
 for (const rc of requiredCocktails) assert2(cocktailIds.has(rc), `고정 칵테일 id 누락: ${rc}`)
 
 const pantry = new Set(ingredients.filter((i) => i.is_pantry_item).map((i) => i.id))
 const recipeByCocktail = new Map()
+const recipeKeys = new Set()
+const recipeUnits = new Set(['ml', 'dash', 'piece', 'tsp', 'filled', 'barspoon', 'g', 'sprig', 'leaf', 'slice', 'drop'])
 for (const r of recipes) {
   assert2(cocktailIds.has(r.cocktail_id), `recipe → 없는 칵테일 ${r.cocktail_id}`)
   assert2(ingIds.has(r.ingredient_id), `recipe → 없는 재료 ${r.ingredient_id}`)
+  const key = `${r.cocktail_id}/${r.ingredient_id}`
+  assert2(!recipeKeys.has(key), `recipe 재료 중복 ${key}`)
+  recipeKeys.add(key)
+  assert2(Number.isFinite(r.amount) && r.amount > 0 && recipeUnits.has(r.unit), `recipe 계량 오류 ${key}`)
   if (!recipeByCocktail.has(r.cocktail_id)) recipeByCocktail.set(r.cocktail_id, [])
   recipeByCocktail.get(r.cocktail_id).push(r)
 }
-for (const c of cocktails)
-  assert2((recipeByCocktail.get(c.id) ?? []).length >= 2, `${c.id} 레시피 행 < 2`)
+for (const c of cocktails) {
+  const rows = recipeByCocktail.get(c.id) ?? []
+  assert2(rows.filter((r) => !r.is_optional).length >= 2, `${c.id} 필수 재료 < 2`)
+  if (c.source_url) {
+    assert2(/^https:\/\//.test(c.source_url) && c.steps_ko?.every((s) => s.trim()) && c.steps_ko.length > 0,
+      `${c.id} 출처 또는 만드는 법 누락`)
+  }
+}
 
 // E1 게이트: 필수 재료(팬트리 제외) 3개 이하 칵테일 15+
 const easy = cocktails.filter((c) => {

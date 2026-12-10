@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Spirit, SpiritCategory } from '../../types'
 import { SPIRIT_CATEGORY_LABEL } from '../../lib/spirit'
+import { searchScore } from '../../lib/search'
 import { formatKrw } from '../../components/ui/WineCard'
-import { Empty, ListSkeleton } from '../../components/ui/states'
+import { Empty, ErrorState, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import BeverageImage from '../../components/ui/BeverageImage'
 
@@ -15,8 +16,10 @@ const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
   { label: '보드카', value: 'vodka' },
   { label: '데킬라', value: 'tequila' },
   { label: '리큐르', value: 'liqueur' },
+  { label: '브랜디', value: 'brandy' },
   { label: '소주', value: 'soju_premium' },
   { label: '전통주', value: 'traditional' },
+  { label: '기타', value: 'other' },
 ]
 
 export function SpiritCard({ spirit }: { spirit: Spirit }) {
@@ -47,7 +50,7 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
                 입문 추천
               </span>
             )}
-            {spirit.peat_level >= 3 && (
+            {(spirit.peat_level ?? 0) >= 3 && (
               <span className="rounded-full bg-gray-800 px-2 py-0.5 text-[11px] font-medium text-white">
                 🔥 피트
               </span>
@@ -55,13 +58,13 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
           </div>
           <h3 className="mt-1.5 truncate font-semibold">{spirit.name_ko}</h3>
           <p className="truncate text-xs text-faint">
-            {spirit.name_en} · {spirit.abv}%
+            {spirit.name_en !== spirit.name_ko && `${spirit.name_en} · `}{spirit.abv}%
             {spirit.volume_ml != null && ` · ${spirit.volume_ml}ml`}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="nums font-bold text-wine-700">{formatKrw(spirit.avg_price_krw)}</p>
-          <p className="text-[10px] text-faint">대략 시세</p>
+          <p className="nums font-bold text-wine-700">{spirit.avg_price_krw == null ? '시세 미집계' : formatKrw(spirit.avg_price_krw)}</p>
+          {spirit.avg_price_krw != null && <p className="text-[10px] text-faint">대략 시세</p>}
         </div>
         </div>
       </div>
@@ -74,27 +77,55 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
 export default function SpiritsPage() {
   const bar = useBarStore()
   const [tab, setTab] = useState<SpiritCategory | 'all'>('all')
+  const [query, setQuery] = useState('')
+  const [visibleCount, setVisibleCount] = useState(30)
 
   useEffect(() => {
     void bar.load()
   }, [bar])
 
   const list = useMemo(() => {
-    const pool = tab === 'all' ? bar.spirits : bar.spirits.filter((s) => s.category === tab)
-    return [...pool].sort((a, b) => a.avg_price_krw - b.avg_price_krw)
-  }, [bar.spirits, tab])
+    const pool = tab === 'all' ? bar.spirits : bar.spirits.filter((spirit) => spirit.category === tab)
+    return pool
+      .map((spirit) => ({
+        spirit,
+        score: query.trim() ? searchScore(query, spirit.name_ko, spirit.name_en,
+          `${spirit.country} ${spirit.region} ${spirit.subcategory} ${SPIRIT_CATEGORY_LABEL[spirit.category]}`) : 0,
+      }))
+      .filter((item) => item.score !== null)
+      .sort((a, b) =>
+        (a.score ?? 9) - (b.score ?? 9) ||
+        (a.spirit.avg_price_krw ?? Infinity) - (b.spirit.avg_price_krw ?? Infinity) ||
+        a.spirit.name_ko.localeCompare(b.spirit.name_ko, 'ko'),
+      )
+      .map((item) => item.spirit)
+  }, [bar.spirits, tab, query])
 
-  if (!bar.loaded) return <ListSkeleton />
+  if (!bar.loaded) {
+    return bar.error
+      ? <ErrorState message={bar.error} onRetry={() => { void bar.retry() }} />
+      : <ListSkeleton />
+  }
 
   return (
     <div className="p-4">
       <h1 className="px-1 text-xl font-bold font-display">🥃 스피릿</h1>
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-        {CATEGORY_TABS.map((t) => (
+      <label htmlFor="spirit-search" className="sr-only">주류 검색</label>
+      <input
+        id="spirit-search"
+        type="search"
+        value={query}
+        onChange={(event) => { setQuery(event.target.value); setVisibleCount(30) }}
+        placeholder="주류 이름·생산지 검색"
+        className="mt-3 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-wine-400"
+      />
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="주류 종류">
+        {CATEGORY_TABS.filter((t) => t.value === 'all' || bar.spirits.some((s) => s.category === t.value)).map((t) => (
           <button
             key={t.value}
             type="button"
-            onClick={() => setTab(t.value)}
+            aria-pressed={tab === t.value}
+            onClick={() => { setTab(t.value); setVisibleCount(30) }}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
               tab === t.value ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
@@ -109,13 +140,19 @@ export default function SpiritsPage() {
       >
         🗺️ 위스키 처음이라면? 입문 로드맵 보기 →
       </Link>
-      <div className="mt-4 space-y-3">
+      <p className="mt-4 px-1 text-sm text-muted" role="status">{list.length.toLocaleString('ko-KR')}종</p>
+      <div className="mt-2 space-y-3">
         {list.length === 0 ? (
-          <Empty title="이 카테고리엔 아직 없어요" />
+          <Empty title={query ? '검색 결과가 없어요' : '이 카테고리엔 아직 없어요'} />
         ) : (
-          list.map((s) => <SpiritCard key={s.id} spirit={s} />)
+          list.slice(0, visibleCount).map((s) => <SpiritCard key={s.id} spirit={s} />)
         )}
       </div>
+      {visibleCount < list.length && (
+        <button type="button" onClick={() => setVisibleCount((count) => count + 30)} className="mt-4 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-wine-700">
+          더 보기 · {Math.min(list.length - visibleCount, 30)}종
+        </button>
+      )}
       <p className="mt-6 text-center text-[11px] text-faint">
         시세는 참고용이며 매장별로 다를 수 있어요
       </p>

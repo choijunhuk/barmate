@@ -28,6 +28,7 @@ const SpiritDetailPage = lazy(() => import('./features/spirits/SpiritDetailPage'
 const DesignPage = lazy(() => import('./features/design/DesignPage'))
 const AiKeySettingsPage = lazy(() => import('./features/settings/AiKeySettingsPage'))
 const AdminPage = lazy(() => import('./features/admin/AdminPage'))
+const SearchPage = lazy(() => import('./features/search/SearchPage'))
 
 function App() {
   return (
@@ -62,6 +63,7 @@ function App() {
                 <Route path="/design" element={<DesignPage />} />
                 <Route path="/settings/ai" element={<AiKeySettingsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                <Route path="/search" element={<SearchPage />} />
                 {/* 알 수 없는 URL — 빈 화면 대신 404. 하단 탭은 Layout이 유지 */}
                 <Route
                   path="*"

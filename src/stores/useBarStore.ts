@@ -28,6 +28,8 @@ interface BarState {
   canMakeContext: () => CanMakeContext
 }
 
+let pendingLoad: Promise<void> | undefined
+
 export const useBarStore = create<BarState>((set, get) => ({
   spirits: [],
   cocktails: [],
@@ -42,20 +44,20 @@ export const useBarStore = create<BarState>((set, get) => ({
     // error 상태에서 자동 재시도 금지 — [store] deps effect가 refire되며 무한 요청 루프가 되기 때문.
     // 재시도는 retry()(사용자 명시 액션)로만.
     if (get().loaded || get().error) return
-    try {
-      const [spirits, cocktails, recipes, ingredients, substitutions, inventory] =
-        await Promise.all([
-          data.listSpirits(),
-          data.listCocktails(),
-          data.listCocktailIngredients(),
-          data.listIngredients(),
-          data.listSubstitutions(),
-          data.listBarInventory().catch(() => []),
-        ])
+    if (pendingLoad) return pendingLoad
+    pendingLoad = Promise.all([
+      data.listSpirits(),
+      data.listCocktails(),
+      data.listCocktailIngredients(),
+      data.listIngredients(),
+      data.listSubstitutions(),
+      data.listBarInventory().catch(() => []),
+    ]).then(([spirits, cocktails, recipes, ingredients, substitutions, inventory]) => {
       set({ spirits, cocktails, recipes, ingredients, substitutions, inventory, loaded: true, error: null })
-    } catch (e) {
+    }).catch((e: unknown) => {
       set({ error: e instanceof Error ? e.message : '데이터를 불러오지 못했어요' })
-    }
+    }).finally(() => { pendingLoad = undefined })
+    return pendingLoad
   },
 
   async retry() {

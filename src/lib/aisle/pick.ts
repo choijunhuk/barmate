@@ -91,7 +91,7 @@ function enrich(item: AisleItem, db: MenuDb): MenuItem {
 function wineFits(match: MenuMatch | null, ctx: AisleContext): boolean {
   if (match?.kind !== 'wine' || !ctx.profile?.onboarding_completed) return false
   const wine = ctx.db.wines.find((w) => w.id === match.id)
-  return wine !== undefined && tasteDistance(ctx.profile, wine) <= WINE_FIT_DISTANCE
+  return wine !== undefined && wine.sweetness != null && wine.acidity != null && wine.body != null && tasteDistance(ctx.profile, wine) <= WINE_FIT_DISTANCE
 }
 
 export function rankAisle(items: AisleItem[], ctx: AisleContext): { rows: AisleRow[]; picks: AisleRow[] } {

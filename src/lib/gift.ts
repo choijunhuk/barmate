@@ -54,13 +54,13 @@ export function isFamousBrand(wine: Wine): boolean {
 
 export function recommendGift(wines: Wine[], recipient: Recipient, budget: number): Wine[] {
   const config = RECIPIENT_CONFIG[recipient]
-  const pool = wines.filter((w) => w.avg_price_krw <= budget && config.types.includes(w.type))
+  const pool = wines.filter((w) => w.avg_price_krw != null && w.avg_price_krw <= budget && config.types.includes(w.type))
 
   const score = (w: Wine) =>
     (isFamousBrand(w) ? 2 : 0) +
     (w.beginner_friendly ? 1 : 0) +
     // 예산에 가까울수록 좋음 (선물은 예산을 채우는 게 성의)
-    (w.avg_price_krw / budget) * 1.5
+    ((w.avg_price_krw ?? 0) / budget) * 1.5
 
   return [...pool].sort((a, b) => score(b) - score(a)).slice(0, 3)
 }
@@ -92,13 +92,14 @@ export function recommendGiftSpirits(
 ): Spirit[] {
   const categories = GIFT_SPIRIT_CATEGORY[recipient]
   const pool = spirits.filter(
-    (s) => s.avg_price_krw <= budget && categories.includes(s.category),
+    (s): s is Spirit & { avg_price_krw: number } =>
+      s.avg_price_krw != null && s.avg_price_krw <= budget && categories.includes(s.category),
   )
-  const score = (s: Spirit) =>
+  const score = (s: Spirit & { avg_price_krw: number }) =>
     (isFamousSpiritBrand(s) ? 2 : 0) +
     (s.beginner_friendly ? 1 : 0) +
     (s.avg_price_krw / budget) * 1.5 +
     // 상사·부모님 선물에 강한 피트는 모험 — 감점
-    (recipient === 'boss' || recipient === 'parents' ? (s.peat_level >= 3 ? -1.5 : 0) : 0)
+    (recipient === 'boss' || recipient === 'parents' ? ((s.peat_level ?? 0) >= 3 ? -1.5 : 0) : 0)
   return [...pool].sort((a, b) => score(b) - score(a)).slice(0, 3)
 }

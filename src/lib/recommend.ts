@@ -13,6 +13,7 @@ export type TasteProfile = Pick<
 >
 
 export function tasteDistance(profile: TasteProfile, wine: Wine): number {
+  if (wine.sweetness == null || wine.body == null || wine.acidity == null) return Infinity
   return Math.sqrt(
     W_SWEETNESS * (profile.taste_sweetness - wine.sweetness) ** 2 +
       W_BODY * (profile.taste_body - wine.body) ** 2 +
@@ -43,6 +44,8 @@ export function recommend(
   const pool = wines.filter(
     (w) =>
       !excluded.has(w.id) &&
+      w.sweetness != null && w.body != null && w.acidity != null &&
+      w.avg_price_krw != null &&
       (budgetMax === undefined || w.avg_price_krw <= budgetMax) &&
       (type === undefined || w.type === type),
   )
@@ -69,6 +72,7 @@ export function spinRoulette(
 ): Wine | null {
   const pool = wines.filter(
     (w) =>
+      w.avg_price_krw != null &&
       (options.budgetMax === undefined || w.avg_price_krw <= options.budgetMax) &&
       (options.type === undefined || w.type === options.type),
   )

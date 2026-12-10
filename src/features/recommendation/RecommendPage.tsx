@@ -44,7 +44,7 @@ export default function RecommendPage() {
 
   const { picks, hasExplorationSlot } = useMemo(() => {
     const { min, max } = BUDGET_TABS[activeTab]
-    const pool = wines.filter((w) => w.avg_price_krw >= min && w.avg_price_krw < max)
+    const pool = wines.filter((w) => w.avg_price_krw != null && w.avg_price_krw >= min && w.avg_price_krw < max)
     const count = 6
     const picks = recommend(taste, pool, { count })
     // 엔진이 실제로 탐험 슬롯을 교체한 조건과 동일하게 판정 (recommend.ts 참조)

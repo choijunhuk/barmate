@@ -5,6 +5,7 @@ import { buildShoppingList, matchCocktail, scaleAmount } from '../../lib/canMake
 import { formatKrw } from '../../components/ui/WineCard'
 import { DetailSkeleton, ErrorState } from '../../components/ui/states'
 import { DetailHeader } from '../../components/ui/DetailHeader'
+import PersonalRating from '../../components/ui/PersonalRating'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { TECHNIQUE_ICON, TECHNIQUE_LABEL } from './CocktailCard'
@@ -15,13 +16,19 @@ const UNIT_LABEL: Record<RecipeUnit, string> = {
   piece: '개',
   tsp: '티스푼',
   filled: '잔 채우기',
+  barspoon: '바 스푼',
+  g: 'g',
+  sprig: '줄기',
+  leaf: '잎',
+  slice: '조각',
+  drop: '방울',
 }
 
 // 지거 없을 때 계량법: ml → 생활 도구 환산
 function homeMeasure(amountMl: number): string {
   if (amountMl >= 45) return `소주잔 약 ${(amountMl / 50).toFixed(1)}잔`
-  if (amountMl >= 15) return `밥숟가락 약 ${Math.round(amountMl / 15)}술`
-  return `티스푼 약 ${Math.round(amountMl / 5)}술`
+  if (amountMl >= 15) return `밥숟가락 약 ${Number((amountMl / 15).toFixed(1))}술`
+  return amountMl >= 0.5 ? `티스푼 약 ${Number((amountMl / 5).toFixed(1))}술` : '계량 스포이드 사용'
 }
 
 const TECHNIQUE_GUIDE: Record<string, string> = {
@@ -29,6 +36,8 @@ const TECHNIQUE_GUIDE: Record<string, string> = {
   shake: '셰이커(없으면 밀폐 텀블러)에 얼음과 재료를 넣고 10~15초 세게 흔들어 걸러 따르세요.',
   stir: '믹싱 글라스(없으면 컵)에 얼음과 재료를 넣고 바 스푼으로 30초쯤 차분히 저어 걸러 따르세요.',
   blend: '블렌더에 얼음과 재료를 넣고 곱게 갈아주세요.',
+  muddle: '잔에서 허브나 과일을 가볍게 으깬 뒤 나머지 재료를 섞어 주세요.',
+  layer: '재료가 섞이지 않도록 바 스푼 뒷면을 타고 천천히 부어 층을 만드세요.',
 }
 
 export default function CocktailDetailPage() {
@@ -107,7 +116,7 @@ export default function CocktailDetailPage() {
           </span>
         </div>
         <h1 className="font-display mt-2 text-xl font-semibold">{cocktail.name_ko}</h1>
-        <p className="text-sm text-faint">{cocktail.name_en}</p>
+        {cocktail.name_en !== cocktail.name_ko && <p className="text-sm text-faint">{cocktail.name_en}</p>}
         <p className="mt-2 text-sm text-ink">{cocktail.description_ko}</p>
         {cocktail.story_ko && (
           <p className="mt-2 rounded-xl bg-surface/70 px-3 py-2 text-xs text-muted">
@@ -115,6 +124,8 @@ export default function CocktailDetailPage() {
           </p>
         )}
       </div>
+
+      <PersonalRating kind="cocktail" id={cocktail.id} />
 
       <section className="mt-5">
         <div className="flex items-center justify-between px-1">
@@ -207,30 +218,28 @@ export default function CocktailDetailPage() {
         <h2 className="text-base font-bold text-ink">
           {TECHNIQUE_ICON[cocktail.technique]} 만드는 법
         </h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
-          {rows
-            .filter((r) => !r.is_optional)
-            .map((r) => {
-              const ing = ingredientById.get(r.ingredient_id)
-              return (
-                <li key={r.ingredient_id}>
-                  {ing?.name_ko}{' '}
-                  {r.unit === 'filled' ? '잔 끝까지' : `${scaleAmount(r, servings)}${UNIT_LABEL[r.unit]}`}
-                </li>
-              )
-            })}
-          <li>{TECHNIQUE_GUIDE[cocktail.technique]}</li>
-          {rows.some((r) => r.is_optional) && (
-            <li>
-              가니시:{' '}
-              {rows
-                .filter((r) => r.is_optional)
-                .map((r) => ingredientById.get(r.ingredient_id)?.name_ko)
-                .filter(Boolean)
-                .join(', ')}
-            </li>
-          )}
-        </ol>
+        {cocktail.steps_ko?.length ? (
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-muted">
+            {cocktail.steps_ko.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+        ) : (
+          <div className="mt-2 space-y-2 text-sm text-muted">
+            <p>{TECHNIQUE_GUIDE[cocktail.technique]}</p>
+            {rows.some((r) => r.is_optional) && (
+              <p>가니시 {rows.filter((r) => r.is_optional).map((r) => ingredientById.get(r.ingredient_id)?.name_ko).filter(Boolean).join(', ')}</p>
+            )}
+          </div>
+        )}
+        {cocktail.source_url && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3">
+            <a className="inline-flex min-h-11 items-center text-sm font-medium text-wine-700 underline" href={cocktail.source_url} target="_blank" rel="noreferrer">
+              원본 레시피 보기
+            </a>
+            <a className="inline-flex min-h-11 items-center text-xs text-muted underline" href="/licenses/bar-assistant.txt" target="_blank" rel="noreferrer">
+              Bar Assistant 데이터 라이선스
+            </a>
+          </div>
+        )}
       </section>
 
       {match && match.status !== 'ready' && shopping && shopping.items.length > 0 && (

@@ -41,13 +41,24 @@ function throwIf(error: { message: string } | null): void {
   if (error) throw new Error(error.message)
 }
 
+async function listCatalog<T>(table: string, ...orderBy: string[]): Promise<T[]> {
+  const pageSize = 500
+  const rows: T[] = []
+  for (;;) {
+    const query = getSupabase().from(table).select('*')
+    for (const column of orderBy) query.order(column)
+    const { data, error } = await query.range(rows.length, rows.length + pageSize - 1)
+    throwIf(error)
+    if (!data?.length) return rows
+    rows.push(...data as T[])
+  }
+}
+
 export const supabaseProvider: DataProvider = {
   mode: 'supabase',
 
   async listWines() {
-    const { data, error } = await getSupabase().from('wines').select('*')
-    throwIf(error)
-    return (data ?? []) as Wine[]
+    return listCatalog<Wine>('wines', 'id')
   },
   async getWine(id) {
     const { data, error } = await getSupabase().from('wines').select('*').eq('id', id).maybeSingle()
@@ -139,9 +150,7 @@ export const supabaseProvider: DataProvider = {
 
   // ===== BarMate 확장 =====
   async listSpirits() {
-    const { data, error } = await getSupabase().from('spirits').select('*')
-    throwIf(error)
-    return (data ?? []) as Spirit[]
+    return listCatalog<Spirit>('spirits', 'id')
   },
   async getSpirit(id) {
     const { data, error } = await getSupabase()
@@ -153,9 +162,7 @@ export const supabaseProvider: DataProvider = {
     return (data as Spirit) ?? null
   },
   async listCocktails() {
-    const { data, error } = await getSupabase().from('cocktails').select('*')
-    throwIf(error)
-    return (data ?? []) as Cocktail[]
+    return listCatalog<Cocktail>('cocktails', 'id')
   },
   async getCocktail(id) {
     const { data, error } = await getSupabase()
@@ -167,9 +174,7 @@ export const supabaseProvider: DataProvider = {
     return (data as Cocktail) ?? null
   },
   async listCocktailIngredients() {
-    const { data, error } = await getSupabase().from('cocktail_ingredients').select('*')
-    throwIf(error)
-    return (data ?? []) as CocktailIngredient[]
+    return listCatalog<CocktailIngredient>('cocktail_ingredients', 'cocktail_id', 'ingredient_id')
   },
   async listIngredients() {
     const { data, error } = await getSupabase().from('mixers_and_ingredients').select('*')
