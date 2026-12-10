@@ -29,7 +29,7 @@ export default function BeverageImage({
         alt={name}
         loading="lazy"
         onError={() => setFailed(true)}
-        className={`object-cover ${className ?? ''}`}
+        className={`${kind === 'spirit' || kind === 'wine' ? 'object-contain bg-surface-2' : 'object-cover'} ${className ?? ''}`}
       />
     )
   }

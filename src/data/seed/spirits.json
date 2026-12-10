@@ -18,7 +18,7 @@
     "peat_level": 1,
     "sweetness": 2,
     "beginner_friendly": true,
-    "image_url": null,
+    "image_url": "/images/catalog/spirit-johnnie-walker-red.jpg",
     "description_ko": "하이볼로 가장 즐겨 마시는 대중적인 스카치 위스키.",
     "recommended_serve": [
       "highball",
@@ -215,7 +215,7 @@
     "peat_level": 0,
     "sweetness": 3,
     "beginner_friendly": true,
-    "image_url": null,
+    "image_url": "/images/catalog/spirit-glenfiddich-12.jpg",
     "description_ko": "전 세계에서 가장 많이 팔리는 싱글몰트, 산뜻한 배향이 특징.",
     "recommended_serve": [
       "neat",
@@ -774,7 +774,7 @@
     "peat_level": 0,
     "sweetness": 1,
     "beginner_friendly": true,
-    "image_url": null,
+    "image_url": "/images/catalog/spirit-hendricks-gin.jpg",
     "description_ko": "오이와 장미향이 독특하게 어우러진 개성 있는 프리미엄 진.",
     "recommended_serve": [
       "cocktail"
@@ -1051,7 +1051,7 @@
     "peat_level": 0,
     "sweetness": 1,
     "beginner_friendly": true,
-    "image_url": null,
+    "image_url": "/images/catalog/spirit-absolut-vodka.jpg",
     "description_ko": "깨끗한 맛으로 칵테일 베이스로 가장 대중적인 보드카.",
     "recommended_serve": [
       "cocktail",
@@ -1748,7 +1748,7 @@
     "peat_level": 0,
     "sweetness": 3,
     "beginner_friendly": true,
-    "image_url": null,
+    "image_url": "/images/catalog/spirit-jameson.jpg",
     "description_ko": "3번 증류해 부드럽고 깔끔한 대표 아이리시 위스키.",
     "recommended_serve": [
       "rocks",

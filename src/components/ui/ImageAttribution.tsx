@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import type { BeverageImage, BeverageRef } from '../../types'
 import { data } from '../../lib/data'
+import bundledImages from '../../data/seed/beverage_images.json'
 
 // beverage_images를 한 번만 로드해 모듈 캐시 (로컬 모드는 [] 반환)
 let cache: Promise<BeverageImage[]> | null = null
 function loadImages(): Promise<BeverageImage[]> {
-  if (!cache) cache = data.listBeverageImages().catch(() => [])
+  if (!cache) cache = data.listBeverageImages()
+    .then((remote) => [...remote, ...bundledImages as BeverageImage[]])
+    .catch(() => bundledImages as BeverageImage[])
   return cache
 }
 
@@ -23,6 +26,7 @@ export function useBeverageImage(ref: BeverageRef | null): BeverageImage | null 
       alive = false
     }
   }, [ref])
+  if (!ref || img?.[`${ref.kind}_id`] !== ref.id) return null
   return img
 }
 
