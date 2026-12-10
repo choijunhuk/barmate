@@ -41,6 +41,7 @@ test('3. 홈바 재료 2개 → 만들 수 있는 칵테일 → 상세', async (
 test('4. 스피릿 목록 → 상세(하이볼·살 때 지표)', async ({ page }) => {
   await passAgeGate(page)
   await page.goto('/spirits')
+  await page.getByRole('searchbox', { name: '주류 검색' }).fill('가쿠빈')
   await page.getByRole('link', { name: /산토리 가쿠빈/ }).click()
   await expect(page).toHaveURL(/\/spirit\//)
   await expect(page.getByRole('heading', { name: /이 병 어떻게 마실까/ })).toBeVisible()

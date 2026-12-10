@@ -34,20 +34,20 @@ export interface Wine {
   country: string
   region: string
   vintage_note: string
-  sweetness: number // 1-5
-  acidity: number // 1-5
-  body: number // 1-5
-  tannin: number // 1-5
+  sweetness: number | null // 1-5, 출처에 없으면 null
+  acidity: number | null // 1-5
+  body: number | null // 1-5
+  tannin: number | null // 1-5
   abv: number
-  avg_price_krw: number
-  price_tier: PriceTier
+  avg_price_krw: number | null
+  price_tier: PriceTier | null
   description_ko: string
   beginner_friendly: boolean
   image_url: string | null
-  serving_temp_min: number
-  serving_temp_max: number
-  open_shelf_life_days: number
-  glass_type: GlassType
+  serving_temp_min: number | null
+  serving_temp_max: number | null
+  open_shelf_life_days: number | null
+  glass_type: GlassType | null
   price_note: string
 }
 
@@ -167,8 +167,8 @@ export type IngredientType =
   | 'bitters'
   | 'other'
 export type SubstitutionQuality = 'perfect' | 'good' | 'emergency'
-export type CocktailTechnique = 'build' | 'shake' | 'stir' | 'blend'
-export type RecipeUnit = 'ml' | 'dash' | 'piece' | 'tsp' | 'filled'
+export type CocktailTechnique = 'build' | 'shake' | 'stir' | 'blend' | 'muddle' | 'layer'
+export type RecipeUnit = 'ml' | 'dash' | 'piece' | 'tsp' | 'filled' | 'barspoon' | 'g' | 'sprig' | 'leaf' | 'slice' | 'drop'
 export type InventoryAmount = 'full' | 'half' | 'low'
 export type ServeStyle = 'neat' | 'rocks' | 'highball' | 'cocktail'
 
@@ -181,19 +181,20 @@ export interface Spirit {
   country: string
   region: string
   abv: number
-  avg_price_krw: number
-  price_tier: PriceTier
+  avg_price_krw: number | null
+  price_tier: PriceTier | null
   flavor_notes: string[]
-  peat_level: number // 0-5
-  sweetness: number // 1-5
+  peat_level: number | null // 0-5
+  sweetness: number | null // 1-5
   beginner_friendly: boolean
   image_url: string | null
   description_ko: string
   recommended_serve: ServeStyle[]
-  open_shelf_life_months: number // 와인(days)과 달리 월 단위
+  open_shelf_life_months: number | null // 와인(days)과 달리 월 단위
   open_shelf_life_days?: number // 막걸리·약주처럼 몇 주 안에 상하는 술은 일 단위(있으면 월 대신 이것)
   price_note: string
   volume_ml?: number // 시세가 가리키는 병 용량. 없으면 표준 700ml (소주 360ml, 막걸리 750ml 등)
+  source_url?: string | null
 }
 
 export interface Ingredient {
@@ -216,11 +217,13 @@ export interface Cocktail {
   technique: CocktailTechnique
   glass_type: string
   abv_estimate: number
-  sweetness: number // 1-5
+  sweetness: number | null // 1-5
   description_ko: string
   story_ko: string // 한 줄 유래
   image_url: string | null
   is_classic: boolean
+  source_url?: string | null
+  steps_ko?: string[]
 }
 
 export interface CocktailIngredient {

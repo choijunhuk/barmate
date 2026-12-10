@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { searchBeverages, beverageUrl } from './search'
-import type { Cocktail, Spirit, Wine } from '../types'
+import { searchBeverages, beverageUrl, searchScore } from './search'
+import type { Cocktail, CocktailIngredient, Ingredient, Spirit, Wine } from '../types'
 
 const wine = (id: string, ko: string, en: string) => ({ id, name_ko: ko, name_en: en }) as Wine
 const spirit = (id: string, ko: string, en: string) => ({ id, name_ko: ko, name_en: en }) as Spirit
@@ -38,6 +38,30 @@ describe('searchBeverages', () => {
 
   it('쿼리 앞뒤 공백 무시', () => {
     expect(searchBeverages('  알파  ', wines, spirits, cocktails).map((h) => h.id)).toEqual(['w1'])
+  })
+
+  it('공백과 구두점, 악센트를 정규화하고 여러 단어를 찾는다', () => {
+    expect(searchScore('cafe gin', 'Café-Gin')).toBe(0)
+    expect(searchScore('alpha montes', '몬테스 알파', 'Montes Alpha')).not.toBeNull()
+    expect(searchScore('no match', '몬테스 알파', 'Montes Alpha')).toBeNull()
+  })
+
+  it('칵테일 재료를 찾되 이름이 일치하는 제품을 먼저 보여준다', () => {
+    const ingredients = [{ id: 'lime', name_ko: '라임 주스', name_en: 'Lime Juice' }] as Ingredient[]
+    const recipes = [{ cocktail_id: 'c1', ingredient_id: 'lime' }] as CocktailIngredient[]
+    const hits = searchBeverages('lime', [wine('lime-wine', '라임 와인', 'Lime Wine')], spirits, cocktails, 10, ingredients, recipes)
+    expect(hits.map((hit) => hit.id)).toEqual(['lime-wine', 'c1'])
+  })
+
+  it('제품명과 생산지·한국어 주종을 섞어 검색할 수 있다', () => {
+    const whisky: Spirit = { ...spirits[0], category: 'whisky', country: 'Scotland', region: 'Speyside' }
+    const hits = searchBeverages('speyside 발베니 위스키', [], [whisky], [])
+    expect(hits.map((hit) => hit.id)).toEqual(['s1'])
+  })
+
+  it('사용자가 전체 결과를 열면 6건 이후 제품도 반환한다', () => {
+    const many = Array.from({ length: 70 }, (_, index) => wine(`w${index}`, `테스트 와인 ${index}`, `Test Wine ${index}`))
+    expect(searchBeverages('테스트', many, [], [], Infinity)).toHaveLength(70)
   })
 })
 

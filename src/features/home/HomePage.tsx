@@ -12,6 +12,7 @@ import { matchAll } from '../../lib/canMake'
 import { beverageUrl, searchBeverages } from '../../lib/search'
 import type { ActiveDeal } from '../../lib/data/types'
 import { QUICK_FOODS } from '../pairing/constants'
+import PersonalRecommendations from './PersonalRecommendations'
 
 const QUICK_EMOJI: Record<string, string> = {
   치킨: '🍗',
@@ -56,6 +57,7 @@ export default function HomePage() {
         <MoodBanner />
         <CanMakeWidget />
       </div>
+      <PersonalRecommendations />
 
       {!profile?.onboarding_completed && (
         <Link
@@ -191,24 +193,23 @@ function GlobalSearch() {
   }, [load, bar])
 
   const hits = useMemo(
-    () => searchBeverages(q, wines, bar.spirits, bar.cocktails, 6),
-    [q, wines, bar.spirits, bar.cocktails],
+    () => searchBeverages(q, wines, bar.spirits, bar.cocktails, 6, bar.ingredients, bar.recipes),
+    [q, wines, bar.spirits, bar.cocktails, bar.ingredients, bar.recipes],
   )
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (hits.length === 0) return
-    if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setCursor((c) => (c + 1) % hits.length)
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setCursor((c) => (c <= 0 ? hits.length - 1 : c - 1))
-    } else if (e.key === 'Enter' && cursor >= 0) {
-      e.preventDefault()
-      navigate(beverageUrl(hits[cursor]))
-    } else if (e.key === 'Escape') {
+    if (e.key === 'Escape') {
       setQ('')
       setCursor(-1)
+    } else if (e.key === 'ArrowDown' && hits.length) {
+      e.preventDefault()
+      setCursor((c) => (c + 1) % hits.length)
+    } else if (e.key === 'ArrowUp' && hits.length) {
+      e.preventDefault()
+      setCursor((c) => (c <= 0 ? hits.length - 1 : c - 1))
+    } else if (e.key === 'Enter' && q.trim()) {
+      e.preventDefault()
+      navigate(cursor >= 0 && hits[cursor] ? beverageUrl(hits[cursor]) : `/search?q=${encodeURIComponent(q.trim())}`)
     }
   }
 
@@ -224,6 +225,9 @@ function GlobalSearch() {
           onKeyDown={onKeyDown}
           role="combobox"
           aria-expanded={hits.length > 0}
+          aria-autocomplete="list"
+          aria-controls={hits.length > 0 ? 'home-search-results' : undefined}
+          aria-activedescendant={cursor >= 0 && hits[cursor] ? `home-search-result-${cursor}` : undefined}
           aria-label="와인·위스키·칵테일 통합 검색"
           placeholder="🔍 와인·위스키·칵테일 통합 검색"
           className="w-full rounded-2xl border border-line bg-surface px-4 py-3 pr-10 text-sm outline-none focus:border-wine-400"
@@ -243,10 +247,13 @@ function GlobalSearch() {
         )}
       </div>
       {hits.length > 0 && (
-        <div className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
+        <div id="home-search-results" role="listbox" className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
           {hits.map((h, i) => (
             <Link
               key={`${h.kind}-${h.id}`}
+              id={`home-search-result-${i}`}
+              role="option"
+              aria-selected={i === cursor}
               to={beverageUrl(h)}
               className={`flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50 ${
                 i === cursor ? 'bg-wine-50' : ''
@@ -258,9 +265,14 @@ function GlobalSearch() {
           ))}
         </div>
       )}
+      {q.trim() && (
+        <Link to={`/search?q=${encodeURIComponent(q.trim())}`} className="mt-1 block rounded-xl bg-wine-50 px-4 py-2.5 text-center text-sm font-semibold text-wine-800">
+          전체 검색 결과 보기 →
+        </Link>
+      )}
       {q.trim() !== '' && hits.length === 0 && (
         <p className="mt-1 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
-          "{q}" 검색 결과가 없어요 — 라벨 스캔으로 찾아보세요 📷
+          "{q}" 검색 결과가 없어요
         </p>
       )}
     </div>

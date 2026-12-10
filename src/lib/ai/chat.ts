@@ -24,8 +24,9 @@ export function validateChatInput(message: string, options: ChatOptions): string
   return null
 }
 
-export function pickWineCandidates(wines: Wine[], options: ChatOptions): Wine[] {
+export function pickWineCandidates(wines: Wine[], options: ChatOptions): (Wine & { avg_price_krw: number })[] {
   return wines
+    .filter((w): w is Wine & { avg_price_krw: number } => w.avg_price_krw != null)
     .filter((w) => !options.budget_max || w.avg_price_krw <= options.budget_max)
     .filter((w) => !options.type || w.type === options.type)
     .sort((a, b) => a.avg_price_krw - b.avg_price_krw)

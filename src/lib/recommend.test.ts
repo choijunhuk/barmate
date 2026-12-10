@@ -43,6 +43,11 @@ const dry = makeWine({ id: 'dry', sweetness: 1, body: 4, acidity: 3 })
 const midWine = makeWine({ id: 'mid', sweetness: 3, body: 3, acidity: 3 })
 
 describe('recommend', () => {
+  it('자료에 없는 맛 점수와 가격은 취향·예산 추천에서 제외한다', () => {
+    const reference = makeWine({ id: 'reference', sweetness: null, acidity: null, body: null, avg_price_krw: null })
+    expect(recommend(profile(), [reference, dry])).toEqual([dry])
+    expect(spinRoulette([reference])).toBeNull()
+  })
   // 1. 단맛 5 유저 1순위가 드라이면 실패 (스펙 명시 케이스)
   it('단맛 5 유저에게 스위트 와인이 드라이보다 앞선다', () => {
     const result = recommend(profile({ taste_sweetness: 5 }), [dry, sweet])

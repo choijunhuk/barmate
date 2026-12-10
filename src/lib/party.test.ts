@@ -50,6 +50,13 @@ const pairings: Pairing[] = [
 ]
 
 describe('planParty', () => {
+  it('국내 가격 없는 참조 와인은 코스 예산에 넣지 않는다', () => {
+    const reference = wine({ id: 'reference-red', avg_price_krw: null })
+    const plan = planParty([reference, ...wines], pairings, { people: 2, menus: ['삼겹살'], budget: 100000 })
+    if (!plan.ok) throw new Error('should be ok')
+    expect(plan.slots.some((slot) => slot.wine.id === reference.id)).toBe(false)
+    expect(recommendGift([reference, ...wines], 'boss', 50000).some((pick) => pick.id === reference.id)).toBe(false)
+  })
   it('정상 구성: 스파클링 + 메인 + 잔 수 계산', () => {
     const plan = planParty(wines, pairings, { people: 2, menus: ['삼겹살'], budget: 100000 })
     expect(plan.ok).toBe(true)
@@ -86,7 +93,7 @@ describe('planParty', () => {
 describe('recommendGift', () => {
   it('예산 하드컷 + 유명 브랜드 우선', () => {
     const picks = recommendGift(wines, 'boss', 50000)
-    expect(picks.every((w) => w.avg_price_krw <= 50000)).toBe(true)
+    expect(picks.every((w) => w.avg_price_krw != null && w.avg_price_krw <= 50000)).toBe(true)
     expect(picks[0].id).toBe('montes-alpha-cab') // famous prefix + 예산 근접
   })
   it('수신자 타입 필터 (연인 → 로제/스파클링)', () => {

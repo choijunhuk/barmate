@@ -26,7 +26,7 @@ export const SERVE_LABEL: Record<ServeStyle, string> = {
 export function serveSuggestions(spirit: Spirit): { style: ServeStyle; reason: string }[] {
   const reasons: Record<ServeStyle, string> = {
     neat:
-      spirit.peat_level >= 3
+      (spirit.peat_level ?? 0) >= 3
         ? '피트 향을 온전히 느끼려면 아무것도 섞지 않는 게 최고예요'
         : '향이 풍부한 병이라 그대로 마셔야 제 맛이에요',
     rocks:
@@ -34,7 +34,7 @@ export function serveSuggestions(spirit: Spirit): { style: ServeStyle; reason: s
         ? '도수가 있는 편이라 얼음이 녹으며 부드럽게 열려요'
         : '차갑게 마시면 단맛과 목넘김이 살아나요',
     highball:
-      spirit.sweetness >= 3
+      (spirit.sweetness ?? 0) >= 3
         ? '달콤한 향이 탄산과 만나면 청량하게 확 살아나요'
         : '깔끔한 스타일이라 탄산에 타면 데일리로 딱이에요',
     cocktail: '개성이 뚜렷해 칵테일 베이스로 진가를 발휘해요',
@@ -52,7 +52,7 @@ export interface HighballRecipe {
 
 export function highballRecipes(spirit: Spirit): HighballRecipe[] {
   const recipes: HighballRecipe[] = []
-  if (spirit.peat_level >= 3) {
+  if ((spirit.peat_level ?? 0) >= 3) {
     recipes.push({
       mixer: '탄산수',
       ratio: '1:3',
@@ -137,7 +137,7 @@ export function spiritMonthsLeft(
   spirit: Spirit,
   today: Date,
 ): number | null {
-  if (!openedAt) return null
+  if (!openedAt || spirit.open_shelf_life_months == null) return null
   const opened = new Date(openedAt + 'T00:00:00')
   const deadline = new Date(opened)
   deadline.setMonth(deadline.getMonth() + spirit.open_shelf_life_months)

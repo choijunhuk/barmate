@@ -8,13 +8,15 @@ import { latestFreshness } from '../../lib/freshness'
 import { TYPE_LABEL, TYPE_COLOR, formatKrw } from '../../components/ui/WineCard'
 import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
 import { DetailHeader } from '../../components/ui/DetailHeader'
+import PersonalRating from '../../components/ui/PersonalRating'
 import { Button } from '../../components/ui/primitives'
 import Term from '../../components/ui/Term'
 import BeverageImage from '../../components/ui/BeverageImage'
+import PriceHistoryChart from '../../components/ui/PriceHistoryChart'
 import ImageAttribution, { useBeverageImage } from '../../components/ui/ImageAttribution'
 import { useWineStore } from '../../stores/useWineStore'
 
-const GLASS_LABEL: Record<Wine['glass_type'], string> = {
+const GLASS_LABEL: Record<NonNullable<Wine['glass_type']>, string> = {
   bordeaux: '보르도 글라스',
   burgundy: '부르고뉴 글라스',
   flute: '플루트 글라스',
@@ -33,28 +35,6 @@ function AttrBar({ label, value }: { label: string; value: number }) {
       </div>
       <span className="w-6 text-right text-muted">{value}/5</span>
     </div>
-  )
-}
-
-function Sparkline({ points }: { points: { date: string; price: number }[] }) {
-  if (points.length < 2) return null
-  const w = 280
-  const h = 60
-  const prices = points.map((p) => p.price)
-  const min = Math.min(...prices)
-  const max = Math.max(...prices)
-  const span = max - min || 1
-  const path = points
-    .map((p, i) => {
-      const x = (i / (points.length - 1)) * w
-      const y = h - ((p.price - min) / span) * (h - 8) - 4
-      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-16 w-full" role="img" aria-label="가격 추이">
-      <path d={path} fill="none" stroke="var(--color-wine-500)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
   )
 }
 
@@ -84,6 +64,7 @@ export default function WineDetailPage() {
   async function setAlert() {
     if (!wine) return
     const target = latest[0] ? Math.round(latest[0].price_krw * 0.9) : wine.avg_price_krw
+    if (target == null) return
     await data.addAlert(wine.id, target)
     setAlertSet(true)
   }
@@ -120,25 +101,36 @@ export default function WineDetailPage() {
         </p>
         <p className="mt-3 text-sm text-ink">{wine.description_ko}</p>
 
-        <div className="mt-4 space-y-1.5">
-          <AttrBar label="단맛" value={wine.sweetness} />
-          <AttrBar label="산미" value={wine.acidity} />
-          <AttrBar label="바디" value={wine.body} />
-          <AttrBar label="탄닌" value={wine.tannin} />
-        </div>
+        {(wine.sweetness != null || wine.acidity != null || wine.body != null || wine.tannin != null) && (
+          <div className="mt-4 space-y-1.5">
+            {wine.sweetness != null && <AttrBar label="단맛" value={wine.sweetness} />}
+            {wine.acidity != null && <AttrBar label="산미" value={wine.acidity} />}
+            {wine.body != null && <AttrBar label="바디" value={wine.body} />}
+            {wine.tannin != null && <AttrBar label="탄닌" value={wine.tannin} />}
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-muted">
-          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
-            🌡️ {wine.serving_temp_min}~{wine.serving_temp_max}°C
-          </span>
-          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
-            🥂 {GLASS_LABEL[wine.glass_type]}
-          </span>
-          <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
-            ⏳ 오픈 후 {wine.open_shelf_life_days}일 이내
-          </span>
+          {wine.serving_temp_min != null && wine.serving_temp_max != null && (
+            <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">
+              🌡️ {wine.serving_temp_min}~{wine.serving_temp_max}°C
+            </span>
+          )}
+          {wine.glass_type && (
+            <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">🥂 {GLASS_LABEL[wine.glass_type]}</span>
+          )}
+          {wine.open_shelf_life_days != null && (
+            <span className="rounded-full bg-surface px-2.5 py-1 shadow-sm">⏳ 오픈 후 {wine.open_shelf_life_days}일 이내</span>
+          )}
         </div>
+        {wine.id.startsWith('xwines-') && (
+          <p className="mt-3 text-xs text-muted">
+            자료 출처: <a className="underline" href="https://github.com/rogerioxavier/X-Wines" target="_blank" rel="noreferrer">X-Wines 공개 데이터</a>
+          </p>
+        )}
       </div>
+
+      <PersonalRating kind="wine" id={wine.id} />
 
       <section className="mt-5">
         <h2 className="px-1 text-base font-bold text-ink">💰 채널별 시세</h2>
@@ -173,7 +165,7 @@ export default function WineDetailPage() {
             ))}
           </div>
         )}
-        <Sparkline points={history} />
+        <PriceHistoryChart points={history} />
         {freshness && (
           <p className={`mt-1 text-center text-[11px] ${freshness.stale ? 'text-faint' : 'text-muted'}`}>
             {freshness.label}
@@ -183,9 +175,11 @@ export default function WineDetailPage() {
         <p className="mt-1 text-center text-[11px] text-faint">
           시세는 참고용이며 매장별로 다를 수 있어요
         </p>
-        <Button variant="secondary" full className="mt-2" onClick={setAlert} disabled={alertSet}>
-          {alertSet ? '✅ 가격 알림 설정됨' : '🔔 최저가 10% 하락 시 알림받기'}
-        </Button>
+        {(latest.length > 0 || wine.avg_price_krw != null) && (
+          <Button variant="secondary" full className="mt-2" onClick={setAlert} disabled={alertSet}>
+            {alertSet ? '✅ 가격 알림 설정됨' : '🔔 최저가 10% 하락 시 알림받기'}
+          </Button>
+        )}
       </section>
 
       <section className="mt-5">

@@ -68,6 +68,13 @@ describe('useWineStore', () => {
 })
 
 describe('useBarStore', () => {
+  it('여러 화면에서 동시에 열어도 큰 카탈로그는 한 번만 요청한다', async () => {
+    const spirits = vi.spyOn(data, 'listSpirits')
+    await Promise.all([useBarStore.getState().load(), useBarStore.getState().load()])
+    expect(spirits).toHaveBeenCalledTimes(1)
+    expect(useBarStore.getState().spirits.length).toBeGreaterThan(1000)
+  })
+
   it('로드 실패 → retry 성공 사이클', async () => {
     const spy = vi.spyOn(data, 'listSpirits').mockRejectedValue(new Error('boom'))
     await useBarStore.getState().load()

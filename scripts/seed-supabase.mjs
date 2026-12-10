@@ -12,20 +12,31 @@ if (!url || !key) {
 const sb = createClient(url, key)
 const read = (f) => JSON.parse(readFileSync(new URL(`../src/data/seed/${f}`, import.meta.url)))
 
-// price_note는 wines 테이블 default와 중복이지만 명시 유지
 const tables = [
   ['wines', read('wines.json')],
+  ['spirits', read('spirits.json')],
+  ['cocktails', read('cocktails.json')],
+  ['mixers_and_ingredients', read('ingredients.json')],
+  ['cocktail_ingredients', read('cocktail_ingredients.json')],
+  ['ingredient_substitutions', read('substitutions.json')],
   ['price_records', read('price_records.json')],
+  ['price_records', read('spirit_prices.json')],
   ['stores', read('stores.json')],
-  ['store_inventory', read('store_inventory.json')],
+  ['store_inventory', read('store_inventory.json'), 'store_id,wine_id'],
+  ['store_inventory', read('spirit_store_inventory.json'), 'store_id,spirit_id'],
   ['pairings', read('pairings.json')],
+  ['pairings', read('spirit_pairings.json')],
 ]
 
-for (const [table, rows] of tables) {
-  const { error } = await sb.from(table).upsert(rows)
-  if (error) {
-    console.error(`❌ ${table}:`, error.message)
-    process.exit(1)
+const batchSize = 500
+for (const [table, rows, onConflict] of tables) {
+  for (let start = 0; start < rows.length; start += batchSize) {
+    const batch = rows.slice(start, start + batchSize)
+    const { error } = await sb.from(table).upsert(batch, { onConflict, defaultToNull: false })
+    if (error) {
+      console.error(`❌ ${table} (행 ${start + 1}–${start + batch.length}):`, error.message)
+      process.exit(1)
+    }
   }
   console.log(`✅ ${table}: ${rows.length} rows`)
 }

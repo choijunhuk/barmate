@@ -67,7 +67,7 @@ function ratingWeight(rating: number): number {
   return 0
 }
 
-type Resolved = { kind: DrinkKind; id: string; name_ko: string; name_en: string; sweetness: number; base: SpiritCategory | null }
+type Resolved = { kind: DrinkKind; id: string; name_ko: string; name_en: string; sweetness: number | null; base: SpiritCategory | null }
 
 function resolveEntry(e: CellarEntry, db: MenuDb): Resolved | null {
   if (e.wine_id) {
@@ -136,8 +136,10 @@ export function computeMenuTaste(
     if (!r) continue
     kind[r.kind] += w
     if (r.base) base[r.base] = (base[r.base] ?? 0) + w
-    sweetSum += r.sweetness * w
-    weightSum += w
+    if (r.sweetness != null) {
+      sweetSum += r.sweetness * w
+      weightSum += w
+    }
   }
 
   const sweetness =

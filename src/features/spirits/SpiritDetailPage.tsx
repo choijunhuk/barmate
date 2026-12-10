@@ -8,32 +8,12 @@ import { latestFreshness } from '../../lib/freshness'
 import { formatKrw } from '../../components/ui/WineCard'
 import { DetailSkeleton, Empty, ErrorState } from '../../components/ui/states'
 import { DetailHeader } from '../../components/ui/DetailHeader'
+import PersonalRating from '../../components/ui/PersonalRating'
 import { Button } from '../../components/ui/primitives'
+import PriceHistoryChart from '../../components/ui/PriceHistoryChart'
 import { kindForSpiritCategory } from '../../lib/barPlace'
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
-
-function Sparkline({ points }: { points: { date: string; price: number }[] }) {
-  if (points.length < 2) return null
-  const w = 280
-  const h = 72
-  const prices = points.map((p) => p.price)
-  const min = Math.min(...prices)
-  const max = Math.max(...prices)
-  const span = max - min || 1
-  const path = points
-    .map((p, i) => {
-      const x = (i / (points.length - 1)) * w
-      const y = h - ((p.price - min) / span) * (h - 10) - 5
-      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 h-20 w-full" role="img" aria-label="6개월 가격 추이">
-      <path d={path} fill="none" stroke="var(--color-wine-500)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 export default function SpiritDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -62,6 +42,9 @@ export default function SpiritDetailPage() {
   if (!bar.loaded) return <DetailSkeleton />
   if (!spirit) return <ErrorState message="스피릿을 찾을 수 없어요" />
   const barKind = kindForSpiritCategory(spirit.category)
+  const peatLevel = spirit.peat_level
+  const shelfLife = spirit.open_shelf_life_days != null ? `${spirit.open_shelf_life_days}일`
+    : spirit.open_shelf_life_months != null ? `${spirit.open_shelf_life_months}개월` : null
 
   async function setRestockAlert() {
     if (!spirit) return
@@ -78,43 +61,52 @@ export default function SpiritDetailPage() {
           {spirit.subcategory && ` · ${spirit.subcategory.replace('_', ' ')}`}
         </span>
         <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
-        <p className="text-sm text-faint">{spirit.name_en}</p>
+        {spirit.name_en !== spirit.name_ko && <p className="text-sm text-faint">{spirit.name_en}</p>}
         <p className="mt-1 text-xs text-muted">
-          {spirit.country} {spirit.region} · {spirit.abv}%{spirit.volume_ml != null && ` · ${spirit.volume_ml}ml`} · 오픈 후{' '}
-          {spirit.open_shelf_life_days
-            ? `${spirit.open_shelf_life_days}일`
-            : `${spirit.open_shelf_life_months}개월`}{' '}
-          이내 권장
+          {[spirit.country, spirit.region, `${spirit.abv}%`, spirit.volume_ml != null && `${spirit.volume_ml}ml`,
+            shelfLife && `오픈 후 ${shelfLife} 이내 권장`].filter(Boolean).join(' · ')}
         </p>
-        <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>
+        {spirit.description_ko && <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>}
+        {spirit.source_url && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3">
+            <a className="inline-flex min-h-11 items-center text-sm font-medium text-amber-800 underline" href={spirit.source_url} target="_blank" rel="noreferrer">
+              제품 출처 보기
+            </a>
+            <a className="inline-flex min-h-11 items-center text-xs text-muted underline" href="https://github.com/the-remade-agency/global-spirits-inventory" target="_blank" rel="noreferrer">
+              Global Spirits Inventory · CC BY 4.0
+            </a>
+          </div>
+        )}
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        {spirit.flavor_notes.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">
           {spirit.flavor_notes.map((n) => (
             <span key={n} className="rounded-full bg-surface px-2.5 py-1 text-[11px] text-muted shadow-sm">
               {n}
             </span>
           ))}
-        </div>
+        </div>}
 
-        {spirit.category === 'whisky' && (
+        {spirit.category === 'whisky' && peatLevel != null && (
           <div className="mt-3 flex items-center gap-2 text-xs">
             <span className="text-faint">피트</span>
             <div className="flex gap-0.5">
               {[1, 2, 3, 4, 5].map((n) => (
                 <span
                   key={n}
-                  className={`h-3 w-5 rounded-sm ${n <= spirit.peat_level ? 'bg-gray-800' : 'bg-line'}`}
+                  className={`h-3 w-5 rounded-sm ${n <= peatLevel ? 'bg-gray-800' : 'bg-line'}`}
                 />
               ))}
             </div>
             <span className="text-muted">
-              {spirit.peat_level === 0 ? '논피트' : spirit.peat_level >= 4 ? '강한 스모크' : '은은한 스모크'}
+              {peatLevel === 0 ? '논피트' : peatLevel >= 4 ? '강한 스모크' : '은은한 스모크'}
             </span>
           </div>
         )}
       </div>
 
-      <section className="mt-5">
+      <PersonalRating kind="spirit" id={spirit.id} />
+
+      {spirit.recommended_serve.length > 0 && <section className="mt-5">
         <h2 className="px-1 text-base font-bold text-ink">🥃 이 병 어떻게 마실까</h2>
         <div className="mt-2 space-y-2">
           {serveSuggestions(spirit).map(({ style, reason }) => (
@@ -124,7 +116,7 @@ export default function SpiritDetailPage() {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       {spirit.recommended_serve.includes('highball') && (
         <section className="mt-4 rounded-2xl bg-sky-50 p-4">
@@ -166,7 +158,7 @@ export default function SpiritDetailPage() {
             </p>
           </div>
         )}
-        <Sparkline points={history} />
+        <PriceHistoryChart points={history} />
         {latest.length === 0 ? (
           <Empty title="아직 시세 정보가 없어요" />
         ) : (

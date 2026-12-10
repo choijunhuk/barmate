@@ -57,7 +57,10 @@ export default function StoresPage() {
     if (byProduct) list = list.filter((s) => stockByStore.has(s.id))
     return [...list]
       .map((s) => ({ store: s, dist: distanceKm(center.lat, center.lng, s.lat, s.lng) }))
-      .sort((a, b) => a.dist - b.dist)
+      .sort((a, b) =>
+        Number(stockByStore.get(b.store.id)?.in_stock === true) -
+        Number(stockByStore.get(a.store.id)?.in_stock === true) || a.dist - b.dist,
+      )
   }, [stores, byProduct, stockByStore, center])
 
   // 새 배열 참조로 KakaoMap effect가 매 렌더 재실행돼 지도를 재생성하지 않도록 메모이즈
@@ -79,7 +82,7 @@ export default function StoresPage() {
       </Link>
       {productName && (
         <p className="mt-1 px-1 text-sm text-muted">
-          <b className="text-wine-700">{productName}</b> 재고가 있는 매장이에요
+          <b className="text-wine-700">{productName}</b>의 매장별 재고 기록이에요
         </p>
       )}
 
@@ -120,7 +123,10 @@ export default function StoresPage() {
 
       <div className="mt-4 space-y-2">
         {sorted.length === 0 ? (
-          <Empty title="조건에 맞는 매장이 없어요" hint="다른 지역을 선택해보세요" />
+          <Empty
+            title={byProduct ? '이 상품의 매장 재고 기록이 없어요' : '조건에 맞는 매장이 없어요'}
+            hint={byProduct ? '재고는 매장의 최신 안내를 확인해 보세요' : '다른 지역을 선택해보세요'}
+          />
         ) : (
           sorted.map(({ store, dist }) => {
             const stock = stockByStore.get(store.id)
