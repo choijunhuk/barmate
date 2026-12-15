@@ -2672,5 +2672,19 @@
   {"cocktail_id":"honey-lemon-soda","ingredient_id":"soda-water","amount":120,"unit":"ml","is_optional":false,"sort_order":2},
   {"cocktail_id":"orange-spritz-zero","ingredient_id":"orange-juice","amount":80,"unit":"ml","is_optional":false,"sort_order":0},
   {"cocktail_id":"orange-spritz-zero","ingredient_id":"soda-water","amount":100,"unit":"ml","is_optional":false,"sort_order":1},
-  {"cocktail_id":"orange-spritz-zero","ingredient_id":"lemon-juice","amount":10,"unit":"ml","is_optional":false,"sort_order":2}
+  {"cocktail_id":"orange-spritz-zero","ingredient_id":"lemon-juice","amount":10,"unit":"ml","is_optional":false,"sort_order":2},
+  {"cocktail_id":"midori-sour","ingredient_id":"melon-liqueur","amount":45,"unit":"ml","is_optional":false,"sort_order":0},
+  {"cocktail_id":"midori-sour","ingredient_id":"lemon-juice","amount":30,"unit":"ml","is_optional":false,"sort_order":1},
+  {"cocktail_id":"midori-sour","ingredient_id":"simple-syrup","amount":15,"unit":"ml","is_optional":false,"sort_order":2},
+  {"cocktail_id":"midori-sour","ingredient_id":"lemon-wedge","amount":1,"unit":"piece","is_optional":true,"sort_order":3},
+  {"cocktail_id":"japanese-slipper","ingredient_id":"melon-liqueur","amount":30,"unit":"ml","is_optional":false,"sort_order":0},
+  {"cocktail_id":"japanese-slipper","ingredient_id":"triple-sec","amount":30,"unit":"ml","is_optional":false,"sort_order":1},
+  {"cocktail_id":"japanese-slipper","ingredient_id":"lemon-juice","amount":30,"unit":"ml","is_optional":false,"sort_order":2},
+  {"cocktail_id":"japanese-slipper","ingredient_id":"maraschino-cherry","amount":1,"unit":"piece","is_optional":true,"sort_order":3},
+  {"cocktail_id":"midori-melon-ball","ingredient_id":"melon-liqueur","amount":30,"unit":"ml","is_optional":false,"sort_order":0},
+  {"cocktail_id":"midori-melon-ball","ingredient_id":"vodka-plain","amount":30,"unit":"ml","is_optional":false,"sort_order":1},
+  {"cocktail_id":"midori-melon-ball","ingredient_id":"orange-juice","amount":1,"unit":"filled","is_optional":false,"sort_order":2},
+  {"cocktail_id":"midori-melon-ball","ingredient_id":"orange-slice","amount":1,"unit":"piece","is_optional":true,"sort_order":3},
+  {"cocktail_id":"midori-pineapple","ingredient_id":"melon-liqueur","amount":45,"unit":"ml","is_optional":false,"sort_order":0},
+  {"cocktail_id":"midori-pineapple","ingredient_id":"pineapple-juice","amount":90,"unit":"ml","is_optional":false,"sort_order":1}
 ]

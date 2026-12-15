@@ -111,7 +111,6 @@ export default function ScanPage() {
           {results.map((r, i) => (
             <LabelCard photo={photo} key={`${r.name_en ?? ''}|${r.name_ko ?? ''}|${i}`} result={r} />
           ))}
-
         </div>
       )}
       <MenuScanLink />
@@ -135,20 +134,24 @@ function LabelCard({ result, photo }: { result: ScanResult; photo: File | null }
       <p className="mt-1 text-sm text-muted">
         {[result.kind === 'spirit' ? result.category : result.grape, result.country].filter(Boolean).join(' · ')}
       </p>
-      {to ? (
-        <Link to={to} className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white">
+      {to && (
+        <Link to={to} className="mt-4 block rounded-2xl border border-wine-300 py-3 text-center font-bold text-wine-700">
           {result.matched_wine_id ? '🍷' : '🥃'} 상세 정보 · 시세 보기
         </Link>
-      ) : (
-        (result.name_ko ?? result.name_en) && (
-          <Link
-            to="/cellar"
-            state={{ addDrink: { name: result.name_ko ?? result.name_en, ...(photo ? { photo } : {}) } }}
-            className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
-          >
-            📔 이 술 리뷰 쓰기
-          </Link>
-        )
+      )}
+      {(result.name_ko ?? result.name_en) && (
+        <Link
+          to="/cellar"
+          state={{ addDrink: {
+            name: result.name_ko ?? result.name_en,
+            ...(result.matched_wine_id ? { kind: 'wine', id: result.matched_wine_id } : {}),
+            ...(result.matched_spirit_id ? { kind: 'spirit', id: result.matched_spirit_id } : {}),
+            ...(photo ? { photo } : {}),
+          } }}
+          className="mt-2 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
+        >
+          📔 이 술 리뷰 쓰기
+        </Link>
       )}
     </div>
   )

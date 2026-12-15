@@ -40,3 +40,16 @@ describe('local cellar place', () => {
     expect('place' in entries[0]).toBe(false)
   })
 })
+
+describe('local cellar damaged data', () => {
+  beforeEach(() => localStorage.clear())
+
+  it.each(['{broken', '{}'])('keeps unreadable stored data intact after every mutation', async (raw) => {
+    localStorage.setItem('winemate.cellar', raw)
+    await expect(local.listCellarEntries()).rejects.toThrow('다이어리 데이터를 읽을 수 없어요')
+    await expect(local.addCellarEntry(base)).rejects.toThrow('다이어리 데이터를 읽을 수 없어요')
+    await expect(local.updateCellarEntry('entry', { one_liner: 'changed' })).rejects.toThrow('다이어리 데이터를 읽을 수 없어요')
+    await expect(local.deleteCellarEntry('entry')).rejects.toThrow('다이어리 데이터를 읽을 수 없어요')
+    expect(localStorage.getItem('winemate.cellar')).toBe(raw)
+  })
+})

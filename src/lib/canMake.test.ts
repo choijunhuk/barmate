@@ -1,3 +1,4 @@
+import { barExpansions } from './barExpansion'
 import { describe, it, expect } from 'vitest'
 import { buildShoppingList, matchAll, matchCocktail, scaleAmount, type CanMakeContext } from './canMake'
 import type { Cocktail, CocktailIngredient, Ingredient, IngredientSubstitution } from '../types'
@@ -192,5 +193,42 @@ describe('scaleAmount', () => {
 describe('scaleAmount piece 배수', () => {
   it('piece는 인분 비례 (가니시 개수), filled만 고정', () => {
     expect(scaleAmount(recipe('x', 'lime', { amount: 1, unit: 'piece' }), 4)).toBe(4)
+  })
+})
+
+describe('홈바 확장 추천', () => {
+  function expand(context: CanMakeContext) {
+    return barExpansions(matchAll(context, true), context.ingredients, context.substitutions)
+  }
+
+  it('보유한 진과 토닉은 제외하고 네그로니에 필요한 두 병만 묶는다', () => {
+    const results = expand(ctx(['gin-dry', 'tonic-water']))
+    expect(results).toEqual([{ bottles: [campari, vermouth], cocktails: [negroni], cost: 55000 }])
+    expect(expand(ctx(['gin-dry', 'tonic-water', 'campari']))).toEqual([
+      { bottles: [vermouth], cocktails: [negroni], cost: 20000 },
+    ])
+  })
+
+  it('두 병의 개별 메뉴와 함께 필요한 메뉴를 합치고 대체 가능한 메뉴는 중복하지 않는다', () => {
+    const context = ctx(['gin-dry'])
+    context.recipes = [
+      recipe(ginTonic.id, campari.id), recipe(gimlet.id, vermouth.id),
+      recipe(negroni.id, campari.id), recipe(negroni.id, vermouth.id),
+    ]
+    const pair = expand(context).find((o) => o.bottles.length === 2)
+    expect(new Set(pair?.cocktails)).toEqual(new Set(cocktails))
+    context.substitutions = [{ ...substitutions[0], original_id: vermouth.id, substitute_id: campari.id }]
+    const results = expand(context)
+    expect(results.some((o) => o.bottles.length === 2)).toBe(false)
+    expect(results.find((o) => o.bottles[0] === campari)?.cocktails).toHaveLength(3)
+  })
+
+  it('미집계 시세를 0원으로 계산하지 않으며 비상 대체품을 추천하지 않는다', () => {
+    const context = ctx(['gin-dry', 'campari'])
+    context.ingredients = [...ingredients, ing({ id: 'unknown', type: 'liqueur', avg_price_krw: null })]
+    context.substitutions = [{ ...substitutions[0], original_id: vermouth.id, substitute_id: 'unknown' }]
+    expect(expand(context).find((o) => o.bottles[0].id === 'unknown')?.cost).toBeNull()
+    context.substitutions[0].quality = 'emergency'
+    expect(expand(context).map((o) => o.bottles[0].id)).toEqual([vermouth.id])
   })
 })

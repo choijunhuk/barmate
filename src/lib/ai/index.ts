@@ -122,8 +122,8 @@ export async function scanShelf(file: Blob): Promise<{ candidates: ShelfCandidat
       maxTokens: SHELF_MAX_TOKENS,
     })
     const result = extractJson<ShelfAiResult>(text)
-    const ingredients = await data.listIngredients()
-    return { candidates: matchShelf(result, ingredients) }
+    const [ingredients, spirits] = await Promise.all([data.listIngredients(), data.listSpirits()])
+    return { candidates: matchShelf(result, ingredients, spirits) }
   })
 }
 

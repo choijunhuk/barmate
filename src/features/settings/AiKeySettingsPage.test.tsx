@@ -68,6 +68,15 @@ describe('AiKeySettingsPage', () => {
     expect(loadAiKey()).toBeNull()
   })
 
+  it('키 삭제 실패를 알리고 저장된 키를 유지한다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'AIza-abc' }, true)
+    renderPage()
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked') })
+    await user.click(screen.getByRole('button', { name: '키 삭제' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('키를 삭제하지 못했어요')
+    expect(loadAiKey()).toEqual({ provider: 'gemini', apiKey: 'AIza-abc' })
+  })
+
   it('키 저장 위치 안내가 보인다', () => {
     renderPage()
     expect(screen.getByText(/키는 이 기기에만 저장돼요/)).toBeInTheDocument()

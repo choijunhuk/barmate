@@ -13,7 +13,7 @@ export default function GuidePage() {
   return (
     <div className="p-4">
       <h1 className="px-1 text-xl font-bold font-display">📖 와인 입문 가이드</h1>
-      <nav className="mt-3 flex gap-2">
+      <nav className="mt-3 flex flex-wrap gap-2">
         {[
           { to: '', label: '용어사전', end: true },
           { to: 'roadmap', label: '입문 로드맵' },

@@ -10,11 +10,12 @@ function read(store: () => Storage, key: string): string | null {
   }
 }
 
-function remove(store: () => Storage, key: string): void {
+function remove(store: () => Storage, key: string): boolean {
   try {
     store().removeItem(key)
+    return true
   } catch {
-    // 저장소 접근 불가(사파리 프라이빗 모드 등) — 무시
+    return false
   }
 }
 
@@ -54,18 +55,25 @@ export function saveAiKey(key: AiKey, remember: boolean): boolean {
   const apiKey = key.apiKey.trim()
   if (!apiKey) throw new Error('API 키가 비어 있어요')
   const value = JSON.stringify({ provider: key.provider, apiKey })
+  const target = remember ? local : session
+  const previous = read(target, AI_KEY_STORAGE)
   try {
-    ;(remember ? localStorage : sessionStorage).setItem(AI_KEY_STORAGE, value)
-    remove(remember ? session : local, AI_KEY_STORAGE)
+    target().setItem(AI_KEY_STORAGE, value)
+    if (!remove(remember ? session : local, AI_KEY_STORAGE)) {
+      if (previous === null) target().removeItem(AI_KEY_STORAGE)
+      else target().setItem(AI_KEY_STORAGE, previous)
+      return false
+    }
     return true
   } catch {
     return false
   }
 }
 
-export function clearAiKey(): void {
-  remove(local, AI_KEY_STORAGE)
-  remove(session, AI_KEY_STORAGE)
+export function clearAiKey(): boolean {
+  const localRemoved = remove(local, AI_KEY_STORAGE)
+  const sessionRemoved = remove(session, AI_KEY_STORAGE)
+  return localRemoved && sessionRemoved
 }
 
 export function isKeyRemembered(): boolean {

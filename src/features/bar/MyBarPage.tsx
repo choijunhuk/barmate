@@ -10,7 +10,9 @@ import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { useBarStore } from '../../stores/useBarStore'
 import CellarPage from '../cellar/CellarPage'
+import BarExpansion from './BarExpansion'
 import CocktailCard from '../cocktail/CocktailCard'
+import { barNames } from '../../lib/barNames'
 
 const AMOUNT_LABEL: Record<InventoryAmount, string> = {
   full: '가득',
@@ -64,7 +66,10 @@ function ShelfScan({
 }) {
   const [busy, setBusy] = useState(false)
   const [candidates, setCandidates] = useState<ShelfCandidate[] | null>(null)
-  const [checked, setChecked] = useState<Set<string>>(new Set())
+  const ingredients = useBarStore((s) => s.ingredients)
+  const inventory = useBarStore((s) => s.inventory)
+  const [selected, setSelected] = useState<string[]>([])
+  const checked = new Set(selected.filter((id) => id && !inventory.some((i) => i.ingredient_id === id)))
   const [error, setError] = useState<{ message: string; showSettingsLink: boolean } | null>(null)
 
   async function onFile(file: File) {
@@ -74,14 +79,7 @@ function ShelfScan({
       const compressed = await compressImage(file)
       const r = await scanShelf(compressed)
       setCandidates(r.candidates)
-      // 매칭된 것만 기본 체크 (오인식은 사용자가 해제)
-      setChecked(
-        new Set(
-          r.candidates
-            .filter((c) => c.matched_ingredient_id && c.confidence !== 'low')
-            .map((c) => c.matched_ingredient_id!),
-        ),
-      )
+      setSelected(r.candidates.map((c) => c.confidence === 'low' ? '' : c.matched_ingredient_id ?? ''))
     } catch (e) {
       setError(aiErrorView(e, '선반을 읽지 못했어요. 병 라벨이 보이게 다시 찍어주세요 📷'))
     } finally {
@@ -90,6 +88,7 @@ function ShelfScan({
   }
 
   async function saveChecked() {
+    setBusy(true)
     setError(null)
     try {
       for (const id of checked) await addItem(id)
@@ -132,37 +131,22 @@ function ShelfScan({
 
       {candidates && (
         <div className="mt-2 rounded-2xl border border-wine-100 bg-surface p-4">
-          <p className="text-sm font-bold">인식된 병 {candidates.length}개 — 맞는 것만 체크하세요</p>
-          <div className="mt-2 space-y-1.5">
-            {candidates.map((c, i) => (
-              <label key={i} className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  disabled={!c.matched_ingredient_id}
-                  checked={c.matched_ingredient_id ? checked.has(c.matched_ingredient_id) : false}
-                  onChange={(e) => {
-                    if (!c.matched_ingredient_id) return
-                    const next = new Set(checked)
-                    if (e.target.checked) next.add(c.matched_ingredient_id)
-                    else next.delete(c.matched_ingredient_id)
-                    setChecked(next)
-                  }}
-                />
-                <span className={c.matched_ingredient_id ? '' : 'text-faint'}>
-                  {c.detected_name}
-                  {c.matched_name && c.matched_name !== c.detected_name && (
-                    <span className="text-xs text-faint"> → {c.matched_name}(으)로 등록</span>
-                  )}
-                  {!c.matched_ingredient_id && (
-                    <span className="text-[10px]"> — 재료 목록에 없음 (검색으로 직접 추가)</span>
-                  )}
-                  {c.confidence === 'low' && (
-                    <span className="ml-1 text-[10px] text-amber-600">확실하지 않음</span>
-                  )}
-                </span>
-              </label>
-            ))}
-          </div>
+          <p className="text-sm font-bold">인식된 병 {candidates.length}개 · 재료 확인</p>
+          <p className="mt-1 text-xs text-muted">잘못 읽은 재료는 바꿀 수 있어요. 같은 재료와 보유 중인 재료는 중복 등록하지 않아요.</p>
+          {candidates.map((c, i) => (
+            <label key={i} className="mt-3 block text-sm">
+              {c.detected_name}
+              {c.confidence === 'low' && <span className="ml-2 text-xs text-amber-700">확인 필요</span>}
+              <select className="mt-1 min-h-11 w-full rounded-xl bg-surface-2 px-2 text-ink"
+                value={selected[i] ?? ''}
+                onChange={(e) => setSelected(selected.map((v, index) => index === i ? e.target.value : v))}>
+                <option value="">등록 안 함 · 직접 선택</option>
+                {ingredients.map((item) => (
+                  <option key={item.id} value={item.id}>{item.name_ko}{inventory.some((entry) => entry.ingredient_id === item.id) ? ' (보유 중)' : ''}</option>
+                ))}
+              </select>
+            </label>
+          ))}
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -174,7 +158,7 @@ function ShelfScan({
             <button
               type="button"
               onClick={() => void saveChecked()}
-              disabled={checked.size === 0}
+              disabled={busy || checked.size === 0}
               className="min-h-11 rounded-xl bg-wine-700 py-2 text-sm font-bold text-white disabled:opacity-40"
             >
               {checked.size}개 등록
@@ -190,6 +174,21 @@ function Inventory() {
   const bar = useBarStore()
   useEffect(() => { track('canmake_view') }, [])
   const [query, setQuery] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [addFailed, setAddFailed] = useState(false)
+
+  async function register(id: string) {
+    setAdding(true)
+    setAddFailed(false)
+    try {
+      await bar.addItem(id)
+      setQuery('')
+    } catch {
+      setAddFailed(true)
+    } finally {
+      setAdding(false)
+    }
+  }
 
   useEffect(() => {
     void bar.load()
@@ -199,16 +198,15 @@ function Inventory() {
     () => new Set(bar.inventory.map((i) => i.ingredient_id)),
     [bar.inventory],
   )
-  const searchResults = useMemo(() => {
-    const q = query.trim()
-    if (!q) return []
-    return bar.ingredients
-      .filter((i) => !ownedIds.has(i.id) && (i.name_ko.includes(q) || i.name_en.toLowerCase().includes(q.toLowerCase())))
-      .slice(0, 6)
-  }, [query, bar.ingredients, ownedIds])
+  const names = useMemo(() => barNames(bar.ingredients, bar.spirits), [bar.ingredients, bar.spirits])
+  const ingredientById = useMemo(
+    () => new Map(bar.ingredients.map((i) => [i.id, i])),
+    [bar.ingredients],
+  )
+  const searchResults = names.search(query).slice(0, 8).map((id) => ingredientById.get(id)!)
 
   const matches = useMemo(
-    () => (bar.loaded ? matchAll(bar.canMakeContext()) : []),
+    () => (bar.loaded ? matchAll(bar.canMakeContext(), true) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [bar.loaded, bar.inventory, bar.cocktails],
   )
@@ -219,11 +217,6 @@ function Inventory() {
     () => expiringItems(bar.inventory, bar.ingredients, new Date()),
     [bar.inventory, bar.ingredients],
   )
-  const ingredientById = useMemo(
-    () => new Map(bar.ingredients.map((i) => [i.id, i])),
-    [bar.ingredients],
-  )
-
   if (!bar.loaded && bar.error) return <ErrorState message={bar.error} onRetry={() => void bar.retry()} />
   if (!bar.loaded) return <Loading />
 
@@ -231,27 +224,30 @@ function Inventory() {
     <div className="mt-4">
       <input
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="보유 재료 추가 (예: 진, 토닉워터)"
+        disabled={adding}
+        onChange={(e) => { setQuery(e.target.value); setAddFailed(false) }}
+        placeholder="보유 재료 추가 (예: 깔루아, 진, 토닉워터)"
         className="w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm outline-none focus:border-wine-400"
       />
       {searchResults.map((i) => (
         <button
           key={i.id}
+          disabled={adding || ownedIds.has(i.id)}
           type="button"
-          onClick={() => {
-            void bar.addItem(i.id)
-            setQuery('')
-          }}
+          onClick={() => void register(i.id)}
           className="mt-1 flex w-full items-center justify-between rounded-xl bg-surface px-4 py-2.5 text-left text-sm shadow-sm"
         >
           <span>
             {i.name_ko} <span className="text-xs text-faint">{i.name_en}</span>
           </span>
-          <span className="font-bold text-wine-600">+ 추가</span>
+          <span className="font-bold text-wine-600">{ownedIds.has(i.id) ? '보유 중' : '+ 추가'}</span>
         </button>
       ))}
 
+      {addFailed && <p role="alert" className="mt-2 text-sm text-muted">재료를 저장하지 못했어요. 다시 시도해 주세요.</p>}
+      {query.trim() && !searchResults.length && (
+        <p className="mt-2 px-1 text-sm text-muted">주종이나 재료명으로 다시 검색하거나 <Link className="underline" to={`/search?type=spirit&q=${encodeURIComponent(query.trim())}`}>제품을 찾아 직접 분류하세요</Link>.</p>
+      )}
       {aiAvailable() ? (
         <ShelfScan onDone={() => void bar.refreshInventory()} addItem={bar.addItem} />
       ) : (
@@ -354,6 +350,8 @@ function Inventory() {
           </div>
         )}
       </section>
+
+      <BarExpansion matches={matches} />
 
       {ready.length > 0 && (
         <section className="mt-5">

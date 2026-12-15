@@ -1,3 +1,4 @@
+import AddBottle from '../bar/AddBottle'
 import PersonalPhoto from '../../components/ui/PersonalPhoto'
 import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
 import ExternalPhoto from '../../components/ui/ExternalPhoto'
@@ -122,6 +123,7 @@ export default function SpiritDetailPage() {
         )}
       </div>
 
+      <AddBottle key={spirit.id} spirit={spirit} />
       <PersonalRating kind="spirit" id={spirit.id} />
 
       {spirit.recommended_serve.length > 0 && <section className="mt-5">

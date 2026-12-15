@@ -47,6 +47,18 @@ function save(key: string, value: unknown) {
   localStorage.setItem(key, JSON.stringify(value))
 }
 
+function loadCellar(): CellarEntry[] {
+  const raw = localStorage.getItem(KEYS.cellar)
+  if (raw === null) return []
+  try {
+    const entries: unknown = JSON.parse(raw)
+    if (Array.isArray(entries)) return entries as CellarEntry[]
+  } catch {
+    // Preserve the original value so a later save cannot erase existing entries.
+  }
+  throw new Error('저장된 다이어리 데이터를 읽을 수 없어요. 이 브라우저의 사이트 데이터를 지우지 말고 백업 후 복구해 주세요.')
+}
+
 const priceRecords = priceRecordsJson as PriceRecord[]
 const stores = storesJson as Store[]
 const storeInventory = storeInventoryJson as StoreInventory[]
@@ -86,10 +98,10 @@ export const localProvider: DataProvider = {
   },
 
   async listCellarEntries() {
-    return load<CellarEntry[]>(KEYS.cellar, [])
+    return loadCellar()
   },
   async addCellarEntry(entry) {
-    const entries = load<CellarEntry[]>(KEYS.cellar, [])
+    const entries = loadCellar()
     const created: CellarEntry = {
       ...entry,
       id: crypto.randomUUID(),
@@ -99,14 +111,14 @@ export const localProvider: DataProvider = {
     return created
   },
   async updateCellarEntry(id, patch) {
-    const entries = load<CellarEntry[]>(KEYS.cellar, [])
+    const entries = loadCellar()
     save(
       KEYS.cellar,
       entries.map((e) => (e.id === id ? { ...e, ...patch, id: e.id, user_id: e.user_id } : e)),
     )
   },
   async deleteCellarEntry(id) {
-    const entries = load<CellarEntry[]>(KEYS.cellar, [])
+    const entries = loadCellar()
     save(
       KEYS.cellar,
       entries.filter((e) => e.id !== id),

@@ -31,6 +31,25 @@ describe('keyStore', () => {
     expect(isKeyRemembered()).toBe(false)
   })
 
+  it('기존 저장소 삭제가 실패하면 전환을 거부하고 기존 키를 유지한다', () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'old' }, true)
+    const removeItem = Storage.prototype.removeItem
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(function (this: Storage, key: string) {
+      if (this === localStorage) throw new Error('blocked')
+      removeItem.call(this, key)
+    })
+    expect(saveAiKey({ provider: 'gemini', apiKey: 'new' }, false)).toBe(false)
+    expect(loadAiKey()).toEqual({ provider: 'gemini', apiKey: 'old' })
+    expect(sessionStorage.getItem(AI_KEY_STORAGE)).toBeNull()
+  })
+
+  it('키 삭제가 실패하면 false를 반환한다', () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'old' }, true)
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked') })
+    expect(clearAiKey()).toBe(false)
+    expect(loadAiKey()).toEqual({ provider: 'gemini', apiKey: 'old' })
+  })
+
   it('깨진 JSON은 null을 돌려주고 값을 지운다', () => {
     localStorage.setItem(AI_KEY_STORAGE, '{oops')
     expect(loadAiKey()).toBeNull()

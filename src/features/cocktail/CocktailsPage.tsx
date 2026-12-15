@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { SpiritCategory } from '../../types'
 import { matchAll } from '../../lib/canMake'
-import { searchScore } from '../../lib/search'
+import { recipeSearchNames, searchScore } from '../../lib/search'
 import { Empty, ErrorState, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import CocktailCard from './CocktailCard'
@@ -51,18 +51,10 @@ export default function CocktailsPage() {
     }
     return map
   }, [bar.recipes, pantryIds])
-  const recipeNames = useMemo(() => {
-    const names = new Map(bar.ingredients.map((ingredient) => [ingredient.id, `${ingredient.name_ko} ${ingredient.name_en}`]))
-    const byCocktail = new Map<string, string[]>()
-    for (const recipe of bar.recipes) {
-      const name = names.get(recipe.ingredient_id)
-      if (!name) continue
-      const entries = byCocktail.get(recipe.cocktail_id) ?? []
-      entries.push(name)
-      byCocktail.set(recipe.cocktail_id, entries)
-    }
-    return byCocktail
-  }, [bar.ingredients, bar.recipes])
+  const recipeNames = useMemo(
+    () => recipeSearchNames(bar.ingredients, bar.recipes),
+    [bar.ingredients, bar.recipes],
+  )
 
   const list = useMemo(() => {
     let pool = bar.cocktails

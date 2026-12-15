@@ -56,7 +56,7 @@ export default function CellarStatsPage() {
         <Link to="/cellar" className="text-faint" aria-label="셀러로 돌아가기">
           ←
         </Link>
-        <h1 className="text-xl font-bold font-display">내 와인 통계</h1>
+        <h1 className="text-xl font-bold font-display">내 음주 통계</h1>
       </div>
 
       {stats.total === 0 ? (
@@ -66,7 +66,7 @@ export default function CellarStatsPage() {
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-2xl bg-surface p-4 shadow-sm">
               <p className="text-2xl font-bold text-wine-700">{stats.total}</p>
-              <p className="text-xs text-faint">마신 병</p>
+              <p className="text-xs text-faint">음주 기록</p>
             </div>
             <div className="rounded-2xl bg-surface p-4 shadow-sm">
               <p className="text-2xl font-bold text-wine-700">

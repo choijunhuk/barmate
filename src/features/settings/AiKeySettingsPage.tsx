@@ -28,6 +28,7 @@ const GEMINI_NOTICE =
 const BAD_CHARS_MESSAGE = '키에 공백이나 사용할 수 없는 문자가 있어요. 다시 복사해 붙여넣어 주세요'
 const WRONG_PROVIDER_MESSAGE = '선택한 AI 회사와 다른 회사의 키 같아요. 위에서 회사를 확인해주세요'
 const SAVE_FAILED_MESSAGE = '이 기기에 키를 저장하지 못했어요. 브라우저 저장공간 설정을 확인해주세요'
+const DELETE_FAILED_MESSAGE = '키를 삭제하지 못했어요. 브라우저 저장공간 설정을 확인해주세요'
 const SESSION_ONLY_NOTICE = '기억하기가 꺼져 있어 이 탭을 닫으면 키가 지워져요'
 
 // 요청을 보내기 전에 걸러낸다 — 다른 회사로 키를 보내면 유출이고, 헤더에 못 쓰는 문자는 fetch가 TypeError를 낸다
@@ -47,6 +48,7 @@ export default function AiKeySettingsPage() {
   const [remember, setRemember] = useState(true)
   const [test, setTest] = useState<TestState>({ kind: 'idle' })
   const [saveFailed, setSaveFailed] = useState(false)
+  const [deleteFailed, setDeleteFailed] = useState(false)
 
   // 진행 중인 테스트 결과가 아직 유효한지(제공사·키 그대로인지) 확인용
   const latest = useRef({ provider, key: apiKey.trim() })
@@ -92,7 +94,12 @@ export default function AiKeySettingsPage() {
   }
 
   function remove() {
-    clearAiKey()
+    if (!clearAiKey()) {
+      setDeleteFailed(true)
+      return
+    }
+    setSaveFailed(false)
+    setDeleteFailed(false)
     setSaved(null)
   }
 
@@ -125,6 +132,7 @@ export default function AiKeySettingsPage() {
             키 삭제
           </Button>
           {saveFailed && <p role="alert" className="text-sm text-wine-700">{SAVE_FAILED_MESSAGE}</p>}
+          {deleteFailed && <p role="alert" className="text-sm text-wine-700">{DELETE_FAILED_MESSAGE}</p>}
         </section>
       ) : (
         <section className="space-y-4 rounded-2xl border border-line bg-surface p-4">

@@ -1,5 +1,6 @@
-import type { Ingredient } from '../../types'
+import type { Ingredient, Spirit } from '../../types'
 import type { ShelfCandidate } from './types'
+import { barNames } from '../barNames'
 
 export const SHELF_SYSTEM = `너는 홈바 선반 사진 판독기다. 사진에 보이는 술병·믹서를 모두 찾아 JSON만 출력한다.
 형식: {"bottles": [{"name_en": string, "name_ko": string|null, "kind": "spirit"|"liqueur"|"mixer"|"wine"|"other", "confidence": "high"|"medium"|"low"}]}
@@ -26,19 +27,17 @@ const clean = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 export function matchShelf(
   result: ShelfAiResult,
   ingredients: Pick<Ingredient, 'id' | 'name_ko' | 'name_en'>[],
+  spirits: Spirit[] = [],
 ): ShelfCandidate[] {
+  const names = barNames(ingredients, spirits)
   const candidates: ShelfCandidate[] = []
   for (const b of result.bottles ?? []) {
     const en = clean(b.name_en)
     const ko = clean(b.name_ko)
     if (!en && !ko) continue
-    const needle = en.toLowerCase()
-    const hit = ingredients.find((i) => {
-      const name = (i.name_en ?? '').toLowerCase()
-      const byEn = needle !== '' && name !== '' && (needle.includes(name) || name.includes(needle))
-      const byKo = ko !== '' && (i.name_ko ?? '').includes(ko)
-      return byEn || byKo
-    })
+    const ids = new Set([names.exact(en), names.exact(ko)].filter(Boolean))
+    // 한글과 영어가 서로 다른 종류를 가리키면 사용자에게 선택을 맡긴다.
+    const hit = ids.size === 1 ? ingredients.find((i) => ids.has(i.id)) : undefined
     candidates.push({
       detected_name: ko || en,
       confidence: b.confidence,

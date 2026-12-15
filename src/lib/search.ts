@@ -1,4 +1,5 @@
 import type { Cocktail, CocktailIngredient, Ingredient, Spirit, Wine } from '../types'
+import { ingredientTerms } from './barNames'
 import { SPIRIT_CATEGORY_LABEL } from './spirit'
 
 // 통합 검색 — 와인·스피릿·칵테일 (로컬 모드에서 beverages 뷰와 동등한 클라이언트 구현)
@@ -11,7 +12,7 @@ export interface BeverageHit {
 }
 
 function normalize(value: string): string {
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  return value.replace(/리큐어/g, '리큐르').replace(/메론/g, '멜론').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 
 // 이름과 부가 정보의 일치 위치를 점수로 반환해 제품명이 재료명보다 먼저 보이게 한다.
@@ -30,6 +31,20 @@ export function searchScore(query: string, name: string, alias = '', details = '
   return 3
 }
 
+export function recipeSearchNames(ingredients: Ingredient[], recipes: CocktailIngredient[]) {
+  const ingredientNames = new Map(ingredients.map((ingredient) => [ingredient.id, ingredientTerms(ingredient).join(' ')]))
+  const recipeNames = new Map<string, string[]>()
+  for (const recipe of recipes) {
+    const name = ingredientNames.get(recipe.ingredient_id)
+    if (!name) continue
+    const names = recipeNames.get(recipe.cocktail_id) ?? []
+    names.push(name)
+    recipeNames.set(recipe.cocktail_id, names)
+  }
+
+  return recipeNames
+}
+
 export function searchBeverages(
   query: string,
   wines: Wine[],
@@ -41,15 +56,7 @@ export function searchBeverages(
 ): BeverageHit[] {
   if (!query.trim()) return []
 
-  const ingredientNames = new Map(ingredients.map((ingredient) => [ingredient.id, `${ingredient.name_ko} ${ingredient.name_en}`]))
-  const recipeNames = new Map<string, string[]>()
-  for (const recipe of recipes) {
-    const name = ingredientNames.get(recipe.ingredient_id)
-    if (!name) continue
-    const names = recipeNames.get(recipe.cocktail_id) ?? []
-    names.push(name)
-    recipeNames.set(recipe.cocktail_id, names)
-  }
+  const recipeNames = recipeSearchNames(ingredients, recipes)
 
   const scored = [
     ...wines.map((wine) => ({

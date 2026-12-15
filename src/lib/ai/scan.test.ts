@@ -111,6 +111,15 @@ const ingredients = [
 ]
 
 describe('matchShelf', () => {
+  it('커클랜드 일반 보드카는 보드카 재료로, 향 첨가 제품은 미등록으로 둔다', () => {
+    const vodka = { id: 'vodka-plain', name_ko: '보드카', name_en: 'Vodka' }
+    const r = matchShelf({ bottles: [
+      { name_en: 'Kirkland Signature American Vodka Grain', name_ko: null, kind: 'spirit', confidence: 'high' },
+      { name_en: '', name_ko: '커클랜드 아메리칸 보드카', kind: 'spirit', confidence: 'high' },
+      { name_en: 'Absolut Citron Vodka', name_ko: null, kind: 'spirit', confidence: 'high' },
+    ] }, [vodka])
+    expect(r.map((item) => item.matched_ingredient_id)).toEqual(['vodka-plain', 'vodka-plain', null])
+  })
   it('선반: 영문·한글로 매칭, 못 찾으면 null', () => {
     const r = matchShelf(
       {
