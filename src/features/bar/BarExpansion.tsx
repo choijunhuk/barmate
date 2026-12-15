@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { formatKrw } from '../../components/ui/WineCard'
 import { barExpansions } from '../../lib/barExpansion'
 import type { CocktailMatch } from '../../lib/canMake'
+import PurchaseSimulator from './PurchaseSimulator'
 import { useBarStore } from '../../stores/useBarStore'
 
 export default function BarExpansion({ matches }: { matches: CocktailMatch[] }) {
@@ -11,6 +12,7 @@ export default function BarExpansion({ matches }: { matches: CocktailMatch[] }) 
   const [selectedCount, setCount] = useState<number>()
   const [liqueur, setLiqueur] = useState(false)
   const [value, setValue] = useState(false)
+  const [picks, setPicks] = useState<string[]>([])
   const offers = useMemo(() => barExpansions(matches, ingredients, substitutions), [matches, ingredients, substitutions])
   const count = selectedCount ?? (offers.some((o) => o.bottles.length === 1) ? 1 : 2)
   const ranked = offers.filter(({ bottles, cost }) => bottles.length === count &&
@@ -48,6 +50,7 @@ export default function BarExpansion({ matches }: { matches: CocktailMatch[] }) 
       </div>
       {value && <p className="pb-2 text-xs text-muted">시세가 있는 추천만 구매가 ÷ 추가 메뉴 수로 비교해요.</p>}
       {!ranked.length && <p className="text-sm text-muted">조건에 맞는 추천이 없어요. 보유한 주스와 믹서도 등록해 보세요.</p>}
+      <PurchaseSimulator picks={picks} onAdd={(id) => setPicks((current) => [...current, id])} onRemove={(id) => setPicks((current) => current.filter((entry) => entry !== id))} onReset={() => setPicks([])} />
       {distinct.slice(0, 5).map(({ bottles, cocktails, cost }) => (
         <details key={bottles.map((b) => b.id).join(':')} className="border-t border-line py-3">
           <summary className="cursor-pointer text-sm font-semibold text-ink">
@@ -58,6 +61,7 @@ export default function BarExpansion({ matches }: { matches: CocktailMatch[] }) 
             </span>
             <span className="mt-1 block truncate text-xs font-normal text-muted">{cocktails.slice(0, 3).map((c) => c.name_ko).join(' · ')}</span>
           </summary>
+          <button type="button" onClick={() => setPicks(bottles.map((item) => item.id))} className="mt-2 min-h-10 rounded-xl bg-wine-600 px-3 text-xs font-semibold text-white">이 조합으로 시뮬레이션</button>
           {cocktails.map((c) => (
             <Link key={c.id} to={`/cocktail/${c.id}`} className="mt-1 block rounded-xl bg-surface-2 px-3 py-3 text-sm">{c.name_ko} ›</Link>
           ))}

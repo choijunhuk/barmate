@@ -41,6 +41,7 @@ function StateProbe() {
 
 beforeEach(() => {
   localStorage.clear()
+  sessionStorage.clear()
   vi.clearAllMocks()
   vi.stubEnv('VITE_KAKAO_MAP_KEY', '')
   useBarStore.setState({ spirits: [], cocktails: [negroni], loaded: true, error: null })
@@ -149,5 +150,26 @@ describe('CellarPage addDrink', () => {
     await user.click(screen.getByRole('button', { name: '취소' }))
     await user.click(screen.getByRole('button', { name: '+ 오늘 마신 술 기록' }))
     expect(await screen.findByPlaceholderText(PLACEHOLDER)).toHaveValue('')
+  })
+})
+
+describe('review draft resume', () => {
+  it('restores text after remount, then discards only when requested', async () => {
+    const user = userEvent.setup()
+    const first = renderPage({ addDrink: { name: '새 위스키' } })
+    const name = await screen.findByPlaceholderText(PLACEHOLDER)
+    await user.type(name, ' 2026')
+    await user.click(screen.getByRole('button', { name: '5점' }))
+    await user.type(screen.getByPlaceholderText(/한줄평/), '좋아요')
+    await user.type(screen.getByPlaceholderText(/태그/), '선물')
+    await waitFor(() => expect(localStorage.getItem('winemate.reviewDraft.latest')).toBeTruthy())
+    first.unmount()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: '작성 중인 기록 이어 쓰기' }))
+    expect(screen.getByPlaceholderText(PLACEHOLDER)).toHaveValue('새 위스키 2026')
+    expect(screen.getByPlaceholderText(/한줄평/)).toHaveValue('좋아요')
+    expect(screen.getByPlaceholderText(/태그/)).toHaveValue('선물')
+    await user.click(screen.getByRole('button', { name: '초안 버리기' }))
+    expect(localStorage.getItem('winemate.reviewDraft.latest')).toBeNull()
   })
 })

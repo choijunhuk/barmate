@@ -36,7 +36,7 @@ const intIn = (v: unknown, min: number, max: number) =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
 
 // 저장소 내용은 믿지 않는다(다른 버전·수동 편집) — 모양이 맞는 것만 쓴다.
-function isSeenPrice(v: unknown): v is SeenPrice {
+export function isSeenPrice(v: unknown): v is SeenPrice {
   if (typeof v !== 'object' || v === null) return false
   const r = v as Record<string, unknown>
   return (

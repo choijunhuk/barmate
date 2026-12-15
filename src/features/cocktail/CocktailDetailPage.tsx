@@ -14,6 +14,8 @@ import ImageAttribution, { useBeverageImage } from '../../components/ui/ImageAtt
 import { useBarStore } from '../../stores/useBarStore'
 import { useWineStore } from '../../stores/useWineStore'
 import { TECHNIQUE_ICON, TECHNIQUE_LABEL } from './CocktailCard'
+import { barServings } from '../../lib/barServings'
+import { data } from '../../lib/data'
 
 const UNIT_LABEL: Record<RecipeUnit, string> = {
   ml: 'ml',
@@ -82,6 +84,11 @@ export default function CocktailDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [cocktail, bar.loaded, bar.inventory],
   )
+  const remainingServings = useMemo(
+    () => match && data.mode === 'local'
+      ? barServings(match, rows, bar.ingredients, bar.inventory) : null,
+    [match, rows, bar.ingredients, bar.inventory],
+  )
   const owned = useMemo(
     () => new Set(bar.inventory.map((i) => i.ingredient_id)),
     [bar.inventory],
@@ -144,6 +151,11 @@ export default function CocktailDetailPage() {
       </div>
 
       <PersonalRating kind="cocktail" id={cocktail.id} />
+      {remainingServings !== null && (
+        <p className="mt-3 rounded-xl bg-surface-2 px-4 py-3 text-sm text-ink" role="status">
+          기록한 잔량으로 {remainingServings}잔 가능
+        </p>
+      )}
 
       <section className="mt-5">
         <div className="flex items-center justify-between px-1">

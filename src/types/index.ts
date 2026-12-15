@@ -249,6 +249,7 @@ export interface BarInventoryItem {
   ingredient_id: string
   opened_at: string | null
   amount_left: InventoryAmount
+  remaining_ml?: number | null
   purchased_price_krw: number | null
   note: string
 }

@@ -9,10 +9,13 @@ import { compressImage } from '../../lib/cellar'
 import { Empty, ErrorState, Loading } from '../../components/ui/states'
 import AiKeyRequired from '../../components/ui/AiKeyRequired'
 import { useBarStore } from '../../stores/useBarStore'
+import BackupPage from './BackupPage'
 import CellarPage from '../cellar/CellarPage'
 import BarExpansion from './BarExpansion'
 import CocktailCard from '../cocktail/CocktailCard'
 import { barNames } from '../../lib/barNames'
+import { data } from '../../lib/data'
+import BarAmountField from './BarAmountField'
 
 const AMOUNT_LABEL: Record<InventoryAmount, string> = {
   full: '가득',
@@ -28,6 +31,7 @@ export default function MyBarPage() {
         {[
           { to: '', label: '인벤토리', end: true },
           { to: 'diary', label: '다이어리' },
+          { to: 'backup', label: '백업' },
         ].map((t) => (
           <NavLink
             key={t.label}
@@ -45,6 +49,7 @@ export default function MyBarPage() {
       </nav>
       <Routes>
         <Route index element={<Inventory />} />
+        <Route path="backup" element={<BackupPage />} />
         <Route path="diary/*" element={<CellarPage />} />
       </Routes>
     </div>
@@ -344,6 +349,10 @@ function Inventory() {
                       </button>
                     )}
                   </div>
+                  {data.mode === 'local' && (
+                    <BarAmountField key={item.id} item={item}
+                      save={(id, amount) => bar.updateItem(id, { remaining_ml: amount })} />
+                  )}
                 </div>
               )
             })}

@@ -15,6 +15,7 @@ import { useWineStore } from '../../stores/useWineStore'
 import { useProfileStore } from '../../stores/useProfileStore'
 import CellarStatsPage from './CellarStatsPage'
 import PlaceField from './PlaceField'
+import { clearDraft, draftKey, draftPhoto, latestDraftKey, photoFile, readDraft, saveDraft } from './reviewDraft'
 
 function todayStr(): string {
   const d = new Date()
@@ -51,6 +52,7 @@ function CellarList() {
       (k) => (location.state as Record<string, unknown> | null)?.[k] !== undefined,
     ),
   )
+  const [resumeKey, setResumeKey] = useState(() => latestDraftKey())
   const [showForm, setShowForm] = useState(
     Boolean(addWineId) || Boolean(initialPlace) || Boolean(initialDrink),
   )
@@ -128,12 +130,17 @@ function CellarList() {
 
       <button
         type="button"
-        onClick={() => setShowForm(true)}
+        onClick={() => { setResumeKey(null); setShowForm(true) }}
         className="mt-3 w-full rounded-2xl bg-wine-600 py-3 font-bold text-white"
       >
         + 오늘 마신 술 기록
       </button>
 
+      {!showForm && resumeKey && readDraft(resumeKey) && (
+        <button type="button" className="mt-2 min-h-11 w-full rounded-xl border border-line text-sm" onClick={() => setShowForm(true)}>
+          작성 중인 기록 이어 쓰기
+        </button>
+      )}
       {showForm && (
         <EntryForm
           wines={wines}
@@ -142,8 +149,10 @@ function CellarList() {
           initialWineId={addWineId}
           initialPlace={initialPlace}
           initialDrink={initialDrink}
+          resumeKey={resumeKey}
           onDone={async () => {
             setShowForm(false)
+            setResumeKey(latestDraftKey())
             setInitialPlace(null)
             setInitialDrink(null)
             setParams({})
@@ -152,6 +161,7 @@ function CellarList() {
             await relearn(updated)
           }}
           onCancel={() => {
+            setResumeKey(latestDraftKey())
             setShowForm(false)
             setInitialPlace(null)
             setInitialDrink(null)
@@ -307,6 +317,7 @@ function EntryForm({
   initialWineId,
   initialPlace,
   initialDrink,
+  resumeKey,
   onDone,
   onCancel,
 }: {
@@ -316,25 +327,58 @@ function EntryForm({
   initialWineId: string | null
   initialPlace: BarPlace | null
   initialDrink: AddDrink | null
+  resumeKey: string | null
   onDone: () => Promise<void>
   onCancel: () => void
 }) {
+  const [key] = useState(() => initialDrink ? draftKey(`${initialDrink.kind ?? 'custom'}:${initialDrink.id ?? initialDrink.name}`) :
+    initialWineId ? draftKey(`wine:${initialWineId}`) : initialPlace ? draftKey(`place:${initialPlace.kakao_id}`) : resumeKey ?? draftKey('manual:' + crypto.randomUUID()))
+  const [draft] = useState(() => readDraft(key))
   const [wineQuery, setWineQuery] = useState('')
   const initialWine = initialWineId ? wines.find((w) => w.id === initialWineId) : null
   const [selection, setSelection] = useState<BeverageSelection | null>(
-    initialWine ? { kind: 'wine', id: initialWine.id, name: initialWine.name_ko } : null,
+    initialWine ? { kind: 'wine', id: initialWine.id, name: initialWine.name_ko } : draft?.selection ?? null,
   )
   // 이름만 온 술은 처음부터 직접 입력 칸에 넣는다
   const [customName, setCustomName] = useState(
-    initialDrink && !(initialDrink.kind && initialDrink.id) ? initialDrink.name : '',
+    initialDrink && !(initialDrink.kind && initialDrink.id) ? initialDrink.name : draft?.customName ?? '',
   )
-  const [rating, setRating] = useState(4)
-  const [oneLiner, setOneLiner] = useState('')
-  const [tags, setTags] = useState('')
-  const [photo, setPhoto] = useState<File | null>(initialDrink?.photo ?? null)
-  const [place, setPlace] = useState<BarPlace | null>(initialPlace)
+  const [rating, setRating] = useState(draft?.rating ?? 4)
+  const [oneLiner, setOneLiner] = useState(draft?.oneLiner ?? '')
+  const [tags, setTags] = useState(draft?.tags ?? '')
+  const [photo, setPhoto] = useState<File | null>(() => {
+    try { return initialDrink?.photo ?? (draft?.photo && photoFile(draft.photo)) ?? null } catch { return null }
+  })
+  const [place, setPlace] = useState<BarPlace | null>(initialPlace ?? draft?.place ?? null)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+
+  const [draftError, setDraftError] = useState(false)
+  const [preview, setPreview] = useState(() => photo && !initialDrink?.photo && draft?.photo
+    ? { file: photo, data: draft.photo } : null)
+  useEffect(() => {
+    if (!photo || preview?.file === photo) return
+    let alive = true
+    async function prepare(file: File) {
+      const compressed = await compressImage(file, { maxEdge: 480, quality: 0.65 })
+      if (compressed.size > 750_000) return
+      const saved = await draftPhoto(new File([compressed], file.name, { type: 'image/jpeg' }))
+      if (alive && saved) setPreview({ file, data: saved })
+    }
+    void prepare(photo).catch(() => {}) // 사진 처리와 무관하게 텍스트는 바로 저장한다.
+    return () => { alive = false }
+  }, [photo, preview])
+
+  useEffect(() => {
+    if (!selection && !customName && !oneLiner && !tags && !photo && !place && rating === 4) {
+      clearDraft(key)
+      return
+    }
+    const state = { selection, customName, rating, oneLiner, tags, place }
+    const image = preview?.file === photo ? preview?.data : undefined
+    const saved = saveDraft(key, { ...state, photo: image }) || (image && saveDraft(key, state))
+    setDraftError(!saved)
+  }, [key, selection, customName, rating, oneLiner, tags, photo, place, preview])
 
   // kind+id로 온 술: 그 종류 목록이 도착하면 한 번만 적용한다.
   // 사용자가 이미 고르거나 입력했다면 덮어쓰지 않는다.
@@ -402,6 +446,7 @@ function EntryForm({
           .filter(Boolean),
         ...(place ? { place } : {}),
       })
+      clearDraft(key)
       if (place) track('bars_record_visit', { kind: place.kind })
       await onDone()
     } catch (e) {
@@ -501,6 +546,19 @@ function EntryForm({
       <PlaceField value={place} onChange={setPlace} />
 
       {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+      {draftError && <p role="alert" className="mt-2 text-xs text-red-500">임시 저장에 실패했어요. 이 탭을 닫기 전에 기록을 완료해 주세요.</p>}
+      <p className="mt-2 text-xs text-muted">작성 중인 내용은 이 브라우저에 30일간 임시 저장돼요. 사진은 저장 공간에 따라 다시 골라야 할 수 있어요.</p>
+      <button type="button" className="mt-2 min-h-11 text-xs underline" onClick={() => {
+        clearDraft(key)
+        setSelection(null)
+        setCustomName('')
+        setRating(4)
+        setOneLiner('')
+        setTags('')
+        setPhoto(null)
+        setPlace(null)
+        onCancel()
+      }}>초안 버리기</button>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button
