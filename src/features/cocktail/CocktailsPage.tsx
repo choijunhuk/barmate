@@ -7,8 +7,9 @@ import { Empty, ErrorState, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import CocktailCard from './CocktailCard'
 
-const BASE_TABS: { label: string; value: SpiritCategory | 'all' | 'easy' }[] = [
+const BASE_TABS: { label: string; value: SpiritCategory | 'all' | 'easy' | 'zero' }[] = [
   { label: '전체', value: 'all' },
+  { label: '무알코올', value: 'zero' },
   { label: '초간단', value: 'easy' },
   { label: '위스키', value: 'whisky' },
   { label: '진', value: 'gin' },
@@ -24,7 +25,7 @@ const BASE_TABS: { label: string; value: SpiritCategory | 'all' | 'easy' }[] = [
 
 export default function CocktailsPage() {
   const bar = useBarStore()
-  const [tab, setTab] = useState<SpiritCategory | 'all' | 'easy'>('all')
+  const [tab, setTab] = useState<SpiritCategory | 'all' | 'easy' | 'zero'>('all')
   const [query, setQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(30)
 
@@ -66,6 +67,7 @@ export default function CocktailsPage() {
   const list = useMemo(() => {
     let pool = bar.cocktails
     if (tab === 'easy') pool = pool.filter((c) => (requiredCount.get(c.id) ?? 99) <= 3)
+    else if (tab === 'zero') pool = pool.filter((c) => c.abv_estimate === 0)
     else if (tab !== 'all') pool = pool.filter((c) => c.base_spirit_category === tab)
     // 만들 수 있는 것 먼저
     const rank = (id: string) => {
@@ -113,7 +115,7 @@ export default function CocktailsPage() {
       </Link>
 
       <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="칵테일 종류">
-        {BASE_TABS.filter((t) => t.value === 'all' || t.value === 'easy' || bar.cocktails.some((c) => c.base_spirit_category === t.value)).map((t) => (
+        {BASE_TABS.filter((t) => t.value === 'all' || t.value === 'easy' || t.value === 'zero' || bar.cocktails.some((c) => c.base_spirit_category === t.value)).map((t) => (
           <button
             key={t.value}
             type="button"

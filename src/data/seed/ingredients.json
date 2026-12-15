@@ -264,5 +264,7 @@
   {"id": "ba-ting", "name_ko": "Ting", "name_en": "Ting", "type": "mixer", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
   {"id": "ba-grapefruit-soda", "name_ko": "Grapefruit soda", "name_en": "Grapefruit soda", "type": "mixer", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
   {"id": "ba-activated-charcoal", "name_ko": "Activated charcoal", "name_en": "Activated charcoal", "type": "other", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
-  {"id": "ba-lillet-rose", "name_ko": "Lillet Rose", "name_en": "Lillet Rose", "type": "spirit", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false}
+  {"id": "ba-lillet-rose", "name_ko": "Lillet Rose", "name_en": "Lillet Rose", "type": "spirit", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
+  {"id":"soju-chamisul","name_ko":"참이슬 후레쉬","name_en":"Chamisul Fresh","type":"spirit","spirit_id":"chamisul-fresh","avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
+  {"id":"makgeolli-jangsu","name_ko":"장수 생막걸리","name_en":"Jangsu Makgeolli","type":"spirit","spirit_id":"jangsu-saeng-makgeolli","avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false}
 ]

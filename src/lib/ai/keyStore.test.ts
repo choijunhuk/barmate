@@ -51,6 +51,7 @@ describe('keyStore', () => {
     })
     expect(saveAiKey({ provider: 'gemini', apiKey: 'k2' }, true)).toBe(false)
     expect(saveAiKey({ provider: 'gemini', apiKey: 'k2' }, false)).toBe(false)
+    expect(loadAiKey()).toEqual({ provider: 'gemini', apiKey: 'k' })
   })
 
   it('공백뿐인 키 저장은 거부', () => {

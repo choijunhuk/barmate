@@ -1,7 +1,37 @@
-import { describe, expect, it } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from './HomePage'
+import { useWineStore } from '../../stores/useWineStore'
+import type { Wine } from '../../types'
+
+const saved = new Map<string, string>()
+vi.stubGlobal('localStorage', {
+  getItem: (key: string) => saved.get(key) ?? null,
+  setItem: (key: string, value: string) => saved.set(key, value),
+  removeItem: (key: string) => saved.delete(key),
+})
+
+afterEach(() => {
+  cleanup()
+  saved.clear()
+  useWineStore.setState({ wines: [], loaded: false })
+})
+
+it('remembers selected search results and clears the local history', async () => {
+  useWineStore.setState({ wines: [{ id: 'recent-wine', name_ko: '최근 와인', name_en: 'Recent Wine' } as Wine], loaded: true })
+  const user = userEvent.setup()
+  render(<MemoryRouter><HomePage /></MemoryRouter>)
+  await user.type(screen.getByRole('combobox', { name: '와인·위스키·칵테일 통합 검색' }), '최근 와인')
+  await user.click(screen.getByRole('option', { name: /최근 와인/ }))
+  expect(localStorage.getItem('barmate-recent-beverages')).toContain('wine:recent-wine')
+  await user.click(screen.getByRole('button', { name: '검색어 지우기' }))
+  expect(within(screen.getByRole('region', { name: '최근 본 술' })).getByRole('link', { name: '최근 와인' })).toHaveAttribute('href', '/wine/recent-wine')
+  await user.click(screen.getByRole('button', { name: '기록 지우기' }))
+  expect(screen.queryByRole('region', { name: '최근 본 술' })).not.toBeInTheDocument()
+  expect(localStorage.getItem('barmate-recent-beverages')).toBeNull()
+})
 
 describe('HomePage AI 도우미', () => {
   it('groups the AI tools under one heading with a link to key settings', () => {
@@ -10,6 +40,8 @@ describe('HomePage AI 도우미', () => {
         <HomePage />
       </MemoryRouter>,
     )
+    expect(screen.getByRole('link', { name: /셀러 다이어리/ })).toHaveAttribute('href', '/cellar')
+    expect(screen.getByRole('link', { name: /내 통계/ })).toHaveAttribute('href', '/cellar/stats')
     const section = screen.getByRole('heading', { name: 'AI 도우미' }).closest('section')
     expect(section).not.toBeNull()
     const panel = within(section as HTMLElement)

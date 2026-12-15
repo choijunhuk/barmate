@@ -1,3 +1,6 @@
+import PersonalPhoto from '../../components/ui/PersonalPhoto'
+import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
+import ExternalPhoto from '../../components/ui/ExternalPhoto'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { PriceRecord, StoreInventory } from '../../types'
@@ -24,6 +27,7 @@ export default function SpiritDetailPage() {
   const [prices, setPrices] = useState<PriceRecord[]>([])
   const [inventory, setInventory] = useState<StoreInventory[]>([])
   const [alertSet, setAlertSet] = useState(false)
+  const personalPhoto = usePersonalPhotos((photos) => photos['spirit:' + id])
   const heroImage = useBeverageImage(id ? { kind: 'spirit', id } : null)
 
   useEffect(() => {
@@ -65,24 +69,22 @@ export default function SpiritDetailPage() {
         </span>
         <h1 className="font-display mt-2 text-xl font-semibold">{spirit.name_ko}</h1>
         {spirit.name_en !== spirit.name_ko && <p className="text-sm text-faint">{spirit.name_en}</p>}
-        {(heroImage?.url || spirit.image_url) && (
-          <>
-            <BeverageImage
-              id={spirit.id}
-              kind="spirit"
-              category={spirit.category}
-              name={spirit.name_ko}
-              imageUrl={heroImage?.url ?? spirit.image_url}
-              className="mt-3 h-48 w-full rounded-2xl"
-            />
-            <ImageAttribution image={heroImage} />
-          </>
-        )}
+        <BeverageImage
+          id={spirit.id}
+          kind="spirit"
+          category={spirit.category}
+          name={spirit.name_ko}
+          imageUrl={heroImage?.url ?? spirit.image_url}
+          className="mt-3 h-48 w-full rounded-2xl"
+        />
+        {!personalPhoto && <ImageAttribution image={heroImage} />}
         <p className="mt-1 text-xs text-muted">
           {[spirit.country, spirit.region, `${spirit.abv}%`, spirit.volume_ml != null && `${spirit.volume_ml}ml`,
             shelfLife && `오픈 후 ${shelfLife} 이내 권장`].filter(Boolean).join(' · ')}
         </p>
         {spirit.description_ko && <p className="mt-3 text-sm text-ink">{spirit.description_ko}</p>}
+        <PersonalPhoto key={"personal-" + spirit.id} kind="spirit" id={spirit.id} hasOriginal={Boolean(heroImage?.url || spirit.image_url)} />
+        {!personalPhoto && !heroImage && !spirit.image_url && <ExternalPhoto key={spirit.id} kind="spirit" item={spirit} />}
         {spirit.source_url && (
           <div className="mt-2 flex flex-wrap items-center gap-x-3">
             <a className="inline-flex min-h-11 items-center text-sm font-medium text-amber-800 underline" href={spirit.source_url} target="_blank" rel="noreferrer">

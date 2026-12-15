@@ -96,6 +96,16 @@ export default function AiKeySettingsPage() {
     setSaved(null)
   }
 
+  function changeStorage() {
+    if (!saved) return
+    if (!saveAiKey(saved, !isKeyRemembered())) {
+      setSaveFailed(true)
+      return
+    }
+    setSaveFailed(false)
+    setSaved({ ...saved })
+  }
+
   const testing = test.kind === 'testing'
 
   return (
@@ -108,9 +118,13 @@ export default function AiKeySettingsPage() {
           <p className="font-medium text-ink">{PROVIDER_LABEL[saved.provider]}</p>
           <p className="font-mono text-sm text-ink">{maskKey(saved.apiKey)}</p>
           {!isKeyRemembered() && <p className="text-sm text-muted">{SESSION_ONLY_NOTICE}</p>}
+          <Button variant="secondary" size="sm" onClick={changeStorage}>
+            {isKeyRemembered() ? '이 탭에서만 사용하기' : '이 기기에 기억하기'}
+          </Button>
           <Button variant="secondary" size="sm" onClick={remove}>
             키 삭제
           </Button>
+          {saveFailed && <p role="alert" className="text-sm text-wine-700">{SAVE_FAILED_MESSAGE}</p>}
         </section>
       ) : (
         <section className="space-y-4 rounded-2xl border border-line bg-surface p-4">
@@ -163,6 +177,7 @@ export default function AiKeySettingsPage() {
             />
             이 기기에 기억하기
           </label>
+          <p className="text-xs text-muted">끄면 이 탭에서만 사용하고, 탭을 닫으면 키가 지워져요. 공용 기기에서는 꺼주세요.</p>
 
           <div className="flex items-center gap-2">
             <Button

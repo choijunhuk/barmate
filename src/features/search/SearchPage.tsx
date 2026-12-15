@@ -1,5 +1,7 @@
+import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { labelPhoto } from '../../lib/labelPhoto'
 import type { BeverageHit } from '../../lib/search'
 import { beverageUrl, searchBeverages } from '../../lib/search'
 import { Empty, ErrorState, ListSkeleton } from '../../components/ui/states'
@@ -18,6 +20,8 @@ export default function SearchPage() {
   const query = params.get('q') ?? ''
   const type = params.get('type') ?? 'all'
   const [visibleCount, setVisibleCount] = useState(30)
+  const [showLabels, setShowLabels] = useState(false)
+  const personal = usePersonalPhotos()
   const wine = useWineStore()
   const bar = useBarStore()
 
@@ -31,10 +35,26 @@ export default function SearchPage() {
     return type === 'all' ? hits : hits.filter((hit) => hit.kind === type)
   }, [query, type, wine.wines, bar.spirits, bar.cocktails, bar.ingredients, bar.recipes])
 
+  const photos = useMemo(() => {
+    if (query.trim()) return []
+    const cards = [
+      ...wine.wines.map((item) => ({ kind: 'wine' as const, item })),
+      ...bar.spirits.map((item) => ({ kind: 'spirit' as const, item })),
+      ...bar.cocktails.map((item) => ({ kind: 'cocktail' as const, item })),
+    ]
+    return cards.flatMap(({ kind, item }) => {
+      if (type !== 'all' && type !== kind) return []
+      const photo = showLabels && !item.image_url ? labelPhoto(kind, item.id) : undefined
+      const url = showLabels ? photo?.url : personal[kind + ':' + item.id] ?? item.image_url
+      return url ? [{ kind, item, url, credit: photo?.credit }] : []
+    })
+  }, [query, type, wine.wines, bar.spirits, bar.cocktails, showLabels, personal])
+
   function updateSearch(nextQuery: string, nextType = type) {
     const next = new URLSearchParams()
     if (nextQuery.trim()) next.set('q', nextQuery)
     if (nextType !== 'all') next.set('type', nextType)
+    if (nextQuery.trim()) setShowLabels(false)
     setVisibleCount(30)
     setParams(next, { replace: true })
   }
@@ -96,7 +116,31 @@ export default function SearchPage() {
           )}
         </>
       ) : (
-        <Empty title="찾고 싶은 술이나 칵테일을 검색해 보세요" hint="이름, 생산지, 칵테일 재료로 찾을 수 있어요" emoji="🔎" />
+        <section className="mt-4">
+            <label className="mb-3 flex min-h-11 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+              <input type="checkbox" checked={showLabels} onChange={(event) => { setShowLabels(event.target.checked); setVisibleCount(30) }} />
+              <span>외부 사진만 보기
+                <span className="block text-xs text-muted">선택하면 사진 제공 사이트에 연결돼요.</span>
+              </span>
+            </label>
+          <h2 className="mb-3 font-bold text-ink">{showLabels ? '외부 사진' : '사진으로 둘러보기'} · {photos.length}종</h2>
+          {!photos.length && <Empty title="아직 등록된 사진이 없어요" hint="이름으로 검색하면 사진이 없는 술도 찾을 수 있어요" />}
+          <div className="grid grid-cols-2 gap-3">
+            {photos.slice(0, visibleCount).map(({ kind, item, url, credit }) => (
+              <Link key={kind + item.id} to={`/${kind}/${item.id}`} className="overflow-hidden rounded-2xl border border-line bg-surface">
+                <div className="relative grid h-40 place-items-center bg-surface-2">
+                  <img referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.hidden = true }} src={url} alt="" loading="lazy" className={`peer h-40 w-full ${kind === 'cocktail' ? 'object-cover' : 'object-contain'}`} />
+                  <span className="hidden text-xs text-muted peer-[[hidden]]:block">사진을 불러오지 못했어요</span>
+                </div>
+                <span className="block px-3 py-2 text-sm font-semibold text-ink">{item.name_ko}</span>
+                {credit && <span className="block break-words px-3 pb-2 text-xs text-muted">사진 · {credit}</span>}
+              </Link>
+            ))}
+          </div>
+          {visibleCount < photos.length && (
+            <button type="button" className="mt-3 min-h-11 w-full rounded-xl border border-line text-sm" onClick={() => setVisibleCount((n) => n + 30)}>사진 더 보기</button>
+          )}
+        </section>
       )}
     </div>
   )

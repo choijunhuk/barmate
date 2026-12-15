@@ -53,10 +53,10 @@ export function loadAiKey(): AiKey | null {
 export function saveAiKey(key: AiKey, remember: boolean): boolean {
   const apiKey = key.apiKey.trim()
   if (!apiKey) throw new Error('API 키가 비어 있어요')
-  clearAiKey()
   const value = JSON.stringify({ provider: key.provider, apiKey })
   try {
     ;(remember ? localStorage : sessionStorage).setItem(AI_KEY_STORAGE, value)
+    remove(remember ? session : local, AI_KEY_STORAGE)
     return true
   } catch {
     return false

@@ -7,6 +7,8 @@ import { MENU_IMAGE } from '../../lib/ai/menu'
 
 export default function ScanPage() {
   const [busy, setBusy] = useState(false)
+  const [photo, setPhoto] = useState<File | null>(null)
+  const [photoNotice, setPhotoNotice] = useState(false)
   const [results, setResults] = useState<ScanResult[] | null>(null)
   const [error, setError] = useState<{ message: string; showSettingsLink: boolean } | null>(null)
 
@@ -33,10 +35,25 @@ export default function ScanPage() {
     setBusy(true)
     setError(null)
     setResults(null)
+    setPhoto(null)
+    setPhotoNotice(false)
     try {
       // 900px 기본값이면 여러 병을 찍었을 때 라벨 글씨가 뭉개진다 — 메뉴판·매대 스캔과 같은 해상도로
       const compressed = await compressImage(file, MENU_IMAGE)
-      setResults(await scanLabel(compressed))
+      const found = await scanLabel(compressed)
+      try {
+        const diaryPhoto = compressed.size > 5 * 1024 * 1024
+          ? await compressImage(new File([compressed], file.name, { type: compressed.type }), { maxBytes: MENU_IMAGE.maxBytes })
+          : compressed
+        if (diaryPhoto.size <= 5 * 1024 * 1024) {
+          setPhoto(new File([diaryPhoto], file.name, { type: diaryPhoto.type }))
+        } else {
+          setPhotoNotice(true)
+        }
+      } catch {
+        setPhotoNotice(true)
+      }
+      setResults(found)
     } catch (e) {
       setError(aiErrorView(e, '라벨을 읽지 못했어요. 라벨이 잘 보이게 다시 찍어주세요 📷'))
     } finally {
@@ -86,20 +103,15 @@ export default function ScanPage() {
         </div>
       )}
 
+      {photoNotice && <p className="mt-3 text-sm text-muted">사진 크기가 커서 이름만 전달해요. 기록 화면에서 작은 사진을 고를 수 있어요.</p>}
+
       {results && results.length > 0 && (
         <div className="mt-4 space-y-3">
           {results.length > 1 && <p className="px-1 text-sm font-medium text-muted">{results.length}병을 읽었어요</p>}
           {results.map((r, i) => (
-            <LabelCard key={`${r.name_en ?? ''}|${r.name_ko ?? ''}|${i}`} result={r} />
+            <LabelCard photo={photo} key={`${r.name_en ?? ''}|${r.name_ko ?? ''}|${i}`} result={r} />
           ))}
-          {results.some((r) => !r.matched_wine_id && !r.matched_spirit_id) && (
-            <Link
-              to="/cellar"
-              className="block rounded-2xl border border-wine-300 py-3 text-center text-sm font-medium text-wine-700"
-            >
-              📔 DB에 없는 술은 다이어리에 직접 기록하기
-            </Link>
-          )}
+
         </div>
       )}
       <MenuScanLink />
@@ -107,7 +119,7 @@ export default function ScanPage() {
   )
 }
 
-function LabelCard({ result }: { result: ScanResult }) {
+function LabelCard({ result, photo }: { result: ScanResult; photo: File | null }) {
   const to = result.matched_wine_id
     ? `/wine/${result.matched_wine_id}`
     : result.matched_spirit_id
@@ -128,9 +140,15 @@ function LabelCard({ result }: { result: ScanResult }) {
           {result.matched_wine_id ? '🍷' : '🥃'} 상세 정보 · 시세 보기
         </Link>
       ) : (
-        <p className="mt-3 rounded-xl bg-surface-2 p-3 text-xs text-muted">
-          아직 DB에 없는 술이에요. 다이어리에 기록해두면 취향 학습에 반영돼요!
-        </p>
+        (result.name_ko ?? result.name_en) && (
+          <Link
+            to="/cellar"
+            state={{ addDrink: { name: result.name_ko ?? result.name_en, ...(photo ? { photo } : {}) } }}
+            className="mt-4 block rounded-2xl bg-wine-600 py-3 text-center font-bold text-white"
+          >
+            📔 이 술 리뷰 쓰기
+          </Link>
+        )
       )}
     </div>
   )

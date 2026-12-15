@@ -331,7 +331,7 @@ function EntryForm({
   const [rating, setRating] = useState(4)
   const [oneLiner, setOneLiner] = useState('')
   const [tags, setTags] = useState('')
-  const [photo, setPhoto] = useState<File | null>(null)
+  const [photo, setPhoto] = useState<File | null>(initialDrink?.photo ?? null)
   const [place, setPlace] = useState<BarPlace | null>(initialPlace)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -493,6 +493,10 @@ function EntryForm({
           className="mt-1 block w-full text-xs"
         />
       </label>
+      {photo && <div className="mt-1 flex items-center gap-2 text-xs text-muted">
+        <span>선택된 사진 · {photo.name}</span>
+        <button type="button" onClick={() => setPhoto(null)} className="underline">사진 지우기</button>
+      </div>}
 
       <PlaceField value={place} onChange={setPlace} />
 

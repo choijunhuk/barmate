@@ -1,3 +1,6 @@
+import PersonalPhoto from '../../components/ui/PersonalPhoto'
+import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
+import ExternalPhoto from '../../components/ui/ExternalPhoto'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { RecipeUnit } from '../../types'
@@ -49,6 +52,7 @@ export default function CocktailDetailPage() {
   const wineStore = useWineStore()
   const [servings, setServings] = useState(1)
   const [homeMode, setHomeMode] = useState(false)
+  const personalPhoto = usePersonalPhotos((photos) => photos['cocktail:' + id])
   const heroImage = useBeverageImage(id ? { kind: 'cocktail', id } : null)
 
   useEffect(() => {
@@ -120,19 +124,17 @@ export default function CocktailDetailPage() {
         </div>
         <h1 className="font-display mt-2 text-xl font-semibold">{cocktail.name_ko}</h1>
         {cocktail.name_en !== cocktail.name_ko && <p className="text-sm text-faint">{cocktail.name_en}</p>}
-        {(heroImage?.url || cocktail.image_url) && (
-          <>
-            <BeverageImage
-              id={cocktail.id}
-              kind="cocktail"
-              category="cocktail"
-              name={cocktail.name_ko}
-              imageUrl={heroImage?.url ?? cocktail.image_url}
-              className="mt-3 h-48 w-full rounded-2xl"
-            />
-            <ImageAttribution image={heroImage} />
-          </>
-        )}
+        <BeverageImage
+          id={cocktail.id}
+          kind="cocktail"
+          category="cocktail"
+          name={cocktail.name_ko}
+          imageUrl={heroImage?.url ?? cocktail.image_url}
+          className="mt-3 h-48 w-full rounded-2xl"
+        />
+        {!personalPhoto && <ImageAttribution image={heroImage} />}
+        <PersonalPhoto key={"personal-" + cocktail.id} kind="cocktail" id={cocktail.id} hasOriginal={Boolean(heroImage?.url || cocktail.image_url)} />
+        {!personalPhoto && !heroImage && !cocktail.image_url && <ExternalPhoto key={cocktail.id} kind="cocktail" item={cocktail} />}
         <p className="mt-2 text-sm text-ink">{cocktail.description_ko}</p>
         {cocktail.story_ko && (
           <p className="mt-2 rounded-xl bg-surface/70 px-3 py-2 text-xs text-muted">

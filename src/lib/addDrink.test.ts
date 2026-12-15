@@ -14,12 +14,12 @@ describe('parseAddDrink', () => {
     expect(parseAddDrink({ name: '   ' })).toBeNull()
     expect(parseAddDrink({})).toBeNull()
     expect(parseAddDrink({ name: 5 })).toBeNull()
-    expect(parseAddDrink({ name: 'a'.repeat(61) })).toBeNull()
+    expect(parseAddDrink({ name: 'a'.repeat(81) })).toBeNull()
   })
 
-  it('accepts a 60-char name and trims it', () => {
-    expect(parseAddDrink({ name: 'a'.repeat(60) })).toEqual({ name: 'a'.repeat(60) })
-    expect(parseAddDrink({ name: ` ${'a'.repeat(60)} ` })).toEqual({ name: 'a'.repeat(60) })
+  it('accepts a 80-char name and trims it', () => {
+    expect(parseAddDrink({ name: 'a'.repeat(80) })).toEqual({ name: 'a'.repeat(80) })
+    expect(parseAddDrink({ name: ` ${'a'.repeat(80)} ` })).toEqual({ name: 'a'.repeat(80) })
   })
 
   it('keeps kind and id together and trims the name', () => {
@@ -41,7 +41,13 @@ describe('parseAddDrink', () => {
     expect(parseAddDrink({ name: 'A', kind: 'wine', id: 3 })).toEqual({ name: 'A' })
   })
 
-  it('does not carry extra keys', () => {
+  it('accepts an image for the diary and ignores invalid attachments', () => {
+    const photo = new File(['photo'], 'label.jpg', { type: 'image/jpeg' })
+    expect(parseAddDrink({ name: '새 술', photo })).toEqual({ name: '새 술', photo })
+    expect(parseAddDrink({ name: '새 술', photo: new File(['text'], 'x.txt', { type: 'text/plain' }) })).toEqual({ name: '새 술' })
+  })
+
+  it('does not carry extra keys' , () => {
     expect(parseAddDrink({ name: 'A', extra: 1 })).toEqual({ name: 'A' })
   })
 })

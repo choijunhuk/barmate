@@ -8,7 +8,9 @@ import { Empty, ErrorState, ListSkeleton } from '../../components/ui/states'
 import { useBarStore } from '../../stores/useBarStore'
 import BeverageImage from '../../components/ui/BeverageImage'
 
-const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
+const styles = ['맥주', '사케', '쇼추', '사이더', '바이주', '메스칼', '피스코', '카샤사'] as const
+type Tab = SpiritCategory | 'all' | typeof styles[number]
+const CATEGORY_TABS: { label: string; value: Tab }[] = [
   { label: '전체', value: 'all' },
   { label: '위스키', value: 'whisky' },
   { label: '진', value: 'gin' },
@@ -19,6 +21,7 @@ const CATEGORY_TABS: { label: string; value: SpiritCategory | 'all' }[] = [
   { label: '브랜디', value: 'brandy' },
   { label: '소주', value: 'soju_premium' },
   { label: '전통주', value: 'traditional' },
+  ...styles.map((value) => ({ label: value, value })),
   { label: '기타', value: 'other' },
 ]
 
@@ -76,7 +79,7 @@ export function SpiritCard({ spirit }: { spirit: Spirit }) {
 
 export default function SpiritsPage() {
   const bar = useBarStore()
-  const [tab, setTab] = useState<SpiritCategory | 'all'>('all')
+  const [tab, setTab] = useState<Tab>('all')
   const [query, setQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(30)
 
@@ -85,7 +88,7 @@ export default function SpiritsPage() {
   }, [bar])
 
   const list = useMemo(() => {
-    const pool = tab === 'all' ? bar.spirits : bar.spirits.filter((spirit) => spirit.category === tab)
+    const pool = tab === 'all' ? bar.spirits : bar.spirits.filter((spirit) => spirit.category === tab || spirit.subcategory === tab)
     return pool
       .map((spirit) => ({
         spirit,
@@ -119,14 +122,14 @@ export default function SpiritsPage() {
         placeholder="주류 이름·생산지 검색"
         className="mt-3 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-wine-400"
       />
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="주류 종류">
-        {CATEGORY_TABS.filter((t) => t.value === 'all' || bar.spirits.some((s) => s.category === t.value)).map((t) => (
+      <div className="mt-3 flex flex-wrap gap-1.5 pb-1" role="group" aria-label="주류 종류">
+        {CATEGORY_TABS.filter((t) => t.value === 'all' || bar.spirits.some((s) => s.category === t.value || s.subcategory === t.value)).map((t) => (
           <button
             key={t.value}
             type="button"
             aria-pressed={tab === t.value}
             onClick={() => { setTab(t.value); setVisibleCount(30) }}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
+            className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${
               tab === t.value ? 'bg-wine-600 text-white' : 'bg-surface-2 text-muted'
             }`}
           >

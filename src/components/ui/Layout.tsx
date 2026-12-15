@@ -1,3 +1,4 @@
+import { loadPersonalPhotos } from '../../stores/usePersonalPhotos'
 import { useEffect, useState } from 'react'
 import { Outlet, NavLink, Link } from 'react-router-dom'
 import AgeGate from './AgeGate'
@@ -73,6 +74,9 @@ function ThemeToggle() {
 }
 
 export default function Layout() {
+  useEffect(() => {
+    void loadPersonalPhotos().catch(() => {}) // 저장소가 막혀도 기본 이미지는 표시한다.
+  }, [])
   return (
     <div className="mx-auto flex min-h-svh max-w-lg flex-col bg-surface shadow-sm">
       <AgeGate />

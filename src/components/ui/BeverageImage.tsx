@@ -1,3 +1,4 @@
+import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
 import { useState } from 'react'
 import type { SpiritCategory, WineType } from '../../types'
 import BottleArt from './BottleArt'
@@ -21,14 +22,16 @@ export default function BeverageImage({
   imageUrl?: string | null
   className?: string
 }) {
-  const [failed, setFailed] = useState(false)
-  if (imageUrl && !failed) {
+  const personal = usePersonalPhotos((photos) => photos[kind + ':' + id])
+  const src = personal ?? imageUrl
+  const [failed, setFailed] = useState<string>()
+  if (src && src !== failed) {
     return (
       <img
-        src={imageUrl}
+        src={src}
         alt={name}
         loading="lazy"
-        onError={() => setFailed(true)}
+        onError={() => setFailed(src)}
         className={`${kind === 'spirit' || kind === 'wine' ? 'object-contain bg-surface-2' : 'object-cover'} ${className ?? ''}`}
       />
     )

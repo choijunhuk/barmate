@@ -61,6 +61,16 @@ describe('CellarPage addDrink', () => {
     expect(screen.getByRole('button', { name: '기록하기' })).toBeInTheDocument()
   })
 
+  it('스캔에서 온 이름과 사진을 기록 폼에 준비한다', async () => {
+    const photo = new File(['photo'], 'scan.jpg', { type: 'image/jpeg' })
+    renderPage({ addDrink: { name: '새 위스키', photo } })
+    expect(await screen.findByPlaceholderText(PLACEHOLDER)).toHaveValue('새 위스키')
+    expect(screen.getByText('선택된 사진 · scan.jpg')).toBeInTheDocument()
+    expect(stored()).toHaveLength(0)
+    await userEvent.setup().click(screen.getByRole('button', { name: '사진 지우기' }))
+    expect(screen.queryByText('선택된 사진 · scan.jpg')).toBeNull()
+  })
+
   it('이름만 오면 직접 입력 칸에 이름', async () => {
     renderPage({ addDrink: { name: '얼그레이 하이볼' } })
     expect(await screen.findByPlaceholderText(PLACEHOLDER)).toHaveValue('얼그레이 하이볼')

@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import AiKeySettingsPage from './AiKeySettingsPage'
 import { testAiKey, AiError } from '../../lib/ai'
-import { loadAiKey, saveAiKey } from '../../lib/ai/keyStore'
+import { AI_KEY_STORAGE, loadAiKey, saveAiKey } from '../../lib/ai/keyStore'
 
 vi.mock('../../lib/ai', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/ai')>()),
@@ -167,5 +167,25 @@ describe('AiKeySettingsPage', () => {
     saveAiKey({ provider: 'claude', apiKey: 'sk-ant-9999' }, true)
     renderPage()
     expect(screen.queryByText(/이 탭을 닫으면/)).not.toBeInTheDocument()
+  })
+
+  it('저장된 키를 다시 입력하지 않고 저장 기간을 바꾼다', async () => {
+    saveAiKey({ provider: 'claude', apiKey: 'sk-ant-9999' }, true)
+    renderPage()
+    await user.click(screen.getByRole('button', { name: '이 탭에서만 사용하기' }))
+    expect(localStorage.getItem(AI_KEY_STORAGE)).toBeNull()
+    expect(sessionStorage.getItem(AI_KEY_STORAGE)).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: '이 기기에 기억하기' }))
+    expect(localStorage.getItem(AI_KEY_STORAGE)).not.toBeNull()
+    expect(sessionStorage.getItem(AI_KEY_STORAGE)).toBeNull()
+  })
+
+  it('저장 기간 변경에 실패하면 기존 키를 유지한다', async () => {
+    saveAiKey({ provider: 'gemini', apiKey: 'AIza-abc' }, true)
+    renderPage()
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota') })
+    await user.click(screen.getByRole('button', { name: '이 탭에서만 사용하기' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('이 기기에 키를 저장하지 못했어요')
+    expect(loadAiKey()).toEqual({ provider: 'gemini', apiKey: 'AIza-abc' })
   })
 })

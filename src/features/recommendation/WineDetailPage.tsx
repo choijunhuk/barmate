@@ -1,3 +1,6 @@
+import PersonalPhoto from '../../components/ui/PersonalPhoto'
+import { usePersonalPhotos } from '../../stores/usePersonalPhotos'
+import ExternalPhoto from '../../components/ui/ExternalPhoto'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { PriceRecord, Wine } from '../../types'
@@ -52,6 +55,7 @@ export default function WineDetailPage() {
     void data.listPriceRecords(id).then(setPrices)
   }, [id, load])
 
+  const personalPhoto = usePersonalPhotos((photos) => photos['wine:' + id])
   const heroImage = useBeverageImage(id ? { kind: 'wine', id } : null)
   const latest = useMemo(() => latestByChannel(prices), [prices])
   const history = useMemo(() => priceHistory(prices), [prices])
@@ -93,12 +97,14 @@ export default function WineDetailPage() {
             </span>
             <h1 className="font-display mt-2 text-xl font-semibold">{wine.name_ko}</h1>
             <p className="text-sm text-faint">{wine.name_en}</p>
-            <ImageAttribution image={heroImage} />
+            {!personalPhoto && <ImageAttribution image={heroImage} />}
           </div>
         </div>
         <p className="mt-1 text-xs text-muted">
           {wine.country} {wine.region} · {wine.grape_varieties.join(', ')} · {wine.abv}%
         </p>
+        <PersonalPhoto key={"personal-" + wine.id} kind="wine" id={wine.id} hasOriginal={Boolean(heroImage?.url || wine.image_url)} />
+        {!personalPhoto && !heroImage && !wine.image_url && <ExternalPhoto key={wine.id} kind="wine" item={wine} />}
         <p className="mt-3 text-sm text-ink">{wine.description_ko}</p>
 
         {(wine.sweetness != null || wine.acidity != null || wine.body != null || wine.tannin != null) && (

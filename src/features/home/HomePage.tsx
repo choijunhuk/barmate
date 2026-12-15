@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import type { CellarEntry } from '../../types'
+import type { CellarEntry, Wine } from '../../types'
 import { data } from '../../lib/data'
+import { loadAiKey, isKeyRemembered } from '../../lib/ai/keyStore'
 import { openDaysLeft } from '../../lib/cellar'
 import { getMoodRecommendation } from '../../lib/mood'
 import { TYPE_LABEL } from '../../components/ui/WineCard'
@@ -39,25 +40,27 @@ export default function HomePage() {
 
   return (
     <div className="p-4">
-      <header className="px-1 pt-3">
+      <header className="relative px-1 pt-3">
         <p className="text-xs font-medium tracking-wide text-copper-700 dark:text-copper-300">
           {greeting()}
         </p>
+        <Link to="/search" className="absolute right-0 top-0 flex min-h-11 items-center text-xs font-semibold text-wine-700 dark:text-wine-300">
+          사진으로 둘러보기 ›
+        </Link>
         <h1 className="font-display mt-1 text-2xl leading-snug text-ink">
-          오늘 밤,
-          <br />뭐 마실까요?
+          오늘은 뭐 마실까요?
         </h1>
       </header>
 
       <GlobalSearch />
-      {/* 풀폭 배너는 긴급(오픈타이머)·특가 2개까지 — 나머지는 2열로 강등해 첫 화면 위계 유지 */}
-      <DealBanner />
-      <OpenTimerBanner />
+      <DiarySummary />
+      <AiTools />
       <div className="mt-4 grid grid-cols-2 gap-3">
         <MoodBanner />
         <CanMakeWidget />
       </div>
       <PersonalRecommendations />
+      <DealBanner />
 
       {!profile?.onboarding_completed && (
         <Link
@@ -124,8 +127,6 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <AiTools />
-
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-faint">
         주류는 온라인 결제 후 매장 픽업만 가능합니다.
@@ -145,32 +146,27 @@ const AI_TOOLS = [
 ] as const
 
 function AiTools() {
+  const provider = loadAiKey()?.provider
   return (
-    <section className="mt-5 overflow-hidden rounded-3xl border border-line bg-surface">
-      <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-1">
-        <h2 className="text-base font-bold text-ink">AI 도우미</h2>
-        <Link
-          to="/settings/ai"
-          className="-mr-2 flex min-h-11 items-center px-2 text-xs font-medium text-wine-600 dark:text-wine-300"
-        >
+    <section className="mt-3 rounded-3xl border border-line bg-surface px-3 pb-3">
+      <div className="flex items-center justify-between px-1">
+        <h2 className="font-bold text-ink">AI 도우미</h2>
+        <Link to="/settings/ai" className="flex min-h-11 items-center text-xs font-semibold text-wine-600 dark:text-wine-300">
           내 AI 키 설정
         </Link>
       </div>
-      <ul className="divide-y divide-line">
+      <p className="mb-3 px-1 text-xs text-muted">
+        {provider
+          ? `${provider === 'gemini' ? 'Gemini' : 'Claude'} · ${isKeyRemembered() ? '이 기기에 저장됨' : '이 탭에서만 사용'}`
+          : 'AI 기능에만 개인 키가 필요해요. 검색과 기록은 키 없이도 돼요.'}
+      </p>
+      <ul className="grid grid-cols-4 gap-1">
         {AI_TOOLS.map((t) => (
           <li key={t.to}>
-            <Link to={t.to} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2">
-              <span
-                aria-hidden="true"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-wine-50 text-xl"
-              >
-                {t.emoji}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-ink">{t.title}</span>
-                <span className="block text-xs text-faint">{t.hint}</span>
-              </span>
-              <span aria-hidden="true" className="text-lg text-faint">›</span>
+            <Link to={t.to} title={t.hint} className="flex h-full flex-col items-center gap-1 rounded-xl bg-surface-2 px-1 py-2 text-center text-xs font-semibold text-ink">
+              <span aria-hidden="true" className="text-xl">{t.emoji}</span>
+              {t.title}
+              <span className="sr-only">{t.hint}</span>
             </Link>
           </li>
         ))}
@@ -186,6 +182,25 @@ function GlobalSearch() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [cursor, setCursor] = useState(-1)
+  const [recent, setRecent] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('barmate-recent-beverages') ?? '[]')
+      return Array.isArray(saved) ? saved.filter((item): item is string => typeof item === 'string').slice(0, 5) : []
+    } catch {
+      return []
+    }
+  })
+
+  function remember(kind: string, id: string) {
+    const next = [`${kind}:${id}`, ...recent.filter((item) => item !== `${kind}:${id}`)].slice(0, 5)
+    setRecent(next)
+    try { localStorage.setItem('barmate-recent-beverages', JSON.stringify(next)) } catch { /* Storage may be unavailable. */ }
+  }
+
+  function clearRecent() {
+    setRecent([])
+    try { localStorage.removeItem('barmate-recent-beverages') } catch { /* Storage may be unavailable. */ }
+  }
 
   useEffect(() => {
     void load()
@@ -196,6 +211,13 @@ function GlobalSearch() {
     () => searchBeverages(q, wines, bar.spirits, bar.cocktails, 6, bar.ingredients, bar.recipes),
     [q, wines, bar.spirits, bar.cocktails, bar.ingredients, bar.recipes],
   )
+  const recentHits = recent.flatMap((key) => {
+    const [kind, id] = key.split(':')
+    const item = kind === 'wine' ? wines.find((w) => w.id === id)
+      : kind === 'spirit' ? bar.spirits.find((s) => s.id === id)
+      : kind === 'cocktail' ? bar.cocktails.find((c) => c.id === id) : undefined
+    return item ? [{ kind: kind as 'wine' | 'spirit' | 'cocktail', id, name_ko: item.name_ko, name_en: item.name_en, sub: kind === 'wine' ? '와인' : kind === 'spirit' ? '스피릿' : '칵테일' }] : []
+  })
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Escape') {
@@ -209,6 +231,7 @@ function GlobalSearch() {
       setCursor((c) => (c <= 0 ? hits.length - 1 : c - 1))
     } else if (e.key === 'Enter' && q.trim()) {
       e.preventDefault()
+      if (cursor >= 0 && hits[cursor]) remember(hits[cursor].kind, hits[cursor].id)
       navigate(cursor >= 0 && hits[cursor] ? beverageUrl(hits[cursor]) : `/search?q=${encodeURIComponent(q.trim())}`)
     }
   }
@@ -246,6 +269,17 @@ function GlobalSearch() {
           </button>
         )}
       </div>
+      {!q.trim() && recentHits.length > 0 && (
+        <section className="mt-2 rounded-xl border border-line bg-surface px-4 py-2" aria-label="최근 본 술">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-faint">최근 본 술</span>
+            <button type="button" onClick={clearRecent} className="min-h-11 px-2 text-xs text-faint">기록 지우기</button>
+          </div>
+          <div className="flex flex-wrap gap-2 pb-2">
+            {recentHits.map((h) => <Link key={`${h.kind}-${h.id}`} to={beverageUrl(h)} onClick={() => remember(h.kind, h.id)} className="rounded-full bg-surface-2 px-3 py-2 text-xs text-ink">{h.name_ko}</Link>)}
+          </div>
+        </section>
+      )}
       {hits.length > 0 && (
         <div id="home-search-results" role="listbox" className="mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
           {hits.map((h, i) => (
@@ -255,6 +289,7 @@ function GlobalSearch() {
               role="option"
               aria-selected={i === cursor}
               to={beverageUrl(h)}
+              onClick={() => remember(h.kind, h.id)}
               className={`flex items-center justify-between px-4 py-2.5 text-sm hover:bg-wine-50 ${
                 i === cursor ? 'bg-wine-50' : ''
               }`}
@@ -311,8 +346,8 @@ function DealBanner() {
 }
 
 // 오픈 타이머 임박 배너: 딴 와인 중 남은 기한 1일 이하
-function OpenTimerBanner() {
-  const [entries, setEntries] = useState<CellarEntry[]>([])
+function DiarySummary() {
+  const [entries, setEntries] = useState<CellarEntry[] | null>(null)
   const { wines, load } = useWineStore()
 
   useEffect(() => {
@@ -326,7 +361,7 @@ function OpenTimerBanner() {
 
   const urgent = useMemo(() => {
     const wineById = new Map(wines.map((w) => [w.id, w]))
-    return entries
+    return (entries ?? [])
       .map((e) => {
         const wine = e.wine_id ? (wineById.get(e.wine_id) ?? null) : null
         return { entry: e, wine, dday: openDaysLeft(e, wine, new Date()) }
@@ -334,9 +369,23 @@ function OpenTimerBanner() {
       .filter((x) => x.dday !== null && x.dday >= 0 && x.dday <= 1)
   }, [entries, wines])
 
-  if (urgent.length === 0) return null
-  const { wine, dday } = urgent[0]
+  return (
+    <>
+      <div className="mt-3 flex items-center justify-between rounded-2xl bg-wine-950 px-4 text-sm text-white dark:bg-wine-900">
+        <Link to="/cellar" className="flex min-h-12 flex-1 items-center gap-2 font-semibold">
+          셀러 다이어리
+          <span className="text-xs font-normal text-wine-200">
+            {entries && (entries.length ? `기록 ${entries.length}개` : '첫 기록 남기기')}
+          </span>
+        </Link>
+        <Link to="/cellar/stats" className="flex min-h-12 items-center text-xs">내 통계 ›</Link>
+      </div>
+      {urgent.length > 0 && <TimerAlert {...urgent[0]} />}
+    </>
+  )
+}
 
+function TimerAlert({ wine, dday }: { wine: Wine | null; dday: number | null }) {
   return (
     <Link to="/cellar" className="mt-4 block rounded-2xl bg-red-50 p-4">
       <p className="text-sm font-bold text-red-700">
