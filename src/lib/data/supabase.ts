@@ -213,7 +213,7 @@ export const supabaseProvider: DataProvider = {
     const userId = await requireUserId()
     const { data, error } = await getSupabase()
       .from('user_bar_inventory')
-      .upsert({ ...item, user_id: userId }, { onConflict: 'user_id,ingredient_id' })
+      .upsert({ ...item, user_id: userId }, { onConflict: 'user_id,ingredient_id,label' })
       .select()
       .single()
     throwIf(error)

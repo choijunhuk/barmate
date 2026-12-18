@@ -30,6 +30,7 @@
   { "id": "ginger-ale", "name_ko": "진저에일", "name_en": "Ginger Ale", "type": "mixer", "spirit_id": null, "avg_price_krw": 2000, "shelf_life_after_open_days": 2, "is_pantry_item": false },
   { "id": "ginger-beer", "name_ko": "진저비어", "name_en": "Ginger Beer", "type": "mixer", "spirit_id": null, "avg_price_krw": 3000, "shelf_life_after_open_days": 2, "is_pantry_item": false },
   { "id": "cola", "name_ko": "콜라", "name_en": "Cola", "type": "mixer", "spirit_id": null, "avg_price_krw": 1800, "shelf_life_after_open_days": 2, "is_pantry_item": false },
+  { "id": "lemon-lime-soda", "name_ko": "사이다", "name_en": "Lemon-lime Soda", "type": "mixer", "spirit_id": null, "avg_price_krw": 1800, "shelf_life_after_open_days": 2, "is_pantry_item": false },
   { "id": "black-tea", "name_ko": "홍차", "name_en": "Black Tea", "type": "mixer", "spirit_id": null, "avg_price_krw": 2000, "shelf_life_after_open_days": 3, "is_pantry_item": false },
   { "id": "espresso-shot", "name_ko": "에스프레소", "name_en": "Espresso", "type": "mixer", "spirit_id": null, "avg_price_krw": 1500, "shelf_life_after_open_days": 1, "is_pantry_item": false },
   { "id": "milk", "name_ko": "우유", "name_en": "Milk", "type": "mixer", "spirit_id": null, "avg_price_krw": 2500, "shelf_life_after_open_days": 5, "is_pantry_item": false },

@@ -252,6 +252,8 @@ export interface BarInventoryItem {
   remaining_ml?: number | null
   purchased_price_krw: number | null
   note: string
+  // 병에 적힌 브랜드·제품명(예: 미도리, 조니워커 블루). 빈 값이면 재료만 등록한 병
+  label?: string
 }
 
 export interface RestockAlert {

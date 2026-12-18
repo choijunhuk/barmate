@@ -9,6 +9,7 @@ import type {
 } from '../types'
 import { data } from '../lib/data'
 import type { CanMakeContext } from '../lib/canMake'
+import { BAR_BASIC_IDS } from '../lib/bar'
 
 interface BarState {
   spirits: Spirit[]
@@ -22,7 +23,8 @@ interface BarState {
   load: () => Promise<void>
   retry: () => Promise<void>
   refreshInventory: () => Promise<void>
-  addItem: (ingredientId: string) => Promise<void>
+  // label: 병 브랜드(예: 미도리). 기본 재료(콜라·레몬즙 등)는 브랜드 없이 있다/없다만 저장
+  addItem: (ingredientId: string, label?: string) => Promise<void>
   updateItem: (id: string, patch: Partial<BarInventoryItem>) => Promise<void>
   removeItem: (id: string) => Promise<void>
   canMakeContext: () => CanMakeContext
@@ -69,9 +71,19 @@ export const useBarStore = create<BarState>((set, get) => ({
     set({ inventory: await data.listBarInventory().catch(() => []) })
   },
 
-  async addItem(ingredientId) {
+  async addItem(ingredientId, label = '') {
+    const brand = BAR_BASIC_IDS.has(ingredientId) ? '' : label.trim().slice(0, 80)
+    if (get().inventory.some((i) => i.ingredient_id === ingredientId && (i.label ?? '') === brand)) return
+    // 브랜드 없이 등록해 둔 같은 재료 병이 있으면 새 병을 만들지 않고 그 병에 브랜드를 붙인다
+    const unnamed = brand && get().inventory.find((i) => i.ingredient_id === ingredientId && !i.label)
+    if (unnamed) {
+      await data.updateBarItem(unnamed.id, { label: brand })
+      await get().refreshInventory()
+      return
+    }
     await data.addBarItem({
       ingredient_id: ingredientId,
+      label: brand,
       opened_at: null,
       amount_left: 'full',
       purchased_price_krw: null,

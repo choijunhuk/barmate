@@ -65,5 +65,5 @@ test('선반에서 중복 브랜드를 모으고 모호한 병은 재료를 직�
   await expect(page.getByRole('button', { name: '2개 등록' })).toBeVisible()
   await page.getByRole('combobox', { name: /Mystery Bottle/ }).selectOption('rum-white')
   await page.getByRole('button', { name: '3개 등록' }).click()
-  await expect(page.getByText('보유 재료 3개')).toBeVisible()
+  await expect(page.getByText('보유 병 3개')).toBeVisible()
 })

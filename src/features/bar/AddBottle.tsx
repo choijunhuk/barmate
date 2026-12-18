@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Spirit } from '../../types'
 import { spiritIngredientId } from '../../lib/spiritIngredient'
+import { brandLabel } from '../../lib/barNames'
 import { useBarStore } from '../../stores/useBarStore'
 
 export default function AddBottle({ spirit }: { spirit: Spirit }) {
@@ -9,12 +10,13 @@ export default function AddBottle({ spirit }: { spirit: Spirit }) {
   const [choice, setChoice] = useState(() => spiritIngredientId(spirit) ?? '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
-  const owned = inventory.some((item) => item.ingredient_id === choice)
+  const label = brandLabel(spirit.name_ko, ingredients.find((i) => i.id === choice))
+  const owned = inventory.some((item) => item.ingredient_id === choice && (item.label ?? '') === label)
   async function add() {
     setBusy(true)
     setError(false)
     try {
-      await addItem(choice)
+      await addItem(choice, label)
     } catch {
       setError(true)
     } finally {

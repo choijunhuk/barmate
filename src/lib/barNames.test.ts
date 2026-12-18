@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { barNames } from './barNames'
+import { barNames, brandLabel } from './barNames'
 import { matchShelf } from './ai/shelf'
 import { spiritIngredientId } from './spiritIngredient'
 import ingredients from '../data/seed/ingredients.json'
@@ -18,7 +18,7 @@ describe('브랜드와 재료 통합 검색', () => {
     ['바카디 카르타 블랑카', 'rum-white'], ['참이슬 후레쉬', 'soju-chamisul'],
     ['진로 토닉워터', 'tonic-water'], ['코카 콜라', 'cola'], ['생제르맹', 'ba-st-germain'],
   ])('%s → %s', (input, expected) => {
-    expect(names.search(input)[0]).toBe(expected)
+    expect(names.search(input)[0].id).toBe(expected)
     const [bottle] = matchShelf({ bottles: [{ name_ko: input, name_en: '', kind: 'spirit', confidence: 'high' }] }, ingredients, spirits)
     expect(bottle.matched_ingredient_id).toBe(expected)
   })
@@ -26,6 +26,25 @@ describe('브랜드와 재료 통합 검색', () => {
     for (const name of ['미도리 사워', '커클랜드', 'Vodka Martini', 'Absolut Raspberri Vodka', '베일리스 애플파이']) {
       expect(names.exact(name)).toBeUndefined()
     }
+  })
+  it('브랜드 이름으로 찾으면 그 이름을 병 이름으로, 재료 이름이나 일부만 치면 이름 없이', () => {
+    expect(names.search('미도리')[0]).toEqual({ id: 'melon-liqueur', label: '미도리' })
+    expect(names.search('멜론리큐르')[0]).toEqual({ id: 'melon-liqueur', label: null })
+    expect(names.search('미도')[0]).toEqual({ id: 'melon-liqueur', label: null })
+    expect(names.search('버번')[0]).toEqual({ id: 'bourbon', label: null })
+    expect(names.search('클럽 소다')[0]).toEqual({ id: 'soda-water', label: null })
+  })
+  it.each([
+    ['짐빔 바번위스키', 'bourbon'], ['제임슨 위스키', 'ba-irish-whiskey'], ['바카디 화이트럼', 'rum-white'],
+    ['볼스 블루큐라소', 'ba-blue-curacao'], ['조니워커 블루', 'whisky-blended-scotch'],
+    ['커클랜드 런던 드라이진', 'gin-london-dry'], ['지록스 그라나딘', 'grenadine'],
+  ])('브랜드에 말을 더 붙여 쳐도 재료를 제안하고 친 이름을 병 이름으로 — %s', (input, expected) => {
+    expect(names.search(input)[0]).toEqual({ id: expected, label: input })
+  })
+  it('재료 이름과 같은 병 이름은 브랜드로 치지 않는다', () => {
+    const melon = ingredients.find((i) => i.id === 'melon-liqueur')
+    expect(brandLabel('Melon Liqueur', melon)).toBe('')
+    expect(brandLabel(' 미도리 ', melon)).toBe('미도리')
   })
   it('카탈로그의 모든 자동 연결은 실제 레시피 재료를 가리킨다', () => {
     const ids = new Set(ingredients.map((i) => i.id))

@@ -135,6 +135,14 @@ describe('matchShelf', () => {
     expect(r[1].detected_name).toBe('토닉워터')
     expect(r[2]).toMatchObject({ detected_name: 'Mystery Bottle', matched_name: null })
   })
+  it('이름으로 못 찾으면 AI가 목록에서 고른 재료를 쓰고, 목록에 없는 id는 버린다', () => {
+    const r = matchShelf({ bottles: [
+      { name_en: 'Bols Blue Curaçao', name_ko: null, ingredient_id: 'tonic', confidence: 'medium' },
+      { name_en: 'Strange Bottle', name_ko: null, ingredient_id: 'made-up-id', confidence: 'high' },
+      { name_en: 'Tanqueray', name_ko: null, ingredient_id: 'tonic', confidence: 'high' },
+    ] }, ingredients)
+    expect(r.map((c) => c.matched_ingredient_id)).toEqual(['tonic', null, 'gin-tanqueray'])
+  })
   it('bottles가 없으면 빈 배열', () => {
     expect(matchShelf({}, ingredients)).toEqual([])
   })

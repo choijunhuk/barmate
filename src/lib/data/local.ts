@@ -168,8 +168,8 @@ export const localProvider: DataProvider = {
   },
   async addBarItem(item) {
     const items = load<BarInventoryItem[]>(KEYS.bar, [])
-    // 같은 재료 중복 등록 방지 (unique(user_id, ingredient_id) 미러)
-    const existing = items.find((i) => i.ingredient_id === item.ingredient_id)
+    // 같은 재료·같은 브랜드 중복 등록 방지 (unique(user_id, ingredient_id, label) 미러)
+    const existing = items.find((i) => i.ingredient_id === item.ingredient_id && (i.label ?? '') === (item.label ?? ''))
     if (existing) return existing
     const created: BarInventoryItem = { ...item, id: crypto.randomUUID(), user_id: LOCAL_USER }
     save(KEYS.bar, [created, ...items])

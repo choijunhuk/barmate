@@ -7,7 +7,7 @@ import { generate } from './providers'
 import { extractJson } from './json'
 import { loadAiKey } from './keyStore'
 import { matchLabel, parseLabelItems, LABEL_SYSTEM, LABEL_USER_TEXT, LABEL_MAX_TOKENS } from './label'
-import { matchShelf, SHELF_SYSTEM, SHELF_USER_TEXT, SHELF_MAX_TOKENS, type ShelfAiResult } from './shelf'
+import { matchShelf, shelfSystem, SHELF_USER_TEXT, SHELF_MAX_TOKENS, type ShelfAiResult } from './shelf'
 import {
   MENU_SYSTEM,
   MENU_USER_TEXT,
@@ -115,14 +115,14 @@ export async function scanShelf(file: Blob): Promise<{ candidates: ShelfCandidat
   const key = requireKey()
   return guarded(FALLBACK.shelf, async () => {
     const base64 = await toBase64(file)
+    const [ingredients, spirits] = await Promise.all([data.listIngredients(), data.listSpirits()])
     const text = await generate(key, {
-      system: SHELF_SYSTEM,
+      system: shelfSystem(ingredients.filter((i) => !i.is_pantry_item).map((i) => i.id)),
       text: SHELF_USER_TEXT,
       image: { base64, mediaType: 'image/jpeg' },
       maxTokens: SHELF_MAX_TOKENS,
     })
     const result = extractJson<ShelfAiResult>(text)
-    const [ingredients, spirits] = await Promise.all([data.listIngredients(), data.listSpirits()])
     return { candidates: matchShelf(result, ingredients, spirits) }
   })
 }

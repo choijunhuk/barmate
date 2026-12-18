@@ -44,6 +44,7 @@ function validRecords(r: Record<string, unknown>) {
       && (e.place == null || isBarPlace(e.place)) && (e.photo_url == null || jpeg(e.photo_url))) &&
     Array.isArray(r.bar) && r.bar.every((b) => record(b) && id(b.id) && id(b.ingredient_id)
       && (b.opened_at == null || date(b.opened_at)) && typeof b.note === 'string'
+      && (b.label == null || (typeof b.label === 'string' && b.label.length <= 80))
       && (b.remaining_ml == null || (typeof b.remaining_ml === 'number' && Number.isFinite(b.remaining_ml) && b.remaining_ml >= 1 && b.remaining_ml <= 10000))
       && typeof b.amount_left === 'string' && ['full', 'half', 'low'].includes(b.amount_left)) &&
     Array.isArray(r.prices) && r.prices.every(isSeenPrice) &&
@@ -116,12 +117,24 @@ function merge<T extends { id: string }>(local: T[], imported: T[], key: (item: 
   return result
 }
 
+// 같은 재료라도 브랜드가 다르면 다른 병. 이름 없는 병은 같은 재료 병이 이미 있으면 같은 병으로 본다.
+function mergeBar(local: BarInventoryItem[], imported: BarInventoryItem[]) {
+  const result = [...local]
+  for (const item of imported) {
+    const label = item.label ?? ''
+    if (result.some((b) => b.id === item.id
+      || (b.ingredient_id === item.ingredient_id && (!label || (b.label ?? '') === label)))) continue
+    result.push(item)
+  }
+  return result
+}
+
 export function mergeRecords(local: Records, backup: Backup): Records {
   return {
     profile: local.profile ?? backup.profile,
     ratings: { ...backup.ratings, ...local.ratings },
     cellar: merge(local.cellar, backup.cellar).sort((a, b) => b.drank_at.localeCompare(a.drank_at)),
-    bar: merge(local.bar, backup.bar, (b) => b.ingredient_id),
+    bar: mergeBar(local.bar, backup.bar),
     alerts: merge(local.alerts, backup.alerts, (a) => a.wine_id),
     restock: merge(local.restock, backup.restock, (a) => a.spirit_id + ':' + a.channel),
     prices: merge(local.prices.map(withPriceKey), backup.prices.map(withPriceKey))

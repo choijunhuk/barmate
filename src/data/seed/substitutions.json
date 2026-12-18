@@ -19,6 +19,7 @@
   { "original_id": "ginger-ale", "substitute_id": "ginger-beer", "quality": "good", "ratio_note": "1:1", "note_ko": "진저비어가 훨씬 매콤하고 탄산이 강함." },
   { "original_id": "soda-water", "substitute_id": "tonic-water", "quality": "emergency", "ratio_note": "1:1", "note_ko": "쓴맛과 단맛이 추가되어 원래 레시피 균형이 달라짐." },
   { "original_id": "tonic-water", "substitute_id": "soda-water", "quality": "emergency", "ratio_note": "1:1", "note_ko": "탄산은 유지되나 토닉 특유의 쌉쌀한 단맛이 사라짐." },
+  { "original_id": "soda-water", "substitute_id": "lemon-lime-soda", "quality": "emergency", "ratio_note": "1:1", "note_ko": "탄산은 같지만 단맛이 더해져요. 시럽을 줄이세요." },
   { "original_id": "cream-of-coconut", "substitute_id": "heavy-cream", "quality": "emergency", "ratio_note": "1:1", "note_ko": "질감만 유사, 코코넛 향은 전혀 없음." },
   { "original_id": "grapefruit-juice", "substitute_id": "orange-juice", "quality": "emergency", "ratio_note": "1:1", "note_ko": "쌉쌀함이 사라지고 단맛이 강해짐." },
   { "original_id": "pineapple-juice", "substitute_id": "orange-juice", "quality": "emergency", "ratio_note": "1:1", "note_ko": "열대과일 풍미는 없지만 산미와 단맛으로 대체 가능." },

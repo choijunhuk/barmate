@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { cocktailsUsingIngredient, expiringItems, ingredientDaysLeft } from './bar'
+import { cocktailsUsingIngredient, expiringItems, ingredientDaysLeft, newBottles } from './bar'
 import type { BarInventoryItem, Cocktail, CocktailIngredient, Ingredient } from '../types'
 
 const TODAY = new Date('2026-07-15T12:00:00+09:00')
@@ -76,5 +76,29 @@ describe('cocktailsUsingIngredient', () => {
     expect(cocktailsUsingIngredient('gin', recipes, cocktails).map((c) => c.id)).toEqual([
       'gin-tonic',
     ])
+  })
+})
+
+describe('newBottles', () => {
+  it('같은 재료라도 브랜드가 다르면 따로, 같은 병을 두 번 읽은 것과 가진 병은 뺀다', () => {
+    const owned = [item({ id: 'a', ingredient_id: 'whisky-blended-scotch', label: '조니워커 블랙' })]
+    expect(newBottles([
+      { id: 'whisky-blended-scotch', label: '조니워커 블랙' },
+      { id: 'whisky-blended-scotch', label: '조니워커 블루' },
+      { id: 'whisky-blended-scotch', label: '조니워커 블루' },
+      { id: 'melon-liqueur', label: 'Midori' },
+      { id: 'melon-liqueur', label: '' },
+      { id: '', label: 'Mystery Bottle' },
+    ], owned)).toEqual([
+      { id: 'whisky-blended-scotch', label: '조니워커 블루' },
+      { id: 'melon-liqueur', label: 'Midori' },
+    ])
+  })
+  it('기본 재료는 브랜드 없이 있다/없다만', () => {
+    expect(newBottles([{ id: 'cola', label: '코카콜라' }, { id: 'cola', label: '펩시' }], [])).toEqual([{ id: 'cola', label: '' }])
+    expect(newBottles([{ id: 'cola', label: '코카콜라' }], [item({ id: 'c', ingredient_id: 'cola' })])).toEqual([])
+  })
+  it('이름 없는 병은 같은 재료 병을 이미 가졌으면 등록하지 않는다', () => {
+    expect(newBottles([{ id: 'gin', label: '' }], [item({ id: 'g', ingredient_id: 'gin', label: '탱커레이' })])).toEqual([])
   })
 })
