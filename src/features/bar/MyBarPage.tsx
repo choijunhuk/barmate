@@ -17,6 +17,9 @@ import { barNames, brandLabel } from '../../lib/barNames'
 import { MENU_IMAGE } from '../../lib/ai/menu'
 import { data } from '../../lib/data'
 import BarAmountField from './BarAmountField'
+import BottleReview from './BottleReview'
+import CustomBottle from './CustomBottle'
+import PasteBottles from './PasteBottles'
 
 const AMOUNT_LABEL: Record<InventoryAmount, string> = {
   full: '가득',
@@ -111,6 +114,8 @@ function ShelfScan({
         message: e instanceof Error ? e.message : '등록하지 못했어요. 다시 시도해주세요',
         showSettingsLink: false,
       })
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -142,41 +147,16 @@ function ShelfScan({
       )}
 
       {candidates && (
-        <div className="mt-2 rounded-2xl border border-wine-100 bg-surface p-4">
-          <p className="text-sm font-bold">인식된 병 {candidates.length}개 · 재료 확인</p>
-          <p className="mt-1 text-xs text-muted">병 이름 그대로 등록돼요. 잘못 읽은 재료만 바꿔 주세요. 이미 가진 병은 다시 등록하지 않아요.</p>
-          {candidates.map((c, i) => (
-            <label key={i} className="mt-3 block text-sm">
-              {c.detected_name}
-              {c.confidence === 'low' && <span className="ml-2 text-xs text-amber-700">확인 필요</span>}
-              <select className="mt-1 min-h-11 w-full rounded-xl bg-surface-2 px-2 text-ink"
-                value={selected[i] ?? ''}
-                onChange={(e) => setSelected(selected.map((v, index) => index === i ? e.target.value : v))}>
-                <option value="">등록 안 함 · 직접 선택</option>
-                {ingredients.map((item) => (
-                  <option key={item.id} value={item.id}>{item.name_ko}{inventory.some((entry) => entry.ingredient_id === item.id) ? ' (보유 중)' : ''}</option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => setCandidates(null)}
-              className="rounded-xl border border-line py-2 text-sm text-muted"
-            >
-              취소
-            </button>
-            <button
-              type="button"
-              onClick={() => void saveChecked()}
-              disabled={busy || checked.length === 0}
-              className="min-h-11 rounded-xl bg-wine-700 py-2 text-sm font-bold text-white disabled:opacity-40"
-            >
-              {checked.length}개 등록
-            </button>
-          </div>
-        </div>
+        <BottleReview
+          title={`인식된 병 ${candidates.length}개 · 재료 확인`}
+          rows={candidates.map((c) => ({ name: c.detected_name, unsure: c.confidence === 'low' }))}
+          selected={selected}
+          onSelect={setSelected}
+          count={checked.length}
+          busy={busy}
+          onCancel={() => setCandidates(null)}
+          onSave={() => void saveChecked()}
+        />
       )}
     </div>
   )
@@ -276,8 +256,13 @@ function Inventory() {
 
       {addFailed && <p role="alert" className="mt-2 text-sm text-muted">재료를 저장하지 못했어요. 다시 시도해 주세요.</p>}
       {query.trim() && !searchResults.length && (
-        <p className="mt-2 px-1 text-sm text-muted">주종이나 재료명으로 다시 검색하거나 <Link className="underline" to={`/search?type=spirit&q=${encodeURIComponent(query.trim())}`}>제품을 찾아 직접 분류하세요</Link>.</p>
+        <p className="mt-2 px-1 text-sm text-muted">아는 이름이 없어요. 주종이나 재료명으로 다시 검색하거나 아래에서 직접 추가하세요.</p>
       )}
+      {query.trim() && !names.exact(query) && (
+        <CustomBottle key={query.trim()} name={query.trim()} busy={adding}
+          onAdd={(id) => void register(id, brandLabel(query, ingredientById.get(id)))} />
+      )}
+      <PasteBottles names={names} />
       {aiAvailable() ? (
         <ShelfScan onDone={() => void bar.refreshInventory()} addItem={bar.addItem} />
       ) : (

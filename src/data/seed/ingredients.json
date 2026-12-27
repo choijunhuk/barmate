@@ -267,5 +267,9 @@
   {"id": "ba-activated-charcoal", "name_ko": "Activated charcoal", "name_en": "Activated charcoal", "type": "other", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
   {"id": "ba-lillet-rose", "name_ko": "Lillet Rose", "name_en": "Lillet Rose", "type": "spirit", "spirit_id": null, "avg_price_krw": null, "shelf_life_after_open_days": null, "is_pantry_item": false},
   {"id":"soju-chamisul","name_ko":"참이슬 후레쉬","name_en":"Chamisul Fresh","type":"spirit","spirit_id":"chamisul-fresh","avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
-  {"id":"makgeolli-jangsu","name_ko":"장수 생막걸리","name_en":"Jangsu Makgeolli","type":"spirit","spirit_id":"jangsu-saeng-makgeolli","avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false}
+  {"id":"makgeolli-jangsu","name_ko":"장수 생막걸리","name_en":"Jangsu Makgeolli","type":"spirit","spirit_id":"jangsu-saeng-makgeolli","avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
+  {"id":"soju-distilled","name_ko":"증류식 소주","name_en":"Distilled Soju","type":"spirit","spirit_id":null,"avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
+  {"id":"baijiu","name_ko":"중국 백주","name_en":"Baijiu","type":"spirit","spirit_id":null,"avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
+  {"id":"liqueur-other","name_ko":"기타 리큐어","name_en":"Other Liqueur","type":"liqueur","spirit_id":null,"avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false},
+  {"id":"spirit-other","name_ko":"기타 술","name_en":"Other Alcohol","type":"spirit","spirit_id":null,"avg_price_krw":null,"shelf_life_after_open_days":null,"is_pantry_item":false}
 ]

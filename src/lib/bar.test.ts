@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { cocktailsUsingIngredient, expiringItems, ingredientDaysLeft, newBottles } from './bar'
+import { cocktailsUsingIngredient, expiringItems, ingredientDaysLeft, newBottles, parseBottleList, PASTE_LIMIT } from './bar'
 import type { BarInventoryItem, Cocktail, CocktailIngredient, Ingredient } from '../types'
 
 const TODAY = new Date('2026-07-15T12:00:00+09:00')
@@ -100,5 +100,18 @@ describe('newBottles', () => {
   })
   it('이름 없는 병은 같은 재료 병을 이미 가졌으면 등록하지 않는다', () => {
     expect(newBottles([{ id: 'gin', label: '' }], [item({ id: 'g', ingredient_id: 'gin', label: '탱커레이' })])).toEqual([])
+  })
+})
+
+describe('parseBottleList', () => {
+  it('줄·쉼표로 나누고 글머리표·번호·빈 줄·중복을 뺀다', () => {
+    expect(parseBottleList('- 미도리\r\n\n• 짐빔, 콜라\n1. 안동소주\n미도리')).toEqual(['미도리', '짐빔', '콜라', '안동소주'])
+  })
+  it('숫자로 시작하는 이름은 그대로 둔다', () => {
+    expect(parseBottleList('1800 실버\n1.5리터 콜라')).toEqual(['1800 실버', '1.5리터 콜라'])
+  })
+  it('빈 입력은 빈 목록, 너무 길면 자른다', () => {
+    expect(parseBottleList(' \n ')).toEqual([])
+    expect(parseBottleList(Array.from({ length: PASTE_LIMIT + 5 }, (_, i) => `술${i}`).join('\n'))).toHaveLength(PASTE_LIMIT)
   })
 })

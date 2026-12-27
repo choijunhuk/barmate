@@ -104,7 +104,10 @@ export function spiritIngredientId(spirit: Spirit): string | undefined {
     return undefined
   }
 
+  if (category === 'soju_premium') return style === '증류식' ? 'soju-distilled' : undefined
+
   if (category === 'other') {
+    if (style === '바이주') return 'baijiu'
     if (style === '맥주') return 'ba-beer'
     if (style === '사케') return 'ba-sake'
     if (style === '사이더') return 'ba-apple-cider'
