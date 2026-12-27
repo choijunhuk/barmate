@@ -21,18 +21,23 @@ const aliases: Record<string, string[]> = {
   'gin-london-dry': ['봄베이 사파이어', 'Bombay Sapphire', '탱커레이', 'Tanqueray', '비피터', 'Beefeater'],
   'rum-white': ['바카디 화이트', 'Bacardi Superior', '바카디 슈페리어'],
   'whisky-blended-scotch': ['조니워커', '조니워커 블랙', '조니워커 레드', 'Johnnie Walker Black', 'Johnnie Walker Red',
-    '시바스 리갈', 'Chivas Regal', '올드파', 'Old Parr', '벨즈', "Bell's", '커티삭', 'Cutty Sark'],
+    '시바스 리갈', 'Chivas Regal', '올드파', 'Old Parr', '벨즈', "Bell's", '커티삭', 'Cutty Sark', '블랙서클'],
   'whisky-single-malt': ['발베니', '벌베니', 'Balvenie', '글렌피딕', 'Glenfiddich'],
   'ba-irish-whiskey': ['제임슨', 'Jameson'],
   'whisky-japanese': ['산토리 가쿠빈', '가쿠빈', '산토리 가쿠', '니카 프론티어', 'Nikka Frontier'],
   'tennessee-whiskey': ['잭다니엘', '잭다니엘스', 'Jack Daniels'],
-  bourbon: ['짐빔', 'Jim Beam', '메이커스 마크', "Maker's Mark", 'Wild Turkey 101'],
+  bourbon: ['짐빔', 'Jim Beam', '메이커스', '메이커스 마크', "Maker's Mark", 'Wild Turkey 101'],
   'vodka-plain': ['앱솔루트', 'Absolut', '스미노프 레드', 'Smirnoff No 21'],
   'tonic-water': ['진로 토닉워터', '슈웹스 토닉워터', 'Schweppes Tonic Water', 'Fever Tree Indian Tonic Water'],
   cola: ['코카콜라', 'Coca-Cola', '펩시', 'Pepsi'],
   'lemon-lime-soda': ['칠성사이다', '스프라이트', 'Sprite', '7Up', '세븐업'],
   'angostura-bitters': ['앙고스투라', '앙구스투라', '앙구스트라', 'Angostura'],
   'brandy-vs': ['세인트레미', 'St-Rémy', 'St Remy'],
+  'ba-apple-brandy': ['추사', 'Chusa'],
+  'ba-overproof-rum': ['론디아즈 151', 'Ron Diaz 151', '바카디 151', 'Bacardi 151'],
+  'soju-distilled': ['안동소주', '화요', '일품진로', '문배주', '이도'],
+  baijiu: ['연태고량주', '이과두주', '마오타이', '우량예', '수정방', '공부가주'],
+  'makgeolli-jangsu': ['달밤장수'],
 }
 
 // 브랜드가 아닌 다른 표기·일반 명칭. 찾을 때는 쓰지만 병 이름(브랜드)으로 저장하지 않는다.
@@ -43,6 +48,7 @@ const generic: Record<string, string[]> = {
   'cranberry-juice': ['크랜베리 주스'], grenadine: ['그라나딘', '그레나딘'],
   'ba-creme-de-cassis': ['크렘드카시스', '크램드카시스', 'Creme de Cassis'],
   'lime-juice': ['라임 주스'], 'lemon-juice': ['레몬 주스'],
+  baijiu: ['중국술', '백주', '고량주', '바이주'], 'liqueur-other': ['리큐르'],
 }
 
 export function ingredientTerms(item: NamedIngredient) {
@@ -108,7 +114,19 @@ export function barNames(ingredients: NamedIngredient[], spirits: Spirit[]) {
     return [...out].map(([id, label]) => ({ id, label }))
   }
 
-  return { exact, search }
+  // 목록 붙여넣기용 한 줄 추측. 이름이 정확하거나 아는 이름을 품고 있을 때, 또는 일부만 쳤어도
+  // 가리키는 재료가 하나뿐일 때만 답한다("와인"처럼 여러 종류면 undefined — 사용자가 고른다).
+  function guess(input: string): string | undefined {
+    const q = barName(input)
+    if (!q) return undefined
+    if (names.has(q)) return exact(input)
+    const known = exact(input) ?? containing(q)[0]
+    if (known) return known
+    const partial = new Set([...names].filter(([name]) => name.includes(q)).flatMap(([, ids]) => [...ids]))
+    return partial.size === 1 ? [...partial][0] : undefined
+  }
+
+  return { exact, search, guess }
 }
 
 // 병에 붙일 브랜드 이름 — 재료 이름이나 일반 명칭이면(예: "멜론 리큐르", "버번") 브랜드가 아니므로 빈 문자열

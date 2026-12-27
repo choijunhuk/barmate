@@ -30,6 +30,8 @@ describe('catalog bottle to recipe ingredient', () => {
     ['captain-morgan-spiced-gold', 'rum-spiced'],
     ['chamisul-fresh', 'soju-chamisul'],
     ['jangsu-saeng-makgeolli', 'makgeolli-jangsu'],
+    ['andong-soju-45', 'soju-distilled'],
+    ['open-other-ming-river-sichuan-baijiu', 'baijiu'],
     ['open-other-guinness-draught', 'ba-beer'],
     ['open-other-hakutsuru-blanc', 'ba-sake'],
   ])('%s resolves to %s', (id, expected) => {

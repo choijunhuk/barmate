@@ -41,6 +41,16 @@ describe('브랜드와 재료 통합 검색', () => {
   ])('브랜드에 말을 더 붙여 쳐도 재료를 제안하고 친 이름을 병 이름으로 — %s', (input, expected) => {
     expect(names.search(input)[0]).toEqual({ id: expected, label: input })
   })
+  it.each([
+    ['조옥화 안동소주', 'soju-distilled'], ['이도', 'soju-distilled'], ['화요 41', 'soju-distilled'],
+    ['중국술', 'baijiu'], ['연태고량주', 'baijiu'], ['Kanade 리큐르 체리블라썸', 'liqueur-other'],
+    ['볼스 블루큐라소', 'ba-blue-curacao'], ['추사40', 'ba-apple-brandy'], ['산토리', 'whisky-japanese'], ['맥주', 'ba-beer'],
+  ])('붙여넣은 이름의 종류를 맞춘다 — %s → %s', (input, expected) => {
+    expect(names.guess(input)).toBe(expected)
+  })
+  it('종류가 여럿이거나 모르는 이름은 추측하지 않는다', () => {
+    for (const name of ['와인', '론디이즈151', '', '!!']) expect(names.guess(name)).toBeUndefined()
+  })
   it('재료 이름과 같은 병 이름은 브랜드로 치지 않는다', () => {
     const melon = ingredients.find((i) => i.id === 'melon-liqueur')
     expect(brandLabel('Melon Liqueur', melon)).toBe('')

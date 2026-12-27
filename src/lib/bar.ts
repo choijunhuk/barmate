@@ -28,6 +28,21 @@ export const BAR_BASICS: { id: string; label: string }[] = [
 ]
 export const BAR_BASIC_IDS = new Set(BAR_BASICS.map((b) => b.id))
 
+// 레시피에는 안 쓰이지만 내 바에 이름으로 남겨 둘 수 있는 종류 — 선택 목록 맨 위에 따로 묶는다
+export const CATCH_ALL_IDS = new Set(['soju-distilled', 'baijiu', 'liqueur-other', 'spirit-other'])
+
+export const PASTE_LIMIT = 100
+
+// 메모장에서 붙여넣은 술 목록 → 이름들. 줄·쉼표로 나누고 글머리표·번호와 중복을 뺀다.
+export function parseBottleList(text: string): string[] {
+  const seen = new Set<string>()
+  for (const line of text.split(/[\n,]+/)) {
+    const name = line.replace(/^\s*(?:[-*•·✓]\s*|\d+[.)]\s+)/, '').trim().slice(0, 80)
+    if (name) seen.add(name)
+  }
+  return [...seen].slice(0, PASTE_LIMIT)
+}
+
 const sameBottle = (a: { ingredient_id: string; label?: string }, id: string, label: string) =>
   a.ingredient_id === id && (a.label ?? '') === label
 
