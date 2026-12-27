@@ -2,6 +2,23 @@
 
 이 파일은 [release-please](https://github.com/googleapis/release-please)가 main 머지 시 커밋 메시지로 자동 갱신합니다.
 
+## [0.6.0](https://github.com/choijunhuk/barmate/compare/v0.5.1...v0.6.0) (2026-12-27)
+
+
+### Features
+
+* **android:** 웹앱을 크롬 TWA로 띄우는 안드로이드 APK 추가 ([#23](https://github.com/choijunhuk/barmate/issues/23)) ([32b31a6](https://github.com/choijunhuk/barmate/commit/32b31a6139196f51f5e52a3f734a3f97ec98f05b))
+* **bar:** 술 목록 붙여넣기 등록과 없는 술 직접 추가 ([#30](https://github.com/choijunhuk/barmate/issues/30)) ([616fbbe](https://github.com/choijunhuk/barmate/commit/616fbbec820b020d8fbf5d026f94506bd7a7156e))
+* **bar:** 재료 고르기를 가나다순·초성·검색으로 바꾸고 오타를 고쳐 준다 ([#31](https://github.com/choijunhuk/barmate/issues/31)) ([9882465](https://github.com/choijunhuk/barmate/commit/9882465a642bb012524e4dac9ece167df26177e8))
+* help people recognize drinks with attributable catalog photos ([b856500](https://github.com/choijunhuk/barmate/commit/b856500da9fb8d13a9dc72909bc25e2538a95d3f))
+* make BarMate useful beyond its starter catalog ([ab34d2c](https://github.com/choijunhuk/barmate/commit/ab34d2cec5579cadbab528fee565546ce6d778c7))
+* 소주·전통주 34종 추가와 병 용량별 시세 비교 ([#27](https://github.com/choijunhuk/barmate/issues/27)) ([bca7d7a](https://github.com/choijunhuk/barmate/commit/bca7d7a81f71b3f64a6444107264d097d946b5ab))
+
+
+### Bug Fixes
+
+* **scan:** 라벨 스캔이 여러 병 사진을 병마다 읽고 DB와 제대로 맞추게 ([#25](https://github.com/choijunhuk/barmate/issues/25)) ([3057c1b](https://github.com/choijunhuk/barmate/commit/3057c1baa47bcc47d31f2a870f30f96681120261))
+
 ## [0.5.1](https://github.com/choijunhuk/barmate/compare/v0.5.0...v0.5.1) (2026-12-06)
 
 
