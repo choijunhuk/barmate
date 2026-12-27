@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Spirit } from '../../types'
 import { spiritIngredientId } from '../../lib/spiritIngredient'
 import { brandLabel } from '../../lib/barNames'
+import IngredientPicker from './IngredientPicker'
 import { useBarStore } from '../../stores/useBarStore'
 
 export default function AddBottle({ spirit }: { spirit: Spirit }) {
@@ -26,13 +27,9 @@ export default function AddBottle({ spirit }: { spirit: Spirit }) {
 
   return (
     <section className="mt-4 rounded-2xl border border-line bg-surface p-4">
-      <label className="text-sm font-semibold">내 바에서 사용할 재료
-        <select className="mt-2 min-h-11 w-full rounded-xl bg-surface-2 px-3 text-ink" value={choice}
-          disabled={busy} onChange={(e) => { setChoice(e.target.value); setError(false) }}>
-          <option value="">병 라벨을 보고 재료를 선택하세요</option>
-          {ingredients.map((i) => <option key={i.id} value={i.id}>{i.name_ko} · {i.name_en}</option>)}
-        </select>
-      </label>
+      <p className="text-sm font-semibold">내 바에서 사용할 재료</p>
+      <IngredientPicker label="내 바에서 사용할 재료" value={choice} placeholder="병 라벨을 보고 재료를 선택하세요"
+        disabled={busy} onChange={(id) => { setChoice(id); setError(false) }} />
       {owned ? <Link to="/bar" className="mt-2 block py-2 text-sm font-semibold text-wine-700 dark:text-wine-300">보유 중 · 내 바에서 추천 보기 ›</Link> : (
         <button type="button" disabled={busy || !choice} onClick={() => void add()}
           className="mt-2 min-h-11 w-full rounded-xl bg-wine-600 text-sm font-semibold text-white disabled:opacity-50">

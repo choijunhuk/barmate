@@ -40,7 +40,7 @@ test('빈 홈바에서도 두 병 조합과 가격을 비교할 수 있다', asy
 test('제품 상세에서 미도리를 등록하고 다른 이름으로 다시 찾아도 같은 재료다', async ({ page }) => {
   await passAgeGate(page)
   await page.goto('/spirit/midori-melon')
-  await expect(page.getByLabel('내 바에서 사용할 재료')).toHaveValue('melon-liqueur')
+  await expect(page.getByRole('button', { name: /^내 바에서 사용할 재료/ })).toContainText('멜론 리큐어')
   await page.getByRole('button', { name: '이 재료로 내 바에 추가' }).click()
   await page.getByRole('link', { name: /내 바에서 추천 보기/ }).click()
   const search = page.getByPlaceholder(/보유 재료 추가/)
@@ -63,7 +63,8 @@ test('선반에서 중복 브랜드를 모으고 모호한 병은 재료를 직�
   await page.goto('/bar')
   await page.locator('input[type=file]').setInputFiles('public/images/catalog/cocktail-gin-tonic.jpg')
   await expect(page.getByRole('button', { name: '2개 등록' })).toBeVisible()
-  await page.getByRole('combobox', { name: /Mystery Bottle/ }).selectOption('rum-white')
+  await page.getByRole('button', { name: /^Mystery Bottle 종류/ }).click()
+  await page.getByRole('button', { name: /^화이트 럼/ }).click()
   await page.getByRole('button', { name: '3개 등록' }).click()
   await expect(page.getByText('보유 병 3개')).toBeVisible()
 })
