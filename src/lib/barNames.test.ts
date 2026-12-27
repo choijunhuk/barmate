@@ -46,10 +46,26 @@ describe('브랜드와 재료 통합 검색', () => {
     ['중국술', 'baijiu'], ['연태고량주', 'baijiu'], ['Kanade 리큐르 체리블라썸', 'liqueur-other'],
     ['볼스 블루큐라소', 'ba-blue-curacao'], ['추사40', 'ba-apple-brandy'], ['산토리', 'whisky-japanese'], ['맥주', 'ba-beer'],
   ])('붙여넣은 이름의 종류를 맞춘다 — %s → %s', (input, expected) => {
-    expect(names.guess(input)).toBe(expected)
+    expect(names.guess(input)).toEqual({ id: expected })
+  })
+  it.each([
+    ['론디이즈151', 'ba-overproof-rum', '론디아즈 151'], ['크림베리주스', 'cranberry-juice', '크랜베리주스'],
+    ['론디이즈 151 럼', 'ba-overproof-rum', '론디아즈 151 럼'], ['제임스 위스키', 'ba-irish-whiskey', '제임슨 위스키'],
+    ['조니워거 블루', 'whisky-blended-scotch', '조니워커 블루'],
+    ['베일리수', 'irish-cream', '베일리스'],
+  ])('오타를 고쳐 준다 — %s → %s', (input, id, fixed) => {
+    expect(names.guess(input)).toEqual({ id, fixed })
+  })
+  it('같은 재료의 다른 이름은 한 재료로 모은다', () => {
+    expect(names.exact('예거마이스터')).toBe('herbal-liqueur')
+    expect(names.exact('Grenadine Syrup')).toBe('grenadine')
+  })
+  it('검색 결과가 없을 때만 오타를 고쳐 제안한다', () => {
+    expect(names.search('론디이즈151')).toEqual([{ id: 'ba-overproof-rum', label: '론디아즈 151' }])
+    expect(names.search('크림베리주스')).toEqual([{ id: 'cranberry-juice', label: null }])
   })
   it('종류가 여럿이거나 모르는 이름은 추측하지 않는다', () => {
-    for (const name of ['와인', '론디이즈151', '', '!!']) expect(names.guess(name)).toBeUndefined()
+    for (const name of ['와인', '복숭아 소주맛', '모르는술', '이두', '', '!!']) expect(names.guess(name)).toBeUndefined()
   })
   it('재료 이름과 같은 병 이름은 브랜드로 치지 않는다', () => {
     const melon = ingredients.find((i) => i.id === 'melon-liqueur')

@@ -149,7 +149,7 @@ function ShelfScan({
       {candidates && (
         <BottleReview
           title={`인식된 병 ${candidates.length}개 · 재료 확인`}
-          rows={candidates.map((c) => ({ name: c.detected_name, unsure: c.confidence === 'low' }))}
+          rows={candidates.map((c) => ({ name: c.detected_name, note: c.confidence === 'low' ? '확인 필요' : undefined }))}
           selected={selected}
           onSelect={setSelected}
           count={checked.length}

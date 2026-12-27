@@ -73,5 +73,9 @@
   { "original_id": "rum-dark", "substitute_id": "ba-brown-rum", "quality": "good", "ratio_note": "1:1", "note_ko": "브라운 럼은 다크 럼 레시피에 사용할 수 있음." },
   { "original_id": "ba-rum", "substitute_id": "rum-white", "quality": "good", "ratio_note": "1:1", "note_ko": "화이트 럼은 럼의 한 종류." },
   { "original_id": "ba-rum", "substitute_id": "rum-gold", "quality": "good", "ratio_note": "1:1", "note_ko": "골드 럼은 숙성 향이 있는 럼." },
-  { "original_id": "ba-rum", "substitute_id": "rum-dark", "quality": "good", "ratio_note": "1:1", "note_ko": "다크 럼은 진한 향의 럼." }
+  { "original_id": "ba-rum", "substitute_id": "rum-dark", "quality": "good", "ratio_note": "1:1", "note_ko": "다크 럼은 진한 향의 럼." },
+  { "original_id": "ba-grenadine-syrup", "substitute_id": "grenadine", "quality": "perfect", "ratio_note": "1:1", "note_ko": "둘 다 석류 시럽, 같은 재료." },
+  { "original_id": "grenadine", "substitute_id": "ba-grenadine-syrup", "quality": "perfect", "ratio_note": "1:1", "note_ko": "둘 다 석류 시럽, 같은 재료." },
+  { "original_id": "ba-tonic", "substitute_id": "tonic-water", "quality": "perfect", "ratio_note": "1:1", "note_ko": "둘 다 토닉워터, 같은 재료." },
+  { "original_id": "tonic-water", "substitute_id": "ba-tonic", "quality": "perfect", "ratio_note": "1:1", "note_ko": "둘 다 토닉워터, 같은 재료." }
 ]

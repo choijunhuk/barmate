@@ -1,9 +1,9 @@
-import IngredientOptions from './IngredientOptions'
+import IngredientPicker from './IngredientPicker'
 
 // 선반 사진·붙여넣은 목록에서 읽은 병들을 등록 전에 확인하는 표
 export default function BottleReview({ title, rows, selected, onSelect, count, busy, onCancel, onSave }: {
   title: string
-  rows: { name: string; unsure: boolean }[]
+  rows: { name: string; note?: string }[]
   selected: string[]
   onSelect: (next: string[]) => void
   count: number
@@ -16,16 +16,13 @@ export default function BottleReview({ title, rows, selected, onSelect, count, b
       <p className="text-sm font-bold">{title}</p>
       <p className="mt-1 text-xs text-muted">병 이름 그대로 등록돼요. 잘못 읽은 재료만 바꿔 주세요. 이미 가진 병은 다시 등록하지 않아요.</p>
       {rows.map((row, i) => (
-        <label key={i} className="mt-3 block text-sm">
+        <div key={i} className="mt-3 text-sm">
           {row.name}
-          {row.unsure && <span className="ml-2 text-xs text-amber-700 dark:text-amber-300">확인 필요</span>}
-          <select className="mt-1 min-h-11 w-full rounded-xl bg-surface-2 px-2 text-ink"
-            value={selected[i] ?? ''}
-            onChange={(e) => onSelect(selected.map((v, index) => index === i ? e.target.value : v))}>
-            <option value="">등록 안 함 · 직접 선택</option>
-            <IngredientOptions />
-          </select>
-        </label>
+          {row.note && <span className="ml-2 text-xs text-amber-700 dark:text-amber-300">{row.note}</span>}
+          <IngredientPicker label={`${row.name} 종류`} value={selected[i] ?? ''} placeholder="종류를 골라 주세요"
+            clearLabel="등록 안 함"
+            onChange={(id) => onSelect(selected.map((v, index) => index === i ? id : v))} />
+        </div>
       ))}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button type="button" onClick={onCancel} className="rounded-xl border border-line py-2 text-sm text-muted">취소</button>
